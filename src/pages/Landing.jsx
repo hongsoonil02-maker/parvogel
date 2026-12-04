@@ -803,13 +803,21 @@ const Landing = () => {
 
                             {/* 메인 직관 & 신뢰 헤드라인 */}
                             <h1 className="text-[1.55rem] sm:text-4xl lg:text-[2.6rem] font-black tracking-tight leading-[1.22] mb-2.5 sm:mb-4 break-keep text-slate-900 animate-fade-in-up">
-                                <span className="block text-slate-700 text-sm sm:text-xl lg:text-2xl font-bold mb-1">
+                                {/* [시안] 모바일 전용 핵심 문구: 스크롤 없이 첫 화면에서 증상·사용법·브랜드를 한 번에 */}
+                                <span className="sm:hidden block text-rose-700 text-xs font-extrabold mb-1">
+                                    {t('heroV3.eyebrow', '한밤중 응급 상비겔')}
+                                </span>
+                                <span className="sm:hidden block text-[1.5rem] leading-[1.25] text-slate-900">
+                                    {t('heroV3.mobileH1', '한밤중 강아지·고양이 설사·구토,')}<br />
+                                    {t('heroV3.mobileH1b', '주사기 없이 1초 펌프')} <span className="text-primary-700">{t('heroV3.mobileBrand', '파보겔')}</span>
+                                </span>
+                                <span className="hidden sm:block text-slate-700 text-sm sm:text-xl lg:text-2xl font-bold mb-1">
                                     {t('heroV2.h1Line1', '새벽에 갑자기 토하고 설사할 때 당황하지 마세요')}
                                 </span>
-                                <span className="block text-slate-900">
+                                <span className="hidden sm:block text-slate-900">
                                     {t('heroV2.h1Line2Prefix', '입에 대고 1초 톡!')} <span className="text-primary-700">{t('heroV2.h1Brand', '‘파보겔’')}</span>
                                 </span>
-                                <span className="block mt-1.5 text-base sm:text-2xl lg:text-[1.7rem] text-transparent bg-clip-text bg-gradient-to-r from-primary-800 via-sky-700 to-emerald-700 font-black">
+                                <span className="hidden sm:block mt-1.5 text-base sm:text-2xl lg:text-[1.7rem] text-transparent bg-clip-text bg-gradient-to-r from-primary-800 via-sky-700 to-emerald-700 font-black">
                                     {t('heroV2.h1Line3', '체내 흡수 0% 나노 보호막 · 스스로 핥아먹는 겔')}
                                 </span>
                             </h1>
@@ -835,8 +843,11 @@ const Landing = () => {
                                 </div>
                             </div>
 
-                            {/* 모바일 첫 화면(스크롤 0~10%) 가격 앵커 — 정적 라벨 (DeadClick 방지) */}
-                            <div className="mb-2.5 sm:mb-3.5 max-w-2xl mx-auto lg:mx-0 flex flex-wrap items-center justify-center lg:justify-start gap-x-2 gap-y-0.5 pointer-events-none select-none">
+                            {/* [시안] 모바일 가격 안내: 굵은 정적 라벨 한 줄 (버튼으로 오인되지 않도록 배경·테두리 없음) */}
+                            <p className="sm:hidden mb-2.5 text-center text-[1.05rem] font-black text-primary-800 break-keep pointer-events-none select-none">
+                                {t('heroV3.mobilePrice', '100ml 18,000원 무료배송')}
+                            </p>
+                            <div className="hidden sm:flex mb-3.5 max-w-2xl mx-auto lg:mx-0 flex-wrap items-center justify-center lg:justify-start gap-x-2 gap-y-0.5 pointer-events-none select-none">
                                 <span className="text-sm sm:text-base font-black text-primary-800 break-keep">
                                     {t('heroV2.priceAnchor', '파보겔 100ml 표준 상비겔 18,000원 (무료배송)')}
                                 </span>
@@ -900,7 +911,8 @@ const Landing = () => {
                             </div>
 
                             {/* 카톡 1:1 급여 상담 + AI 케어 앱 바로가기 + 설득 스토리 버튼 */}
-                            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-3">
+                            {/* [시안] 모바일에서는 보조 버튼 숨김 (첫 화면은 구매 CTA 집중), sm 이상에서만 노출 */}
+                            <div className="hidden sm:flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-3">
                                 <a
                                     href={getKakaoChannelUrl()}
                                     target="_blank"
@@ -938,7 +950,7 @@ const Landing = () => {
                             </div>
 
                             {/* 신뢰도 요약 지표 (정적 텍스트 — DeadClick 방지) */}
-                            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 text-xs sm:text-sm font-bold text-slate-700 mb-2 pointer-events-none select-none">
+                            <div className="hidden sm:flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 text-xs sm:text-sm font-bold text-slate-700 mb-2 pointer-events-none select-none">
                                 <span className="flex items-center gap-1">
                                     <span aria-hidden="true">🩺</span>
                                     <span>{t('heroV2.trust1', '수의학 전문가 자문 검증')}</span>

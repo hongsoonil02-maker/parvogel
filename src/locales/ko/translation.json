@@ -822,6 +822,13 @@
     "titleLine1": "\"새 안 키워본 사람은 몰라요!\"",
     "titleLine2": "물기가 번졌어도 알맹이가 잡히면 멎은 겁니다"
   },
+  "heroV3": {
+    "eyebrow": "한밤중 응급 상비겔",
+    "mobileH1": "한밤중 강아지·고양이 설사·구토,",
+    "mobileH1b": "주사기 없이 1초 펌프",
+    "mobileBrand": "파보겔",
+    "mobilePrice": "100ml 18,000원 무료배송"
+  },
   "heroV2": {
     "btnDoseApp": "체중별 급여 계산 앱",
     "btnKakaoDose": "카톡 1:1 급여량 문의",
