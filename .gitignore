@@ -1,0 +1,127 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment files & credentials (Never commit)
+.env
+.env.*
+*.env
+*.env.*
+!.env.example
+google-services.json
+*service-account*.json
+*.pem
+*.key
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Testing
+coverage/
+
+# Misc
+*.tgz
+.cache/
+
+# Local inspection, PII dispatch logs, and scratch directories
+inspect_*
+all_frames/
+raw_source_videos/
+/data/
+/*.png
+scripts/*
+!scripts/prerender_blogs.js
+!scripts/marketing/
+!scripts/marketing_pipeline/
+scripts/marketing_pipeline/output/
+scripts/marketing/output/
+scripts/marketing/logs/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Marketing Factory generated outputs
+marketing_factory/output/*.mp4
+marketing_factory/output/**/*.mp4
+marketing_factory/output/*.jpg
+marketing_factory/output/outsource_orders/
+marketing_factory/drafts/*
+!marketing_factory/drafts/.gitkeep
+marketing_factory/data/published_ledger.json
+*.db
+# Large video binaries (use Git LFS for history)
+public/assets/*.mp4
+# Marketing Factory intermediate outputs (keep final assets only)
+public/assets/short_highlight_0[1-6].mp4
+public/assets/short_story_0[1-7].mp4
+public/assets/short_highlight_concat.txt
+public/assets/short_story_concat.txt
+
+marketing_factory/.env
+marketing_factory/data/daily_cost.json
+
+# Private campaign archives & PII spreadsheets (Never commit)
+archive/
+*.csv
+*.xls
+*.xlsx
+
+# Raw call recordings (keep only approved public testimonial audio)
+*.m4a
+!public/assets/kimdongjun-call.m4a
+
+# Internal B2B/sales drafts & partner-specific PII notices (Never commit)
+public/assets/batch-print*.html
+public/assets/notices_*_viewer.html
+public/assets/preview_notices_*.png
+public/assets/parvogel-notice-*
+!public/assets/parvogel-notice-A4.html
+!public/assets/parvogel-notice-A4.pdf
+!public/assets/parvogel-notice-A4-preview.png
+로타갈백신 B2B 마케팅 채널 구축 계획서
+파보겔 DM 발송용 편지 초안.md
+
+marketing_factory/data/naver_*
+marketing_factory/data/influencer_crm.json
+marketing_factory/output/influencer_gonggu_dashboard.html
+marketing_factory/*.png
+search_result.txt
+
+# Sensitive customer / sample recipient data (Never commit)
+src/data/sampleRecipients.json
+src/data/verifiedBusinesses.json
+*개선시안.html
+
+# Firebase service account secrets & debug logs (Never commit)
+marketing_factory/config/secrets/
+*firebase-sa*.json
+firebase-debug.log
+.firebase/
+apps/**/.env
+apps/**/.env.local
+apps/**/dist/
+apps/**/node_modules/
+apps/android_releases/
+
+

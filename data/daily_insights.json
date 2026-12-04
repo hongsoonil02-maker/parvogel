@@ -1,0 +1,628 @@
+{
+  "updated_at_utc": "2026-12-03T19:27:01.285593+00:00",
+  "ga4": {
+    "traffic": [
+      {
+        "source_medium": "(direct) / (none)",
+        "utm_content": "(not set)",
+        "sessions": 71,
+        "avg_duration_sec": 40.9
+      },
+      {
+        "source_medium": "kakao / cpc",
+        "utm_content": "bizboard_pump_emergency_2",
+        "sessions": 68,
+        "avg_duration_sec": 36.0
+      },
+      {
+        "source_medium": "kakao / cpc",
+        "utm_content": "bizboard_pump_emergency",
+        "sessions": 33,
+        "avg_duration_sec": 98.2
+      },
+      {
+        "source_medium": "(direct) / (none)",
+        "utm_content": "",
+        "sessions": 9,
+        "avg_duration_sec": 85.7
+      },
+      {
+        "source_medium": "naver / organic",
+        "utm_content": "(not set)",
+        "sessions": 5,
+        "avg_duration_sec": 55.1
+      },
+      {
+        "source_medium": "(not set)",
+        "utm_content": "",
+        "sessions": 4,
+        "avg_duration_sec": 9.8
+      },
+      {
+        "source_medium": "facebook_page / auto_factory",
+        "utm_content": "dog_emergency_2040",
+        "sessions": 3,
+        "avg_duration_sec": 16.8
+      },
+      {
+        "source_medium": "kakao_channel / welcome_msg",
+        "utm_content": "",
+        "sessions": 3,
+        "avg_duration_sec": 38.0
+      },
+      {
+        "source_medium": "business.kakao.com / referral",
+        "utm_content": "(not set)",
+        "sessions": 2,
+        "avg_duration_sec": 291.2
+      },
+      {
+        "source_medium": "t1.kakaocdn.net / referral",
+        "utm_content": "(not set)",
+        "sessions": 2,
+        "avg_duration_sec": 0.1
+      },
+      {
+        "source_medium": "bing / organic",
+        "utm_content": "",
+        "sessions": 1,
+        "avg_duration_sec": 4.9
+      },
+      {
+        "source_medium": "kakao_channel / welcome_msg",
+        "utm_content": "(not set)",
+        "sessions": 1,
+        "avg_duration_sec": 8.8
+      },
+      {
+        "source_medium": "m.search.naver.com / referral",
+        "utm_content": "(not set)",
+        "sessions": 1,
+        "avg_duration_sec": 139.5
+      },
+      {
+        "source_medium": "pharmacy_b2b / auto_factory",
+        "utm_content": "",
+        "sessions": 1,
+        "avg_duration_sec": 157.7
+      }
+    ],
+    "conversions": [
+      {
+        "event_name": "select_item",
+        "source_medium": "kakao / cpc",
+        "utm_content": "bizboard_pump_emergency_2",
+        "item_id": "parvogel-100ml",
+        "item_name": "파보겔 (kakao_store)",
+        "outbound_clicks": 2
+      },
+      {
+        "event_name": "select_item",
+        "source_medium": "(direct) / (none)",
+        "utm_content": "(not set)",
+        "item_id": "parvogel-100ml",
+        "item_name": "파보겔 (kakao_store)",
+        "outbound_clicks": 1
+      },
+      {
+        "event_name": "select_item",
+        "source_medium": "(direct) / (none)",
+        "utm_content": "(not set)",
+        "item_id": "parvogel-100ml",
+        "item_name": "파보겔 (smartstore)",
+        "outbound_clicks": 1
+      },
+      {
+        "event_name": "select_item",
+        "source_medium": "m.search.naver.com / referral",
+        "utm_content": "(not set)",
+        "item_id": "parvogel-100ml",
+        "item_name": "파보겔 (smartstore)",
+        "outbound_clicks": 1
+      },
+      {
+        "event_name": "outbound_market_click",
+        "source_medium": "(direct) / (none)",
+        "utm_content": "(not set)",
+        "item_id": "(not set)",
+        "item_name": "(not set)",
+        "outbound_clicks": 2
+      }
+    ]
+  },
+  "clarity": [
+    {
+      "metricName": "DeadClickCount",
+      "information": [
+        {
+          "sessionsCount": 17,
+          "sessionsWithMetricPercentage": 11.76,
+          "sessionsWithoutMetricPercentage": 88.24,
+          "pagesViews": 2,
+          "subTotal": 6,
+          "Url": "https://parvogel.kr/"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?ref=petshop"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=pharmacy_b2b&utm_medium=auto_factory&utm_campaign=parvogel"
+        },
+        {
+          "sessionsCount": 24,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_campaign=parvogel_100ml&utm_content=bizboard_pump_emergency"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/#/app"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?ref=b2b"
+        },
+        {
+          "sessionsCount": 55,
+          "sessionsWithMetricPercentage": 5.45,
+          "sessionsWithoutMetricPercentage": 94.55,
+          "pagesViews": 3,
+          "subTotal": 4,
+          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_campaign=parvogel_100ml&utm_content=bizboard_pump_emergency_2"
+        }
+      ]
+    },
+    {
+      "metricName": "ExcessiveScroll",
+      "information": [
+        {
+          "sessionsCount": 17,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?ref=petshop"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=pharmacy_b2b&utm_medium=auto_factory&utm_campaign=parvogel"
+        },
+        {
+          "sessionsCount": 24,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_campaign=parvogel_100ml&utm_content=bizboard_pump_emergency"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/#/app"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?ref=b2b"
+        },
+        {
+          "sessionsCount": 55,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_campaign=parvogel_100ml&utm_content=bizboard_pump_emergency_2"
+        }
+      ]
+    },
+    {
+      "metricName": "RageClickCount",
+      "information": [
+        {
+          "sessionsCount": 17,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?ref=petshop"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=pharmacy_b2b&utm_medium=auto_factory&utm_campaign=parvogel"
+        },
+        {
+          "sessionsCount": 24,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_campaign=parvogel_100ml&utm_content=bizboard_pump_emergency"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/#/app"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?ref=b2b"
+        },
+        {
+          "sessionsCount": 55,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_campaign=parvogel_100ml&utm_content=bizboard_pump_emergency_2"
+        }
+      ]
+    },
+    {
+      "metricName": "QuickbackClick",
+      "information": [
+        {
+          "sessionsCount": 17,
+          "sessionsWithMetricPercentage": 5.88,
+          "sessionsWithoutMetricPercentage": 94.12,
+          "pagesViews": 1,
+          "subTotal": 1,
+          "Url": "https://parvogel.kr/"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?ref=petshop"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=pharmacy_b2b&utm_medium=auto_factory&utm_campaign=parvogel"
+        },
+        {
+          "sessionsCount": 24,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_campaign=parvogel_100ml&utm_content=bizboard_pump_emergency"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/#/app"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?ref=b2b"
+        },
+        {
+          "sessionsCount": 55,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_campaign=parvogel_100ml&utm_content=bizboard_pump_emergency_2"
+        }
+      ]
+    },
+    {
+      "metricName": "ScriptErrorCount",
+      "information": [
+        {
+          "sessionsCount": 17,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?ref=petshop"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=pharmacy_b2b&utm_medium=auto_factory&utm_campaign=parvogel"
+        },
+        {
+          "sessionsCount": 24,
+          "sessionsWithMetricPercentage": 4.17,
+          "sessionsWithoutMetricPercentage": 95.83,
+          "pagesViews": 1,
+          "subTotal": 1,
+          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_campaign=parvogel_100ml&utm_content=bizboard_pump_emergency"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/#/app"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?ref=b2b"
+        },
+        {
+          "sessionsCount": 55,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_campaign=parvogel_100ml&utm_content=bizboard_pump_emergency_2"
+        }
+      ]
+    },
+    {
+      "metricName": "ErrorClickCount",
+      "information": [
+        {
+          "sessionsCount": 17,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?ref=petshop"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=pharmacy_b2b&utm_medium=auto_factory&utm_campaign=parvogel"
+        },
+        {
+          "sessionsCount": 24,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_campaign=parvogel_100ml&utm_content=bizboard_pump_emergency"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/#/app"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?ref=b2b"
+        },
+        {
+          "sessionsCount": 55,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_campaign=parvogel_100ml&utm_content=bizboard_pump_emergency_2"
+        }
+      ]
+    },
+    {
+      "metricName": "ScrollDepth",
+      "information": [
+        {
+          "averageScrollDepth": 24.3,
+          "Url": "https://parvogel.kr/"
+        },
+        {
+          "averageScrollDepth": 5.5,
+          "Url": "https://parvogel.kr/?ref=petshop"
+        },
+        {
+          "averageScrollDepth": 100,
+          "Url": "https://parvogel.kr/?utm_source=pharmacy_b2b&utm_medium=auto_factory&utm_campaign=parvogel"
+        },
+        {
+          "averageScrollDepth": 13.27,
+          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_campaign=parvogel_100ml&utm_content=bizboard_pump_emergency"
+        },
+        {
+          "averageScrollDepth": 100,
+          "Url": "https://parvogel.kr/#/app"
+        },
+        {
+          "averageScrollDepth": 30,
+          "Url": "https://parvogel.kr/?ref=b2b"
+        },
+        {
+          "averageScrollDepth": 8.59,
+          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_campaign=parvogel_100ml&utm_content=bizboard_pump_emergency_2"
+        }
+      ]
+    },
+    {
+      "metricName": "Traffic",
+      "information": [
+        {
+          "totalSessionCount": 17,
+          "totalBotSessionCount": 4,
+          "distinctUserCount": 9,
+          "pagesPerSessionPercentage": 1.8235294117647058,
+          "Url": "https://parvogel.kr/"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 2,
+          "Url": "https://parvogel.kr/?ref=petshop"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=pharmacy_b2b&utm_medium=auto_factory&utm_campaign=parvogel"
+        },
+        {
+          "totalSessionCount": 24,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 16,
+          "pagesPerSessionPercentage": 1.125,
+          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_campaign=parvogel_100ml&utm_content=bizboard_pump_emergency"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 6,
+          "Url": "https://parvogel.kr/#/app"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?ref=b2b"
+        },
+        {
+          "totalSessionCount": 55,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 41,
+          "pagesPerSessionPercentage": 1.1818181818181819,
+          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_campaign=parvogel_100ml&utm_content=bizboard_pump_emergency_2"
+        }
+      ]
+    },
+    {
+      "metricName": "EngagementTime",
+      "information": [
+        {
+          "totalTime": 219,
+          "activeTime": 140,
+          "Url": "https://parvogel.kr/"
+        },
+        {
+          "totalTime": 184,
+          "activeTime": 25,
+          "Url": "https://parvogel.kr/?ref=petshop"
+        },
+        {
+          "totalTime": 489,
+          "activeTime": 120,
+          "Url": "https://parvogel.kr/?utm_source=pharmacy_b2b&utm_medium=auto_factory&utm_campaign=parvogel"
+        },
+        {
+          "totalTime": 17,
+          "activeTime": 14,
+          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_campaign=parvogel_100ml&utm_content=bizboard_pump_emergency"
+        },
+        {
+          "totalTime": 28,
+          "activeTime": 26,
+          "Url": "https://parvogel.kr/#/app"
+        },
+        {
+          "totalTime": 134,
+          "activeTime": 134,
+          "Url": "https://parvogel.kr/?ref=b2b"
+        },
+        {
+          "totalTime": 89,
+          "activeTime": 20,
+          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_campaign=parvogel_100ml&utm_content=bizboard_pump_emergency_2"
+        }
+      ]
+    }
+  ]
+}

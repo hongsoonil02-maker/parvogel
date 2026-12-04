@@ -1,0 +1,52 @@
+# 파보겔(ParvoGel) 공식몰 robots.txt
+# B2C 반려동물 장 케어 보조사료 공식 안내 사이트
+
+User-agent: *
+Allow: /
+
+# 사이트맵 위치
+Sitemap: https://parvogel.kr/sitemap.xml
+
+# 관리/개발/내부 경로 차단 (SPA 렌더링용 JS/CSS/폰트 및 VideoObject MP4는 허용)
+Disallow: /admin/
+Disallow: /api/
+Disallow: /node_modules/
+Disallow: /src/
+Disallow: /scripts/
+Disallow: /marketing_factory/
+Disallow: /data/
+Disallow: /temp/
+Disallow: /drafts/
+Disallow: /archive/
+Disallow: /venv/
+Disallow: /.git/
+Disallow: /.github/
+
+# 주요 검색엔진 크롤러 허용
+User-agent: Googlebot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: NaverBot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# AI 검색엔진 크롤러 허용 (GEO 최적화)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /

@@ -1,0 +1,278 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        font-size: 17px;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+        overflow-x: hidden;
+        overflow-x: clip;
+        max-width: 100vw;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+
+    @media (max-width: 640px) {
+        html {
+            font-size: 16px;
+        }
+    }
+
+    body {
+        @apply font-sans text-gray-900 antialiased leading-relaxed;
+        overflow-x: hidden;
+        overflow-x: clip;
+        max-width: 100vw;
+    }
+
+    /* 키보드 포커스 가시성 (접근성) */
+    :focus-visible {
+        @apply outline-none ring-2 ring-primary-500 ring-offset-2 rounded-sm;
+    }
+}
+
+@layer utilities {
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border-width: 0;
+    }
+    .skip-link {
+        @apply fixed top-2 left-2 z-[100] px-4 py-3 bg-primary-700 text-white font-bold rounded-xl shadow-2xl transition-transform -translate-y-24 focus:translate-y-0;
+    }
+}
+
+@layer components {
+    .btn-primary {
+        @apply inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white bg-primary-800 rounded-xl shadow-lg hover:bg-primary-900 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-primary-600 focus:ring-offset-2;
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center px-8 py-4 text-base font-bold text-primary-900 bg-primary-50 border-2 border-primary-200 rounded-xl hover:bg-primary-100 hover:border-primary-300 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary-600 focus:ring-offset-2;
+    }
+
+    .btn-accent {
+        @apply inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white bg-accent-600 rounded-xl shadow-lg hover:bg-accent-700 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2;
+    }
+
+    .section-container {
+        @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    }
+
+    .section-title {
+        @apply text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 tracking-tight text-balance break-keep;
+        line-height: 1.4 !important;
+    }
+
+    #hero h1 {
+        line-height: 1.25 !important;
+    }
+
+    .section-subtitle {
+        @apply mt-4 text-lg sm:text-xl text-gray-600 max-w-3xl leading-relaxed whitespace-pre-line;
+    }
+
+    .card {
+        @apply bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-6 sm:p-8;
+    }
+
+    .badge {
+        @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold;
+    }
+
+    .badge-primary {
+        @apply bg-primary-100 text-primary-800;
+    }
+
+    .badge-accent {
+        @apply bg-accent-100 text-accent-800;
+    }
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+
+    .gradient-text {
+        @apply bg-gradient-to-r from-primary-600 to-primary-800 bg-clip-text text-transparent;
+    }
+
+    .gradient-text-accent {
+        @apply bg-gradient-to-r from-accent-600 to-accent-800 bg-clip-text text-transparent;
+    }
+}
+
+@keyframes cute-float {
+    0%, 100% {
+        transform: translateY(0) scale(1) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-8px) scale(1.02) rotate(2deg);
+    }
+}
+
+@keyframes cute-float-alt {
+    0%, 100% {
+        transform: translateY(0) scale(1) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-8px) scale(1.02) rotate(-2deg);
+    }
+}
+
+.animate-cute-float {
+    animation: cute-float 3.5s ease-in-out infinite;
+}
+
+.animate-cute-float-alt {
+    animation: cute-float-alt 4s ease-in-out infinite;
+}
+
+/* 스티키 바 safe-area 대응: 하단 콘텐츠가 가려지지 않도록 */
+#faq, #order {
+    scroll-margin-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* ============================================================
+   한글 줄맞춤 및 타이포그래피 줄바꿈 균형 (Korean Line-Break & Wrap)
+   ============================================================ */
+h1, h2, h3, h4, h5, h6, p, span, li, button, a, dt, dd {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+/* ============================================================
+   장애인 접근 편의 사양 (Web Accessibility / A11y Modes)
+   ============================================================ */
+/* 1. 고대비 모드 (저시력자 및 시각 약자 가독성 강화 — position:fixed 깨뜨리는 html filter 제거) */
+.high-contrast body,
+.high-contrast main,
+.high-contrast section,
+.high-contrast footer,
+.high-contrast header {
+    background: #000000 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+}
+.high-contrast .card,
+.high-contrast .bg-white,
+.high-contrast [class*="bg-slate-50"],
+.high-contrast [class*="bg-gray-50"],
+.high-contrast [class*="bg-sky-50"],
+.high-contrast [class*="bg-amber-50"],
+.high-contrast [class*="bg-emerald-50"],
+.high-contrast [class*="bg-primary-50"],
+.high-contrast [class*="bg-indigo-50"],
+.high-contrast [class*="bg-teal-50"],
+.high-contrast [class*="bg-rose-50"],
+.high-contrast [class*="bg-gradient-to-"] {
+    background: #0a0f1c !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border-color: #fde047 !important;
+}
+.high-contrast h1,
+.high-contrast h2,
+.high-contrast h3,
+.high-contrast h4,
+.high-contrast p,
+.high-contrast span,
+.high-contrast li,
+.high-contrast label,
+.high-contrast td,
+.high-contrast th,
+.high-contrast strong {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+.high-contrast a,
+.high-contrast button {
+    border: 2px solid #fde047 !important;
+}
+.high-contrast a[class*="bg-[#FEE500]"],
+.high-contrast a[class*="bg-[#FEE500]"] *,
+.high-contrast button[class*="bg-[#FEE500]"],
+.high-contrast button[class*="bg-[#FEE500]"] * {
+    background-color: #fde047 !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+.high-contrast input,
+.high-contrast textarea,
+.high-contrast select {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #fde047 !important;
+}
+.high-contrast :focus-visible {
+    outline: 3px solid #fde047 !important;
+    outline-offset: 2px !important;
+}
+
+/* 2. 큰 글씨 모드 (노안 및 약시 지원 — 루트 rem만 비례 확대해 중첩 폭발 방지) */
+html.large-text {
+    font-size: 20px !important;
+}
+@media (max-width: 640px) {
+    html.large-text {
+        font-size: 18.5px !important;
+    }
+}
+
+/* 3. 움직임 줄이기 (전정기관 장애 및 모션 멀미 방지) */
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+}
+
+/* 4. 가독성 향상 모드 (난독증 및 인지 배려, 자간/줄간격 확대) */
+.readable-font body,
+.readable-font p,
+.readable-font li,
+.readable-font span,
+.readable-font a,
+.readable-font button {
+    letter-spacing: 0.04em !important;
+    line-height: 1.85 !important;
+    word-spacing: 0.1em !important;
+}
+
+/* ============================================================
+   다문화권 존중 및 RTL 언어 지원 (Arabic 등 오른쪽-왼쪽 쓰기)
+   ============================================================ */
+html[dir="rtl"] {
+    direction: rtl;
+    text-align: right;
+}
+html[dir="rtl"] .text-left {
+    text-align: right !important;
+}
+html[dir="rtl"] .text-right {
+    text-align: left !important;
+}
+html[dir="rtl"] .text-right {
+    text-align: left !important;
+}
