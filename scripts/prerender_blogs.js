@@ -158,7 +158,39 @@ export function prerender() {
   }
 
   const baseHtml = fs.readFileSync(baseHtmlPath, 'utf-8');
+  // Strip homepage-only Product/HowTo/FAQPage JSON-LD so blog pages only emit editorial schema
+  const baseHtmlWithoutMainSchema = baseHtml.replace(
+    /<script[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi,
+    ''
+  );
   const posts = JSON.parse(fs.readFileSync(postsPath, 'utf-8'));
+
+  const sharedOrgAndSiteNodes = [
+    {
+      "@type": "Organization",
+      "@id": "https://parvogel.kr/#organization",
+      "name": "(주)한국아그로",
+      "url": "https://parvogel.kr/",
+      "logo": "https://parvogel.kr/og-image.png",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+82-2-6949-5708",
+        "contactType": "customer service",
+        "areaServed": "KR",
+        "availableLanguage": ["Korean"]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://parvogel.kr/#website",
+      "url": "https://parvogel.kr/",
+      "name": "파보겔 공식 온라인 스토어",
+      "publisher": {
+        "@id": "https://parvogel.kr/#organization"
+      },
+      "inLanguage": "ko-KR"
+    }
+  ];
 
   console.log(`[SEO Prerender] Starting static HTML generation for ${posts.length} blog posts...`);
 
@@ -170,6 +202,22 @@ export function prerender() {
   const blogListMetaDesc = '파보겔 학술자문단 수의사 칼럼 및 강아지·고양이·반려조 장 건강 안심 케어 사례 모음. 수의학적 원인 분석과 실전 응급 가이드.';
   const blogListUrl = 'https://parvogel.kr/blog';
 
+  const blogListJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      ...sharedOrgAndSiteNodes,
+      {
+        "@type": "CollectionPage",
+        "@id": `${blogListUrl}#collection`,
+        "name": "수의학 칼럼 & 회복 사례",
+        "description": blogListMetaDesc,
+        "url": blogListUrl,
+        "inLanguage": "ko-KR",
+        "isPartOf": { "@id": "https://parvogel.kr/#website" }
+      }
+    ]
+  };
+
   let listCardsHtml = posts.map(p => `
     <article style="background:#ffffff; border-radius:1rem; border:1px solid #e2e8f0; overflow:hidden; margin-bottom:1.5rem; padding:1.5rem;">
       <span style="display:inline-block; padding:0.25rem 0.75rem; background:#eff6ff; color:#1d4ed8; font-size:0.75rem; font-weight:700; border-radius:9999px; margin-bottom:0.5rem;">${escapeHtml(p.category || '전문 칼럼')}</span>
@@ -179,15 +227,16 @@ export function prerender() {
     </article>
   `).join('\n');
 
-  let listHtml = baseHtml
+  let listHtml = baseHtmlWithoutMainSchema
     .replace(/<title>.*?<\/title>/i, `<title>${escapeHtml(blogListMetaTitle)}</title>`)
-    .replace(/<meta name="description" content=".*?" \/>/i, `<meta name="description" content="${escapeHtml(blogListMetaDesc)}" />`)
+    .replace(/<meta\s+name="description"[\s\S]*?\/>/i, `<meta name="description" content="${escapeHtml(blogListMetaDesc)}" />`)
     .replace(/<link rel="canonical" href=".*?" \/>/i, `<link rel="canonical" href="${blogListUrl}" />`)
     .replace(/<meta property="og:title" content=".*?" \/>/i, `<meta property="og:title" content="${escapeHtml(blogListMetaTitle)}" />`)
-    .replace(/<meta property="og:description" content=".*?" \/>/i, `<meta property="og:description" content="${escapeHtml(blogListMetaDesc)}" />`)
+    .replace(/<meta\s+property="og:description"[\s\S]*?\/>/i, `<meta property="og:description" content="${escapeHtml(blogListMetaDesc)}" />`)
     .replace(/<meta property="og:url" content=".*?" \/>/i, `<meta property="og:url" content="${blogListUrl}" />`)
     .replace(/<meta name="twitter:title" content=".*?" \/>/i, `<meta name="twitter:title" content="${escapeHtml(blogListMetaTitle)}" />`)
     .replace(/<meta name="twitter:description" content=".*?" \/>/i, `<meta name="twitter:description" content="${escapeHtml(blogListMetaDesc)}" />`)
+    .replace('</head>', `\n    <script id="blog-list-schema" type="application/ld+json">\n    ${JSON.stringify(blogListJsonLd, null, 2)}\n    </script>\n</head>`)
     .replace('<div id="root"></div>', `
       <div id="root">
         <main style="max-width:860px; margin:2rem auto; padding:1.5rem; font-family:-apple-system,BlinkMacSystemFont,'Pretendard',sans-serif;">
@@ -215,6 +264,7 @@ export function prerender() {
     const postImage = post.image ? (post.image.startsWith('http') ? post.image : `https://parvogel.kr${post.image}`) : 'https://parvogel.kr/og-image.png';
 
     const graphNodes = [
+      ...sharedOrgAndSiteNodes,
       {
         "@type": ["Article", "MedicalWebPage"],
         "@id": `${postUrl}#article`,
@@ -228,13 +278,13 @@ export function prerender() {
           "name": post.author || "김동준 수의사 (하남 사랑동물병원 원장 / 파보겔 학술자문위원)"
         }],
         "reviewedBy": {
-          "@type": "VeterinaryCare",
-          "@id": "https://snj-vet.com/#hospital",
-          "name": "에스앤제이 동물병원"
+          "@type": "Organization",
+          "@id": "https://parvogel.kr/#advisory",
+          "name": "파보겔 수의학 학술자문단"
         },
         "publisher": {
           "@type": "Organization",
-          "@id": "https://www.agrokorea.net/#organization",
+          "@id": "https://parvogel.kr/#organization",
           "name": "(주)한국아그로",
           "url": "https://parvogel.kr/",
           "logo": {
@@ -260,16 +310,16 @@ export function prerender() {
 
     const articleBodyHtml = markdownToSimpleHtml(post.content);
 
-    let postHtml = baseHtml
+    let postHtml = baseHtmlWithoutMainSchema
       .replace(/<title>.*?<\/title>/i, `<title>${escapeHtml(postMetaTitle)}</title>`)
-      .replace(/<meta name="description" content=".*?" \/>/i, `<meta name="description" content="${escapeHtml(postMetaDesc)}" />`)
+      .replace(/<meta\s+name="description"[\s\S]*?\/>/i, `<meta name="description" content="${escapeHtml(postMetaDesc)}" />`)
       .replace(/<link rel="canonical" href=".*?" \/>/i, `<link rel="canonical" href="${postUrl}" />`)
       .replace(/<meta property="og:title" content=".*?" \/>/i, `<meta property="og:title" content="${escapeHtml(postMetaTitle)}" />`)
-      .replace(/<meta property="og:description" content=".*?" \/>/i, `<meta property="og:description" content="${escapeHtml(postMetaDesc)}" />`)
+      .replace(/<meta\s+property="og:description"[\s\S]*?\/>/i, `<meta property="og:description" content="${escapeHtml(postMetaDesc)}" />`)
       .replace(/<meta property="og:url" content=".*?" \/>/i, `<meta property="og:url" content="${postUrl}" />`)
       .replace(/<meta property="og:image" content=".*?" \/>/i, `<meta property="og:image" content="${escapeHtml(postImage)}" />`)
       .replace(/<meta property="og:type" content=".*?" \/>/i, `<meta property="og:type" content="article" />`)
-      .replace(/<meta name="twitter:title" content=".*?" \/>/i, `<meta name="twitter:title" content="${escapeHtml(blogListMetaTitle)}" />`)
+      .replace(/<meta name="twitter:title" content=".*?" \/>/i, `<meta name="twitter:title" content="${escapeHtml(postMetaTitle)}" />`)
       .replace(/<meta name="twitter:description" content=".*?" \/>/i, `<meta name="twitter:description" content="${escapeHtml(postMetaDesc)}" />`)
       .replace(/<meta name="twitter:image" content=".*?" \/>/i, `<meta name="twitter:image" content="${escapeHtml(postImage)}" />`);
 

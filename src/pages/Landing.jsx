@@ -489,7 +489,7 @@ const Landing = () => {
             name: t('testimonials.t5Name', '홍효선 대표'),
             clinic: t('testimonials.t5Clinic', '반려조 가정 (앵무새 꼬미)'),
             role: t('testimonials.t5Role', '앵무새 보호자 24시간 회복 실화'),
-            content: t('testimonials.t5Content', '"앵무새(꼬미)가 갑작스런 설사로 낙조 위기였는데, 파보겔 한 방울 급여 후 다음 날 아침 거짓말처럼 설사가 뚝 멈추고 활력을 되찾았습니다. 조류에게도 정말 안심입니다."'),
+            content: t('testimonials.t5Content', '앵무새(꼬미)가 갑작스런 물설사로 낙조 위기였는데, 파보겔 한 방울을 부리 끝에 톡 급여한 후 다음 날 아침 거짓말처럼 설사가 뚝 멈추고 활력을 되찾았습니다. 소형 조류에게도 정말 안심입니다.'),
             rating: 5,
             badge: t('testimonials.t5Badge', '🦜 24시간 회복 실화'),
         },
@@ -503,6 +503,11 @@ const Landing = () => {
             badge: t('testimonials.t6Badge', '🩺 수의사 학술자문 총평'),
         },
     ]
+
+    const reviewCount = testimonials.length
+    const averageRating = reviewCount > 0
+        ? (testimonials.reduce((sum, item) => sum + (item.rating || 5), 0) / reviewCount).toFixed(1)
+        : '5.0'
 
     const products = [
         { id: 'parvogel-100ml', name: t('products.p1Name'), desc: t('products.p1Desc'), price: t('products.p1Price'), unit: t('products.bottle'), badge: t('products.popular') },
@@ -1436,6 +1441,23 @@ const Landing = () => {
                         <p className="section-subtitle">
                             {t('testimonials.subtitle')}
                         </p>
+                        <div
+                            className="mt-4 inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-amber-50 border border-amber-200/90 shadow-xs"
+                            aria-label={t('testimonials.ratingSummaryAria', { rating: averageRating, count: reviewCount, defaultValue: `평균 평점 ${averageRating}점 (5점 만점), 후기 ${reviewCount}건` })}
+                        >
+                            <div className="flex items-center gap-0.5 text-yellow-400" aria-hidden="true">
+                                {[...Array(5)].map((_, j) => (
+                                    <svg key={j} className="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                    </svg>
+                                ))}
+                            </div>
+                            <span className="text-sm font-black text-slate-900">{averageRating} / 5.0</span>
+                            <span className="text-slate-300" aria-hidden="true">|</span>
+                            <span className="text-xs sm:text-sm font-bold text-slate-700">
+                                {t('testimonials.ratingSummaryCount', { count: reviewCount, defaultValue: `실제 후기 ${reviewCount}건` })}
+                            </span>
+                        </div>
                     </div>
 
                     <div className="grid sm:grid-cols-2 gap-6 max-w-5xl mx-auto">

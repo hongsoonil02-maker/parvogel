@@ -353,6 +353,8 @@
     "t1Badge": "🐶 Poodle Owner",
     "t2Badge": "🐱 Multi-Pet Owner",
     "t5Badge": "🦜 24-Hour Recovery True Story",
+    "ratingSummaryCount": "{{count}} verified reviews",
+    "ratingSummaryAria": "Average rating {{rating}} out of 5 based on {{count}} reviews",
     "t6Badge": "🩺 Veterinary Academic Consultation Summary",
     "watchShorts": "Watch YouTube Shorts Directly"
   },

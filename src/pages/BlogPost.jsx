@@ -135,13 +135,13 @@ export default function BlogPost() {
           "name": post.author || "파보겔 학술연구팀"
         }],
         "reviewedBy": {
-          "@type": "VeterinaryCare",
-          "@id": "https://snj-vet.com/#hospital",
-          "name": "에스앤제이 동물병원"
+          "@type": "Organization",
+          "@id": "https://parvogel.kr/#advisory",
+          "name": "파보겔 수의학 학술자문단"
         },
         "publisher": {
           "@type": "Organization",
-          "@id": "https://www.agrokorea.net/#organization",
+          "@id": "https://parvogel.kr/#organization",
           "name": "(주)한국아그로",
           "url": "https://parvogel.kr/",
           "logo": {

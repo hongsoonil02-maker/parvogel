@@ -53,7 +53,7 @@
     </script>
 
     <!-- Schema.org Search Engine Entity Definition (Google & Naver Crawlers) -->
-    <script type="application/ld+json">
+    <script id="parvogel-main-schema" type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
@@ -62,14 +62,20 @@
           "@id": "https://parvogel.kr/#product",
           "name": "파보겔 (Parvogel)",
           "alternateName": ["동물용 파보겔", "반려동물 장 케어 파보겔", "Parvogel"],
-          "image": "https://parvogel.kr/og-image.png",
-          "description": "55일령 아기 강아지 7일간의 드라마틱한 회복 관찰 기록. 강아지·고양이 급성 묽은 변·구토·혈변·파보장염 증상 시 1초 펌프로 장 점막 코팅 및 독소 흡착 배출을 돕는 복합 포뮬러 보조사료.",
+          "image": [
+            "https://parvogel.kr/images/bottle_front.png",
+            "https://parvogel.kr/images/bottle_group.png",
+            "https://parvogel.kr/og-image.png"
+          ],
+          "description": "55일령 아기 강아지 7일간의 드라마틱한 회복 관찰 기록. 강아지·고양이·앵무새(반려조) 급성 묽은 변·구토·혈변·파보장염 증상 시 1초 펌프로 장 점막 코팅 및 독소 흡착 배출을 돕는 복합 포뮬러 보조사료.",
+          "sku": "PARVOGEL-100ML",
           "brand": {
             "@type": "Brand",
             "name": "파보겔 (Parvogel)"
           },
           "manufacturer": {
             "@type": "Organization",
+            "@id": "https://parvogel.kr/#organization",
             "name": "(주)한국아그로",
             "url": "https://parvogel.kr/"
           },
@@ -78,15 +84,89 @@
             "@type": "AggregateOffer",
             "url": "https://parvogel.kr/",
             "priceCurrency": "KRW",
-            "lowPrice": "18000",
-            "highPrice": "60000",
-            "offerCount": "3",
+            "lowPrice": 18000,
+            "highPrice": 60000,
+            "offerCount": 3,
             "availability": "https://schema.org/InStock",
             "seller": {
               "@type": "Organization",
+              "@id": "https://parvogel.kr/#organization",
               "name": "(주)한국아그로"
             }
-          }
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": 5.0,
+            "bestRating": 5,
+            "worstRating": 1,
+            "reviewCount": 4
+          },
+          "review": [
+            {
+              "@type": "Review",
+              "name": "새벽 공복토·물설사 응급 케어",
+              "inLanguage": "ko",
+              "reviewRating": {
+                "@type": "Rating",
+                "ratingValue": 5,
+                "bestRating": 5,
+                "worstRating": 1
+              },
+              "author": {
+                "@type": "Person",
+                "name": "김*연 집사님"
+              },
+              "reviewBody": "새벽 2시에 갑자기 노란 토를 하고 물설사를 해서 손이 덜덜 떨렸는데, 상비해 둔 파보겔을 입에 1초 톡 짜줬어요! 가루약은 거품 물고 다 뱉던 애가 간식인 줄 알고 냠냠 받아먹더니 아침에 보란 듯이 예쁜 맛동산을 봤습니다 😭 이제 우리 집 필수 상비겔이에요!"
+            },
+            {
+              "@type": "Review",
+              "name": "고양이 주사기 투약 스트레스 해방",
+              "inLanguage": "ko",
+              "reviewRating": {
+                "@type": "Rating",
+                "ratingValue": 5,
+                "bestRating": 5,
+                "worstRating": 1
+              },
+              "author": {
+                "@type": "Person",
+                "name": "박*현 집사님"
+              },
+              "reviewBody": "고양이 키우시는 분들은 알겠지만 주사기로 물약 먹이다가 할퀴고 숨고 난리도 아니잖아요. 파보겔은 오일펌프처럼 1초 만에 쏙 들어가니까 고양이도 스트레스를 안 받아요! 사료 바꾸고 무른 변 볼 때 이틀 급여했더니 바로 잡혔습니다."
+            },
+            {
+              "@type": "Review",
+              "name": "앵무새 보호자 24시간 회복 실화",
+              "inLanguage": "ko",
+              "reviewRating": {
+                "@type": "Rating",
+                "ratingValue": 5,
+                "bestRating": 5,
+                "worstRating": 1
+              },
+              "author": {
+                "@type": "Person",
+                "name": "홍효선 대표"
+              },
+              "reviewBody": "앵무새(꼬미)가 갑작스런 물설사로 낙조 위기였는데, 파보겔 한 방울을 부리 끝에 톡 급여한 후 다음 날 아침 거짓말처럼 설사가 뚝 멈추고 활력을 되찾았습니다. 소형 조류에게도 정말 안심입니다."
+            },
+            {
+              "@type": "Review",
+              "name": "55일령 파보 장염 푸들 집중 케어 회복 관찰",
+              "inLanguage": "ko",
+              "reviewRating": {
+                "@type": "Rating",
+                "ratingValue": 5,
+                "bestRating": 5,
+                "worstRating": 1
+              },
+              "author": {
+                "@type": "Person",
+                "name": "김동준 원장"
+              },
+              "reviewBody": "단순 장 트러블 케어를 넘어 구토와 기력 저하로 힘들어하는 어린 강아지·고양이도 거부감 없이 스스로 잘 받아먹는 뛰어난 기호성이 가장 큰 장점입니다. 가정 내 1차 안심 상비 보조사료로 적극 추천합니다."
+            }
+          ]
         },
         {
           "@type": "Organization",
