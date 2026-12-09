@@ -8,6 +8,7 @@ YouTube 1-Click OAuth Setup & Auto-Upload Script
 import os
 import sys
 import json
+import time
 import base64
 import argparse
 import subprocess
@@ -48,6 +49,10 @@ auth_code_holder = {"code": None, "error": None}
 class OAuthCallbackHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
+        if parsed.path == "/favicon.ico":
+            self.send_response(204)
+            self.end_headers()
+            return
         params = urllib.parse.parse_qs(parsed.query)
         if "code" in params:
             auth_code_holder["code"] = params["code"][0]
@@ -159,7 +164,7 @@ def verify_granted_scopes(access_token: str) -> list:
     return []
 
 
-def run_auth_and_upload(token_only: bool = False, sync_github: bool = False, timeout_sec: int = 300):
+def run_auth_and_upload(token_only: bool = False, sync_github: bool = False, timeout_sec: int = 300, open_browser: bool = True):
     print("=" * 65)
     print("🎬 [YOUTUBE SHORTS OAUTH SETUP (upload + force-ssl)]")
     print("=" * 65)
@@ -180,17 +185,22 @@ def run_auth_and_upload(token_only: bool = False, sync_github: bool = False, tim
     }
     auth_url = "https://accounts.google.com/o/oauth2/v2/auth?" + urllib.parse.urlencode(params)
 
-    print("\n👉 브라우저에서 Google 계정(파보겔 공식 유튜브 채널 계정) 승인을 진행합니다...", flush=True)
-    print(f"🔗 인증 URL (자동으로 안 열릴 시 복사): {auth_url}\n", flush=True)
-    try:
-        webbrowser.open(auth_url)
-    except Exception:
-        pass
+    if open_browser:
+        print("\n👉 브라우저에서 Google 계정(파보겔 공식 유튜브 채널 계정) 승인을 진행합니다...", flush=True)
+        print(f"🔗 인증 URL (자동으로 안 열릴 시 복사): {auth_url}\n", flush=True)
+        try:
+            webbrowser.open(auth_url)
+        except Exception:
+            pass
+    else:
+        print("\n⏳ 기존 브라우저 탭의 콜백(새로고침)을 수신 대기합니다...", flush=True)
 
     server = HTTPServer(("localhost", 8080), OAuthCallbackHandler)
-    server.timeout = timeout_sec
+    server.timeout = 5
+    deadline = time.time() + timeout_sec
     print(f"⏳ http://localhost:8080/ 에서 로그인 콜백 대기 중 (최대 {timeout_sec}초)...", flush=True)
-    server.handle_request()
+    while not auth_code_holder["code"] and not auth_code_holder["error"] and time.time() < deadline:
+        server.handle_request()
     server.server_close()
 
     if not auth_code_holder["code"]:
@@ -259,7 +269,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="YouTube OAuth setup with upload + comment(force-ssl) scopes")
     parser.add_argument("--token-only", action="store_true", help="Only refresh & save OAuth token without uploading videos")
     parser.add_argument("--sync-github", action="store_true", help="Also sync YOUTUBE_REFRESH_TOKEN to GitHub Actions Secrets")
+    parser.add_argument("--no-browser", action="store_true", help="Do not auto-open browser; listen for callback refresh")
     parser.add_argument("--timeout", type=int, default=300, help="Callback wait timeout in seconds")
     args = parser.parse_args()
-    ok = run_auth_and_upload(token_only=args.token_only, sync_github=args.sync_github, timeout_sec=args.timeout)
+    ok = run_auth_and_upload(
+        token_only=args.token_only,
+        sync_github=args.sync_github,
+        timeout_sec=args.timeout,
+        open_browser=not args.no_browser,
+    )
     sys.exit(0 if ok else 1)
