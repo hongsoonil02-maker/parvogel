@@ -436,9 +436,17 @@ class ParvogelRankingShortsGenerator:
             "-map", "[a_cat]",
             "-c:v", "libx264",
             "-preset", "fast",
-            "-crf", "19",
+            "-crf", "22",
+            "-maxrate", "3500k",
+            "-bufsize", "7000k",
+            "-pix_fmt", "yuv420p",
+            "-r", "30",
+            "-g", "60",
             "-c:a", "aac",
-            "-b:a", "192k",
+            "-b:a", "128k",
+            "-ar", "48000",
+            "-ac", "2",
+            "-movflags", "+faststart",
             out_path
         ]
 

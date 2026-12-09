@@ -124,6 +124,48 @@ class TestParvogelMarketingPipeline(unittest.TestCase):
         self.assertGreater(crlf_count, 5, "run_marketing_factory.bat must have CRLF lines")
         self.assertEqual(lf_only_count, 0, "run_marketing_factory.bat must have ZERO LF-only lines to prevent cmd.exe Exit Code 255!")
 
+    def test_instagram_rupload_retries_with_fresh_container_on_400(self):
+        import tempfile
+        from unittest.mock import patch, MagicMock
+        from adapters.instagram_adapter import InstagramAdapter
+
+        adapter = InstagramAdapter()
+        fd1, vid_path = tempfile.mkstemp(suffix=".mp4")
+        os.write(fd1, b"ftypmoov" + b"0" * 1024)
+        os.close(fd1)
+        fd2, light_path = tempfile.mkstemp(suffix=".mp4")
+        os.write(fd2, b"ftypmoov" + b"1" * 512)
+        os.close(fd2)
+
+        try:
+            init_1 = MagicMock(status_code=200)
+            init_1.json.return_value = {"id": "cid_1", "uri": "https://rupload.example/1"}
+            fail_400 = MagicMock(
+                status_code=400,
+                text='{"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"Request processing failed"}}',
+            )
+            init_2 = MagicMock(status_code=200)
+            init_2.json.return_value = {"id": "cid_2", "uri": "https://rupload.example/2"}
+            ok_200 = MagicMock(status_code=200, text='{"success":true}')
+
+            with patch("adapters.instagram_adapter.requests.post", side_effect=[init_1, fail_400, init_2, ok_200]) as m_post, \
+                 patch.object(adapter, "_transcode_ig_lightweight", return_value=light_path) as m_trans, \
+                 patch("adapters.instagram_adapter.time.sleep"):
+                cid = adapter._upload_local_reel_container("12345", "tok", vid_path, "caption")
+                self.assertEqual(cid, "cid_2")
+                self.assertEqual(m_post.call_count, 4)
+                m_trans.assert_called_once_with(vid_path)
+            self.assertFalse(os.path.exists(light_path), "temp lightweight file should be cleaned up")
+        finally:
+            for p in (vid_path, light_path):
+                if os.path.exists(p):
+                    os.remove(p)
+
+    def test_youtube_oauth_includes_force_ssl_scope(self):
+        import setup_youtube_auth
+        self.assertIn("https://www.googleapis.com/auth/youtube.upload", setup_youtube_auth.SCOPE)
+        self.assertIn("https://www.googleapis.com/auth/youtube.force-ssl", setup_youtube_auth.SCOPE)
+
 
 if __name__ == "__main__":
     unittest.main()

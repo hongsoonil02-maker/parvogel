@@ -111,12 +111,38 @@ class InstagramAdapter(BaseMarketingAdapter):
             print(f"[WARN] Faststart helper skipped: {e}")
         return video_path, None
 
+    def _transcode_ig_lightweight(self, video_path: str):
+        """Meta rupload 400 ProcessingFailedError 재시도용 경량 Reels 규격(CFR 30fps, yuv420p, <=2.5Mbps, AAC 128k, +faststart) 재인코딩"""
+        try:
+            import subprocess, tempfile
+            fd, tmp_path = tempfile.mkstemp(suffix=".mp4", prefix="ig_reencode_")
+            os.close(fd)
+            res = subprocess.run(
+                [
+                    "ffmpeg", "-y", "-i", video_path,
+                    "-c:v", "libx264", "-preset", "fast", "-crf", "24",
+                    "-maxrate", "2500k", "-bufsize", "5000k",
+                    "-pix_fmt", "yuv420p", "-r", "30", "-g", "60",
+                    "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2",
+                    "-movflags", "+faststart",
+                    tmp_path,
+                ],
+                capture_output=True, text=True, timeout=180
+            )
+            if res.returncode == 0 and os.path.exists(tmp_path) and os.path.getsize(tmp_path) > 0:
+                mb = os.path.getsize(tmp_path) / (1024 * 1024)
+                print(f"[INFO] Created Instagram-optimized lightweight MP4 ({mb:.2f} MB) for retry")
+                return tmp_path
+            if os.path.exists(tmp_path):
+                os.remove(tmp_path)
+        except Exception as e:
+            print(f"[WARN] Instagram lightweight transcode skipped: {e}")
+        return None
+
     def _upload_local_reel_container(self, ig_account_id: str, access_token: str, video_path: str, caption: str) -> str:
-        """Meta Resumable Upload 프로토콜을 사용해 로컬 비디오 직접 업로드"""
+        """Meta Resumable Upload 프로토콜을 사용해 로컬 비디오 직접 업로드 (간헐적 400 ProcessingFailedError 대응 새 컨테이너 재시도 포함)"""
         upload_src_path, tmp_faststart = self._ensure_faststart(video_path)
-        file_size = os.path.getsize(upload_src_path)
-        
-        # 1. 컨테이너 초기화 (upload_type=resumable) — v20.0 + 토큰 만료 핸들링
+        temp_files = [tmp_faststart] if tmp_faststart else []
         init_url = f"https://graph.facebook.com/v20.0/{ig_account_id}/media"
         init_payload = {
             "media_type": "REELS",
@@ -125,56 +151,82 @@ class InstagramAdapter(BaseMarketingAdapter):
             "share_to_feed": True,
             "access_token": access_token
         }
-        
+        max_upload_attempts = 3
+        lightweight_done = False
+
         try:
-            init_resp = requests.post(init_url, data=init_payload, timeout=15)
-            if init_resp.status_code not in [200, 201]:
-                # 토큰 만료(190) 감지
+            for attempt in range(1, max_upload_attempts + 1):
+                file_size = os.path.getsize(upload_src_path)
+
+                # 1. 컨테이너 초기화 (upload_type=resumable) — 실패 후 재시도 시 반드시 새 컨테이너 생성
+                init_resp = requests.post(init_url, data=init_payload, timeout=15)
+                if init_resp.status_code not in [200, 201]:
+                    try:
+                        err = init_resp.json().get("error", {})
+                        if err.get("code") == 190:
+                            print(f"[FAIL] Instagram token expired (190): {err.get('message', '')[:150]}")
+                            return ""
+                    except Exception:
+                        pass
+                    print(f"[FAIL] Instagram init error (attempt {attempt}/{max_upload_attempts}): {init_resp.status_code} - {init_resp.text[:200]}")
+                    if attempt < max_upload_attempts:
+                        time.sleep(5 * attempt)
+                        continue
+                    return ""
+
+                init_data = init_resp.json()
+                container_id = init_data.get("id")
+                upload_url = init_data.get("uri")
+
+                if not upload_url:
+                    print(f"[FAIL] Instagram upload uri missing in response: {init_data}")
+                    return ""
+
+                # 2. 로컬 비디오 바이너리 스트리밍 업로드 (rupload.facebook.com)
+                upload_headers = {
+                    "Authorization": f"OAuth {access_token}",
+                    "offset": "0",
+                    "file_size": str(file_size),
+                    "Content-Type": "application/octet-stream"
+                }
+
                 try:
-                    err = init_resp.json().get("error", {})
-                    if err.get("code") == 190:
-                        print(f"[FAIL] Instagram token expired (190): {err.get('message')[:150]}")
-                        return ""
-                except Exception:
-                    pass
-                print(f"[FAIL] Instagram init error: {init_resp.status_code} - {init_resp.text[:200]}")
-                return ""
-                
-            init_data = init_resp.json()
-            container_id = init_data.get("id")
-            upload_url = init_data.get("uri")
-            
-            if not upload_url:
-                print(f"[FAIL] Instagram upload uri missing in response: {init_data}")
-                return ""
-                
-            # 2. 로컬 비디오 바이너리 업로드 (rupload.facebook.com)
-            with open(upload_src_path, "rb") as vf:
-                video_bytes = vf.read()
-                
-            upload_headers = {
-                "Authorization": f"OAuth {access_token}",
-                "offset": "0",
-                "file_size": str(file_size),
-                "Content-Type": "application/octet-stream"
-            }
-            
-            up_resp = requests.post(upload_url, data=video_bytes, headers=upload_headers, timeout=120)
-            if up_resp.status_code in [200, 201]:
-                print(f"[INFO] Instagram local video uploaded to container: {container_id}")
-                return container_id
-            else:
-                print(f"[FAIL] Instagram binary upload failed: {up_resp.status_code} - {up_resp.text[:200]}")
-                return ""
+                    with open(upload_src_path, "rb") as vf:
+                        up_resp = requests.post(upload_url, data=vf, headers=upload_headers, timeout=120)
+                except Exception as up_err:
+                    print(f"[WARN] Instagram binary upload exception (attempt {attempt}/{max_upload_attempts}): {up_err}")
+                    if attempt < max_upload_attempts:
+                        time.sleep(5 * attempt)
+                        continue
+                    return ""
+
+                if up_resp.status_code in [200, 201]:
+                    print(f"[INFO] Instagram local video uploaded to container: {container_id} (attempt {attempt}, {file_size / (1024 * 1024):.2f} MB)")
+                    return container_id
+
+                print(f"[WARN] Instagram binary upload failed (attempt {attempt}/{max_upload_attempts}): {up_resp.status_code} - {up_resp.text[:200]}")
+                if attempt < max_upload_attempts:
+                    # 1차 실패 후 파일이 15MB 초과이거나 ProcessingFailedError면 Reels 최적 경량 재인코딩 후 새 컨테이너로 재시도
+                    if not lightweight_done and (file_size > 15 * 1024 * 1024 or "ProcessingFailedError" in up_resp.text):
+                        reencoded = self._transcode_ig_lightweight(video_path)
+                        if reencoded:
+                            upload_src_path = reencoded
+                            temp_files.append(reencoded)
+                            lightweight_done = True
+                    time.sleep(5 * attempt)
+
+            print("[FAIL] Instagram binary upload failed after all retry attempts")
+            return ""
         except Exception as e:
             print(f"[EXCEPTION] Instagram upload local reel: {e}")
             return ""
         finally:
-            if tmp_faststart and os.path.exists(tmp_faststart):
-                try:
-                    os.remove(tmp_faststart)
-                except Exception:
-                    pass
+            for tf in temp_files:
+                if tf and os.path.exists(tf):
+                    try:
+                        os.remove(tf)
+                    except Exception:
+                        pass
 
     def _publish_reel(self, ig_account_id: str, access_token: str, container_id: str) -> bool:
         status_url = f"https://graph.facebook.com/v20.0/{container_id}"
