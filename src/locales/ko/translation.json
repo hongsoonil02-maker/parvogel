@@ -366,7 +366,9 @@
     "phoneInvalidAlert": "연락처는 010-1234-5678 형식의 10~11자리 숫자(01로 시작)로 입력해 주세요.",
     "phoneTitle": "010-1234-5678 형식",
     "qtyInvalidAlert": "수량은 1~100 사이의 정수로 입력해 주세요.",
-    "recipientName": "수령인 성함"
+    "recipientName": "수령인 성함",
+    "fastTrackDescActive": "무통장 입금 주문 외에, 쿠팡 로켓배송, G마켓 공식몰, 카카오 쇼핑하기에서 즉시 간편 구매가 가능합니다.",
+    "gmarketQr": "G마켓 공식몰 주문"
   },
   "footer": {
     "desc": "우리 아이 갑작스런 구토·설사 골든타임을 지키는 1초 펌프 응급 상비겔 파보겔(ParvoGel). 체내 흡수 0% 고순도 나노 몬모릴로나이트로 여린 장을 안전하게 보호합니다.",
@@ -393,7 +395,8 @@
     "qrOrderGuide": "스마트폰 카메라로 즉시 주문",
     "kakao": "카카오 쇼핑",
     "emailAria": "이메일 문의하기",
-    "kakaoChannelLink": "카카오톡 1:1 상담 / 채널 추가"
+    "kakaoChannelLink": "카카오톡 1:1 상담 / 채널 추가",
+    "gmarket": "G마켓 공식몰"
   },
   "chat": {
     "openButton": "AI 맞춤 상담 챗봇 열기",
@@ -460,7 +463,8 @@
     "coupangShort": "쿠팡",
     "naverShort": "네이버",
     "chatShort": "상담",
-    "chatAria": "카카오톡 1:1 맞춤 상담 (새 창)"
+    "chatAria": "카카오톡 1:1 맞춤 상담 (새 창)",
+    "gmarketShort": "G마켓"
   },
   "store": {
     "comingSoon": "입점 예정"
@@ -688,7 +692,11 @@
     "moreMallsLink": "토스 · G마켓 · 옥션 · 11번가 공식몰 전체보기",
     "headerBuyCta": "공식몰 즉시구매",
     "headerBuyBadge": "카카오·쿠팡·네이버",
-    "kakaoDirectCta": "카카오쇼핑 바로구매"
+    "kakaoDirectCta": "카카오쇼핑 바로구매",
+    "gmarketCta": "G마켓 공식몰",
+    "gmarketSub": "스마일페이 · 쿠폰",
+    "gmarketAria": "G마켓 공식몰 구매 페이지로 이동 (새 창)",
+    "naverPausedNotice": "※ 네이버 스마트스토어는 아그로웰니스 공식몰 전환 작업으로 임시 휴지 중입니다. 쿠팡·G마켓·카카오쇼핑에서 정상 주문 가능합니다."
   },
   "videoSection": {
     "badge": "하남 사랑동물병원 실제 진료실 28초 기록",
@@ -827,7 +835,8 @@
     "mobileH1": "한밤중 강아지·고양이 설사·구토,",
     "mobileH1b": "주사기 없이 1초 펌프",
     "mobileBrand": "파보겔",
-    "mobilePrice": "100ml 18,000원 무료배송"
+    "mobilePrice": "100ml 18,000원 무료배송",
+    "mobileTrust": "체내 흡수 0% · 약 100회분 · 상온 18개월"
   },
   "heroV2": {
     "btnDoseApp": "체중별 급여 계산 앱",

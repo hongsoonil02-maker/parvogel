@@ -3,6 +3,7 @@ import { useParams, Link, Navigate } from 'react-router-dom';
 import SEO from '../components/SEO';
 import posts from '../data/posts.json';
 import { assetUrl, absoluteUrl } from '../config/site';
+import { getStoreUrl, isNaverStorePaused } from '../config/storeLinks';
 
 export default function BlogPost() {
   const { id } = useParams();
@@ -199,9 +200,22 @@ export default function BlogPost() {
         <div className="mt-16 p-8 bg-sky-50 rounded-2xl border border-sky-100 text-center">
           <h4 className="text-2xl font-bold text-gray-900 mb-2">새벽 2시에도 당황하지 않는 1초 펌프 안심 케어</h4>
           <p className="text-gray-600 mb-6">주사기 실랑이 없이 간식처럼 냠냠 핥아먹는 천연 나노 몬모릴로나이트 겔, 파보겔</p>
-          <a href="https://smartstore.naver.com/petschury/products/13718496355" target="_blank" rel="noopener noreferrer" className="inline-block px-8 py-4 bg-primary-700 text-white font-bold rounded-xl shadow-lg hover:bg-primary-800 transition-colors">
-            파보겔 공식 스토어 바로가기 ➔
-          </a>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <a href={getStoreUrl('coupang')} target="_blank" rel="noopener noreferrer" data-product-id="parvogel-100ml" className="inline-block px-6 py-3.5 bg-slate-900 text-white font-bold rounded-xl shadow-lg hover:bg-slate-800 transition-colors">
+              🚀 쿠팡 로켓배송 ➔
+            </a>
+            {!isNaverStorePaused() && (
+              <a href={getStoreUrl('naver')} target="_blank" rel="noopener noreferrer" data-product-id="parvogel-100ml" className="inline-block px-6 py-3.5 bg-[#028A3D] text-white font-bold rounded-xl shadow-lg hover:bg-[#027734] transition-colors">
+                🛍️ 네이버 스마트스토어 ➔
+              </a>
+            )}
+            <a href={getStoreUrl('gmarket')} target="_blank" rel="noopener noreferrer" data-product-id="parvogel-100ml" className="inline-block px-6 py-3.5 bg-[#00A859] text-white font-bold rounded-xl shadow-lg hover:bg-[#008F4C] transition-colors">
+              🛒 G마켓 공식몰 ➔
+            </a>
+            <a href={getStoreUrl('kakaoStore')} target="_blank" rel="noopener noreferrer" data-product-id="parvogel-100ml" className="inline-block px-6 py-3.5 bg-[#FEE500] text-[#191919] font-bold rounded-xl shadow-lg hover:bg-[#FDD800] border border-amber-300 transition-colors">
+              💬 카카오쇼핑 ➔
+            </a>
+          </div>
         </div>
 
         {/* Back link */}

@@ -438,7 +438,9 @@
     "phoneInvalidAlert": "Please enter a contact number in the format of 010-1234-5678 (10-11 digits starting with 01).",
     "phoneTitle": "Format: 010-1234-5678",
     "qtyInvalidAlert": "Please enter a quantity as an integer between 1 and 100.",
-    "recipientName": "Recipient's Name"
+    "recipientName": "Recipient's Name",
+    "fastTrackDescActive": "Order directly via Coupang Rocket Delivery, Gmarket Official, or Kakao Shopping.",
+    "gmarketQr": "Gmarket Official Order"
   },
   "footer": {
     "desc": "New standard for neonatal diarrhea care in all livestock. Protecting survival rates with ultra-fine montmorillonite.",
@@ -465,7 +467,8 @@
     "kakao": "Kakao Shopping",
     "emailAria": "Email Inquiry",
     "kakaoChannelLink": "1:1 Consultation on KakaoTalk / Add Channel",
-    "qrOrderGuide": "Order instantly with your smartphone camera"
+    "qrOrderGuide": "Order instantly with your smartphone camera",
+    "gmarket": "Gmarket Official"
   },
   "chat": {
     "openButton": "Open AI Clinical Assistant",
@@ -524,7 +527,8 @@
     "coupangShort": "Coupang",
     "naverShort": "Naver",
     "chatShort": "Chat",
-    "chatAria": "1:1 Custom Consultation via KakaoTalk (new window)"
+    "chatAria": "1:1 Custom Consultation via KakaoTalk (new window)",
+    "gmarketShort": "Gmarket"
   },
   "animalSelector": {
     "tag": "🐾 Customized Solution for All Neonatal Animals",
@@ -830,7 +834,11 @@
     "moreMallsLink": "Toss · Gmarket · Auction · 11st Official Store View All",
     "headerBuyCta": "Instant Purchase from Official Store",
     "headerBuyBadge": "Kakao·Coupang·Naver",
-    "kakaoDirectCta": "Buy Directly on Kakao Shopping"
+    "kakaoDirectCta": "Buy Directly on Kakao Shopping",
+    "gmarketCta": "Gmarket Official",
+    "gmarketSub": "SmilePay · Coupon",
+    "gmarketAria": "Go to Gmarket Official Store (opens in new window)",
+    "naverPausedNotice": "Note: Naver SmartStore is temporarily paused during our official store transition. Order anytime via Coupang, Gmarket, or Kakao Shopping."
   },
   "videoSection": {
     "badge": "28-Second Record from Hanam Love Animal Hospital's Actual Examination Room",
@@ -969,7 +977,8 @@
     "mobileH1": "Midnight diarrhea or vomiting in dogs and cats?",
     "mobileH1b": "No syringe, 1-second pump",
     "mobileBrand": "ParvoGel",
-    "mobilePrice": "100ml 18,000 KRW, free shipping"
+    "mobilePrice": "100ml 18,000 KRW, free shipping",
+    "mobileTrust": "0% systemic absorption · ~100 pumps · 18-mo room temp"
   },
   "heroV2": {
     "btnDoseApp": "Weight-based feeding calculator app",

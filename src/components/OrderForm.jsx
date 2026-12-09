@@ -1,6 +1,6 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
-import { getStoreUrl } from '../config/storeLinks'
+import { getStoreUrl, isNaverStorePaused } from '../config/storeLinks'
 import { trackFormStart, trackFormFieldFocus, trackFormError, trackCTAClick } from '../utils/kakaoPixel'
 
 /**
@@ -55,22 +55,11 @@ const OrderForm = ({
                     </span>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-700 mb-3.5 leading-relaxed break-keep">
-                    {t('order.fastTrackDesc', '무통장 입금 주문 외에, 카카오 쇼핑하기(카카오페이), 쿠팡 로켓배송, 네이버 스마트스토어에서 즉시 간편 구매가 가능합니다.')}
+                    {isNaverStorePaused()
+                        ? t('order.fastTrackDescActive', '무통장 입금 주문 외에, 쿠팡 로켓배송, G마켓 공식몰, 카카오 쇼핑하기에서 즉시 간편 구매가 가능합니다.')
+                        : t('order.fastTrackDesc', '무통장 입금 주문 외에, 쿠팡 로켓배송, 네이버 스마트스토어, G마켓, 카카오 쇼핑하기에서 즉시 간편 구매가 가능합니다.')}
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    <a
-                        href={getStoreUrl('kakaoStore')}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        referrerPolicy="no-referrer-when-downgrade"
-                        data-product-id={formData.product || 'parvogel-100ml'}
-                        aria-label={t('stores.kakaoAria', '카카오 쇼핑하기 구매 페이지로 이동 (새 창)')}
-                        onClick={() => trackCTAClick('form_kakao_store', '카카오 쇼핑하기', 'order_form_fasttrack', 'kakao_store')}
-                        className="min-h-[46px] py-2.5 px-3 rounded-xl bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] font-black text-xs sm:text-sm text-center transition-all shadow flex items-center justify-center gap-1.5 border border-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-1"
-                    >
-                        <span>💬 {t('order.kakaoBtn', '카카오 쇼핑하기')}</span>
-                        <span aria-hidden="true">➔</span>
-                    </a>
+                <div className={`grid grid-cols-2 ${isNaverStorePaused() ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-2`}>
                     <a
                         href={getStoreUrl('coupang')}
                         target="_blank"
@@ -84,17 +73,45 @@ const OrderForm = ({
                         <span>🚀 {t('order.coupangBtn', '쿠팡 로켓배송')}</span>
                         <span aria-hidden="true">➔</span>
                     </a>
+                    {!isNaverStorePaused() && (
+                        <a
+                            href={getStoreUrl('naver')}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            referrerPolicy="no-referrer-when-downgrade"
+                            data-product-id={formData.product || 'parvogel-100ml'}
+                            aria-label={t('stores.naverAria', '네이버 스마트스토어 구매 페이지로 이동 (새 창)')}
+                            onClick={() => trackCTAClick('form_naver_store', '네이버 스마트스토어', 'order_form_fasttrack', 'naver_store')}
+                            className="min-h-[46px] py-2.5 px-3 rounded-xl bg-[#028A3D] hover:bg-[#027734] text-white font-black text-xs sm:text-sm text-center transition-all shadow flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-1"
+                        >
+                            <span>🛍️ {t('order.smartstoreBtn', '네이버 스마트스토어')}</span>
+                            <span aria-hidden="true">➔</span>
+                        </a>
+                    )}
                     <a
-                        href={getStoreUrl('naver')}
+                        href={getStoreUrl('gmarket')}
                         target="_blank"
                         rel="noopener noreferrer"
                         referrerPolicy="no-referrer-when-downgrade"
                         data-product-id={formData.product || 'parvogel-100ml'}
-                        aria-label={t('stores.naverAria', '네이버 스마트스토어 구매 페이지로 이동 (새 창)')}
-                        onClick={() => trackCTAClick('form_naver_store', '네이버 스마트스토어', 'order_form_fasttrack', 'naver_store')}
-                        className="min-h-[46px] py-2.5 px-3 rounded-xl bg-[#028A3D] hover:bg-[#027734] text-white font-black text-xs sm:text-sm text-center transition-all shadow flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-1"
+                        aria-label={t('stores.gmarketAria', 'G마켓 공식몰 구매 페이지로 이동 (새 창)')}
+                        onClick={() => trackCTAClick('form_gmarket', 'G마켓 공식몰', 'order_form_fasttrack', 'gmarket')}
+                        className="min-h-[46px] py-2.5 px-3 rounded-xl bg-[#00A859] hover:bg-[#008F4C] text-white font-black text-xs sm:text-sm text-center transition-all shadow flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-1"
                     >
-                        <span>🛍️ {t('order.smartstoreBtn', '네이버 스마트스토어')}</span>
+                        <span>🛒 {t('stores.gmarketCta', 'G마켓 공식몰')}</span>
+                        <span aria-hidden="true">➔</span>
+                    </a>
+                    <a
+                        href={getStoreUrl('kakaoStore')}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        referrerPolicy="no-referrer-when-downgrade"
+                        data-product-id={formData.product || 'parvogel-100ml'}
+                        aria-label={t('stores.kakaoAria', '카카오 쇼핑하기 구매 페이지로 이동 (새 창)')}
+                        onClick={() => trackCTAClick('form_kakao_store', '카카오 쇼핑하기', 'order_form_fasttrack', 'kakao_store')}
+                        className="min-h-[46px] py-2.5 px-3 rounded-xl bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] font-black text-xs sm:text-sm text-center transition-all shadow flex items-center justify-center gap-1.5 border border-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-1"
+                    >
+                        <span>💬 {t('order.kakaoBtn', '카카오 쇼핑하기')}</span>
                         <span aria-hidden="true">➔</span>
                     </a>
                 </div>

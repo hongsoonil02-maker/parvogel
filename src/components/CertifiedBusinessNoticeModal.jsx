@@ -1,5 +1,5 @@
 import React from 'react'
-import { getStoreUrl } from '../config/storeLinks'
+import { getStoreUrl, isNaverStorePaused } from '../config/storeLinks'
 
 /**
  * 일반인 및 미인증 사업자 대상 정중한 무료 샘플 지원 안내 및 일반 구매 전환 모달
@@ -75,15 +75,27 @@ const CertifiedBusinessNoticeModal = ({
                             >
                                 <span>🚀 쿠팡 로켓</span>
                             </a>
-                            <a
-                                href={getStoreUrl('naver')}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                referrerPolicy="no-referrer-when-downgrade"
-                                className="min-h-[44px] py-2.5 px-3 rounded-xl bg-[#028A3D] hover:bg-[#027734] text-white font-black text-xs sm:text-sm text-center transition-all shadow flex items-center justify-center gap-1"
-                            >
-                                <span>🛍️ 네이버 공식몰</span>
-                            </a>
+                            {isNaverStorePaused() ? (
+                                <a
+                                    href={getStoreUrl('gmarket')}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    referrerPolicy="no-referrer-when-downgrade"
+                                    className="min-h-[44px] py-2.5 px-3 rounded-xl bg-[#00A859] hover:bg-[#008F4C] text-white font-black text-xs sm:text-sm text-center transition-all shadow flex items-center justify-center gap-1"
+                                >
+                                    <span>🛒 G마켓 공식몰</span>
+                                </a>
+                            ) : (
+                                <a
+                                    href={getStoreUrl('naver')}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    referrerPolicy="no-referrer-when-downgrade"
+                                    className="min-h-[44px] py-2.5 px-3 rounded-xl bg-[#028A3D] hover:bg-[#027734] text-white font-black text-xs sm:text-sm text-center transition-all shadow flex items-center justify-center gap-1"
+                                >
+                                    <span>🛍️ 네이버 공식몰</span>
+                                </a>
+                            )}
                         </div>
                     </div>
 

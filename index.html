@@ -3,9 +3,6 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <meta http-equiv="Pragma" content="no-cache" />
-    <meta http-equiv="Expires" content="0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -190,8 +187,12 @@
 
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://t1.daumcdn.net" crossorigin>
+    <link rel="dns-prefetch" href="https://t1.daumcdn.net">
     <link rel="preconnect" href="https://www.coupang.com">
     <link rel="preconnect" href="https://smartstore.naver.com">
+    <link rel="preconnect" href="https://item.gmarket.co.kr">
+    <link rel="preload" as="image" href="/images/bottle_front.png" fetchpriority="high">
     <link rel="preload" as="style"
         href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
     <link rel="stylesheet"
@@ -202,15 +203,24 @@
     </style>
 
     <!-- Kakao Pixel & SDK (파보겔 한국아그로) -->
-    <!-- 렌더 차단 방지(INP/LCP 개선): kp.js 를 비동기로 로드하고 로드 완료 후 pageView 전송 -->
+    <!-- 렌더 차단 방지 + 빠른 클릭 유실 방지 큐(__kakaoPixelQueue) 플러시 -->
     <script type="text/javascript">
+        window.__kakaoPixelQueue = window.__kakaoPixelQueue || [];
         (function () {
             var s = document.createElement('script');
             s.async = true;
             s.charset = 'UTF-8';
             s.src = 'https://t1.daumcdn.net/kas/static/kp.js';
             s.onload = function () {
-                try { window.kakaoPixel('9019188145294848683').pageView(); } catch (e) { /* ignore */ }
+                try {
+                    var px = window.kakaoPixel('9019188145294848683');
+                    px.pageView();
+                    var q = window.__kakaoPixelQueue || [];
+                    window.__kakaoPixelQueue = [];
+                    for (var i = 0; i < q.length; i++) {
+                        try { q[i](px); } catch (qe) { /* ignore */ }
+                    }
+                } catch (e) { /* ignore */ }
             };
             document.head.appendChild(s);
         })();

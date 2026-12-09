@@ -1,6 +1,6 @@
 import React, { useState, useRef, useMemo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { getStoreUrl } from '../config/storeLinks';
+import { getStoreUrl, isNaverStorePaused } from '../config/storeLinks';
 import { trackVideoPlay, trackVideoProgress, trackCTAClick } from '../utils/kakaoPixel';
 
 export default function ParvogelClinicalDocumentary() {
@@ -173,31 +173,7 @@ export default function ParvogelClinicalDocumentary() {
             </ul>
 
             <div className="pt-1 space-y-2.5">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                <a
-                  href={getStoreUrl('kakaoStore')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  data-product-id="parvogel-100ml"
-                  aria-label={t('stores.kakaoAria', '카카오 쇼핑하기 구매 페이지로 이동 (새 창)')}
-                  onClick={() => trackCTAClick('video_kakao_store', '카카오 쇼핑하기', 'clinical_video_cta', 'kakao_store')}
-                  className="min-h-[48px] px-4 py-3 rounded-2xl bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] border border-amber-300 font-extrabold text-sm shadow-md transition-all flex items-center justify-center text-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
-                >
-                  {t('stores.kakaoCta', '카카오 쇼핑하기')}
-                </a>
-                <a
-                  href={getStoreUrl('naver')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  data-product-id="parvogel-100ml"
-                  aria-label={t('stores.naverAria', '네이버 스마트스토어 구매 페이지로 이동 (새 창)')}
-                  onClick={() => trackCTAClick('video_naver_store', '네이버 스마트스토어', 'clinical_video_cta', 'naver_store')}
-                  className="min-h-[48px] px-4 py-3 rounded-2xl bg-[#028A3D] hover:bg-[#027734] text-white font-extrabold text-sm shadow-md transition-all flex items-center justify-center text-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
-                >
-                  {t('stores.naverCta', '네이버 스마트스토어')}
-                </a>
+              <div className={`grid grid-cols-1 ${isNaverStorePaused() ? 'sm:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-4'} gap-2.5`}>
                 <a
                   href={getStoreUrl('coupang')}
                   target="_blank"
@@ -209,6 +185,44 @@ export default function ParvogelClinicalDocumentary() {
                   className="min-h-[48px] px-4 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm shadow-md transition-all flex items-center justify-center text-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
                 >
                   {t('stores.coupangCta', '쿠팡 로켓배송')}
+                </a>
+                {!isNaverStorePaused() && (
+                  <a
+                    href={getStoreUrl('naver')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    data-product-id="parvogel-100ml"
+                    aria-label={t('stores.naverAria', '네이버 스마트스토어 구매 페이지로 이동 (새 창)')}
+                    onClick={() => trackCTAClick('video_naver_store', '네이버 스마트스토어', 'clinical_video_cta', 'naver_store')}
+                    className="min-h-[48px] px-4 py-3 rounded-2xl bg-[#028A3D] hover:bg-[#027734] text-white font-extrabold text-sm shadow-md transition-all flex items-center justify-center text-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
+                  >
+                    {t('stores.naverCta', '네이버 스마트스토어')}
+                  </a>
+                )}
+                <a
+                  href={getStoreUrl('gmarket')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  data-product-id="parvogel-100ml"
+                  aria-label={t('stores.gmarketAria', 'G마켓 공식몰 구매 페이지로 이동 (새 창)')}
+                  onClick={() => trackCTAClick('video_gmarket', 'G마켓 공식몰', 'clinical_video_cta', 'gmarket')}
+                  className="min-h-[48px] px-4 py-3 rounded-2xl bg-[#00A859] hover:bg-[#008F4C] text-white font-extrabold text-sm shadow-md transition-all flex items-center justify-center text-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
+                >
+                  {t('stores.gmarketCta', 'G마켓 공식몰')}
+                </a>
+                <a
+                  href={getStoreUrl('kakaoStore')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  data-product-id="parvogel-100ml"
+                  aria-label={t('stores.kakaoAria', '카카오 쇼핑하기 구매 페이지로 이동 (새 창)')}
+                  onClick={() => trackCTAClick('video_kakao_store', '카카오 쇼핑하기', 'clinical_video_cta', 'kakao_store')}
+                  className="min-h-[48px] px-4 py-3 rounded-2xl bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] border border-amber-300 font-extrabold text-sm shadow-md transition-all flex items-center justify-center text-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
+                >
+                  {t('stores.kakaoCta', '카카오 쇼핑하기')}
                 </a>
               </div>
               <div className="text-center md:text-start">

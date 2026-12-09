@@ -1,10 +1,11 @@
 ﻿import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { getStoreUrl } from '../config/storeLinks';
+import { getStoreUrl, isNaverStorePaused } from '../config/storeLinks';
 import { trackOutboundMarketClick } from '../utils/analytics';
 
 export default function StickyBottomCTA() {
   const { t } = useTranslation();
+  const naverPaused = isNaverStorePaused();
 
   const handleMarketClick = (storeId, location) => {
     trackOutboundMarketClick(storeId, location);
@@ -32,20 +33,6 @@ export default function StickyBottomCTA() {
 
         <div className="grid grid-cols-4 md:flex items-center gap-1 sm:gap-2 w-full md:w-auto">
           <a
-            href={getStoreUrl('kakaoStore')}
-            onClick={() => handleMarketClick('kakaostore', 'sticky_bottom')}
-            target="_blank"
-            rel="noopener noreferrer"
-            referrerPolicy="no-referrer-when-downgrade"
-            data-product-id="parvogel-100ml"
-            aria-label={t('stores.kakaoAria', '카카오 쇼핑하기 구매 페이지로 이동 (새 창)')}
-            className="min-w-0 min-h-[44px] md:flex-initial px-1 sm:px-4 py-2 bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] font-black text-[11px] sm:text-sm rounded-xl shadow-xs border border-amber-300 transition-all flex items-center justify-center gap-0.5 sm:gap-1.5 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-1"
-          >
-            <span className="shrink-0 text-[11px] sm:text-sm" aria-hidden="true">🟡</span>
-            <span className="truncate">{t('stickyCta.kakaoShort', '카카오쇼핑')}</span>
-          </a>
-
-          <a
             href={getStoreUrl('coupang')}
             onClick={() => handleMarketClick('coupang', 'sticky_bottom')}
             target="_blank"
@@ -59,18 +46,48 @@ export default function StickyBottomCTA() {
             <span className="truncate">{t('stickyCta.coupangShort', '쿠팡')}</span>
           </a>
 
+          {naverPaused ? (
+            <a
+              href={getStoreUrl('gmarket')}
+              onClick={() => handleMarketClick('gmarket', 'sticky_bottom')}
+              target="_blank"
+              rel="noopener noreferrer"
+              referrerPolicy="no-referrer-when-downgrade"
+              data-product-id="parvogel-100ml"
+              aria-label={t('stores.gmarketAria', 'G마켓 공식몰 구매 페이지로 이동 (새 창)')}
+              className="min-w-0 min-h-[44px] md:flex-initial px-1 sm:px-4 py-2 bg-[#028A3D] hover:bg-[#027734] text-white font-black text-[11px] sm:text-sm rounded-xl shadow-sm transition-all flex items-center justify-center gap-0.5 sm:gap-1.5 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-1"
+            >
+              <span className="shrink-0 text-[11px] sm:text-sm" aria-hidden="true">🛒</span>
+              <span className="truncate">{t('stickyCta.gmarketShort', 'G마켓')}</span>
+            </a>
+          ) : (
+            <a
+              href={getStoreUrl('naver')}
+              onClick={() => handleMarketClick('smartstore', 'sticky_bottom')}
+              target="_blank"
+              rel="noopener noreferrer"
+              referrerPolicy="no-referrer-when-downgrade"
+              data-product-id="parvogel-100ml"
+              aria-label={t('stores.naverAria', '네이버 스마트스토어 구매 페이지로 이동 (새 창)')}
+              className="min-w-0 min-h-[44px] md:flex-initial px-1 sm:px-4 py-2 bg-[#028A3D] hover:bg-[#027734] text-white font-black text-[11px] sm:text-sm rounded-xl shadow-sm transition-all flex items-center justify-center gap-0.5 sm:gap-1.5 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-1"
+            >
+              <span className="shrink-0 text-[11px] sm:text-sm" aria-hidden="true">🛍️</span>
+              <span className="truncate">{t('stickyCta.naverShort', '네이버')}</span>
+            </a>
+          )}
+
           <a
-            href={getStoreUrl('naver')}
-            onClick={() => handleMarketClick('smartstore', 'sticky_bottom')}
+            href={getStoreUrl('kakaoStore')}
+            onClick={() => handleMarketClick('kakaostore', 'sticky_bottom')}
             target="_blank"
             rel="noopener noreferrer"
             referrerPolicy="no-referrer-when-downgrade"
             data-product-id="parvogel-100ml"
-            aria-label={t('stores.naverAria', '네이버 스마트스토어 구매 페이지로 이동 (새 창)')}
-            className="min-w-0 min-h-[44px] md:flex-initial px-1 sm:px-4 py-2 bg-[#028A3D] hover:bg-[#027734] text-white font-black text-[11px] sm:text-sm rounded-xl shadow-sm transition-all flex items-center justify-center gap-0.5 sm:gap-1.5 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-1"
+            aria-label={t('stores.kakaoAria', '카카오 쇼핑하기 구매 페이지로 이동 (새 창)')}
+            className="min-w-0 min-h-[44px] md:flex-initial px-1 sm:px-4 py-2 bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] font-black text-[11px] sm:text-sm rounded-xl shadow-xs border border-amber-300 transition-all flex items-center justify-center gap-0.5 sm:gap-1.5 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-1"
           >
-            <span className="shrink-0 text-[11px] sm:text-sm" aria-hidden="true">🛍️</span>
-            <span className="truncate">{t('stickyCta.naverShort', '네이버')}</span>
+            <span className="shrink-0 text-[11px] sm:text-sm" aria-hidden="true">🟡</span>
+            <span className="truncate">{t('stickyCta.kakaoShort', '카카오쇼핑')}</span>
           </a>
 
           <a

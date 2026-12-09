@@ -32,6 +32,42 @@ function getPixel() {
     return null;
 }
 
+/**
+ * Execute a Kakao Pixel callback immediately when kp.js is ready,
+ * or enqueue into window.__kakaoPixelQueue so fast clicks before SDK load are never lost.
+ */
+function runWithKakaoPixel(fn) {
+    const px = getPixel();
+    if (px) {
+        try {
+            fn(px);
+        } catch {
+            /* ignore */
+        }
+        return true;
+    }
+    if (typeof window !== 'undefined') {
+        window.__kakaoPixelQueue = window.__kakaoPixelQueue || [];
+        let executed = false;
+        const wrapped = (loadedPx) => {
+            if (executed) return;
+            executed = true;
+            try {
+                fn(loadedPx);
+            } catch {
+                /* ignore */
+            }
+        };
+        window.__kakaoPixelQueue.push(wrapped);
+        setTimeout(() => {
+            if (executed) return;
+            const latePx = getPixel();
+            if (latePx) wrapped(latePx);
+        }, 350);
+    }
+    return false;
+}
+
 function getGA4() {
     try {
         if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
@@ -62,24 +98,22 @@ function pushGTM(eventName, parameters = {}) {
 }
 
 export function trackKakaoViewContent(contentId = 'parvogel_golden_time') {
-    const px = getPixel();
-    if (!px) return;
-    try {
-        px.viewContent({
-            products: [
-                {
-                    id: contentId,
-                    name: '파보겔 100ml (ParvoGel)',
-                    quantity: '1',
-                    price: '18000',
-                },
-            ],
-        });
-    } catch {
-        /* ignore */
-    }
+    runWithKakaoPixel((px) => {
+        if (typeof px.viewContent === 'function') {
+            px.viewContent({
+                products: [
+                    {
+                        id: contentId,
+                        name: '파보겔 100ml (ParvoGel)',
+                        quantity: '1',
+                        price: '18000',
+                    },
+                ],
+            });
+        }
+    });
     
-    // GA4 page_view with enhanced ecommerce
+    // GA4 view_item (independent of Kakao Pixel availability)
     const ga4 = getGA4();
     if (ga4) {
         ga4('event', 'view_item', {
@@ -102,30 +136,25 @@ export function trackKakaoViewContent(contentId = 'parvogel_golden_time') {
  * Uses standardized UTM parameters from attribution.js
  */
 export function trackKakaoMallClick(mallKey, productId = 'parvogel-100ml', placement = 'unknown', platform = 'unknown') {
-    const px = getPixel();
     const ga4 = getGA4();
     const tag = `mall_${mallKey}`;
     const unitPrice = String(getUnitPrice(productId));
     const product = { id: `${tag}_${productId}`, name: `파보겔 (${mallKey})`, quantity: '1', price: unitPrice };
     
-    // Kakao Pixel
-    if (px) {
-        try {
-            if (typeof px.addToCart === 'function') {
-                px.addToCart({
-                    total_quantity: '1',
-                    total_price: unitPrice,
-                    currency: 'KRW',
-                    products: [product],
-                });
-            }
-            if (typeof px.participation === 'function') {
-                px.participation(tag);
-            }
-        } catch {
-            /* ignore */
+    // Kakao Pixel (queued automatically if kp.js is still loading)
+    runWithKakaoPixel((px) => {
+        if (typeof px.addToCart === 'function') {
+            px.addToCart({
+                total_quantity: '1',
+                total_price: unitPrice,
+                currency: 'KRW',
+                products: [product],
+            });
         }
-    }
+        if (typeof px.participation === 'function') {
+            px.participation(tag);
+        }
+    });
     
     // GA4 select_item with enhanced ecommerce
     if (ga4) {
@@ -157,17 +186,12 @@ export function trackKakaoMallClick(mallKey, productId = 'parvogel-100ml', place
 }
 
 export function trackKakaoChannelChat() {
-    const px = getPixel();
     const ga4 = getGA4();
-    if (px) {
-        try {
-            if (typeof px.participation === 'function') {
-                px.participation('kakao_channel_chat');
-            }
-        } catch {
-            /* ignore */
+    runWithKakaoPixel((px) => {
+        if (typeof px.participation === 'function') {
+            px.participation('kakao_channel_chat');
         }
-    }
+    });
     if (ga4) {
         ga4('event', 'contact', {
             method: 'kakao_channel',
@@ -179,40 +203,35 @@ export function trackKakaoChannelChat() {
 
 export function trackKakaoFormSubmit(requestType = 'consumer', quantity = 1, productId = 'parvogel-100ml') {
     clarityEvent(`order_submit_${requestType}`);
-    const px = getPixel();
     const ga4 = getGA4();
     const qty = Math.max(1, Number(quantity) || 1);
     const unitPrice = getUnitPrice(productId);
     const totalPrice = qty * unitPrice;
     
     // Kakao Pixel
-    if (px) {
-        try {
-            if (typeof px.completeRegistration === 'function') {
-                px.completeRegistration(`submit_${requestType}`);
-            }
-            if (typeof px.participation === 'function') {
-                px.participation(`submit_${requestType}`);
-            }
-            if ((requestType === 'consumer' || requestType === 'wholesale') && typeof px.purchase === 'function') {
-                px.purchase({
-                    total_quantity: String(qty),
-                    total_price: String(totalPrice),
-                    currency: 'KRW',
-                    products: [
-                        {
-                            id: productId || requestType,
-                            name: `파보겔 직영 주문 (${productId || '100ml'})`,
-                            quantity: String(qty),
-                            price: String(unitPrice),
-                        },
-                    ],
-                });
-            }
-        } catch {
-            /* ignore */
+    runWithKakaoPixel((px) => {
+        if (typeof px.completeRegistration === 'function') {
+            px.completeRegistration(`submit_${requestType}`);
         }
-    }
+        if (typeof px.participation === 'function') {
+            px.participation(`submit_${requestType}`);
+        }
+        if ((requestType === 'consumer' || requestType === 'wholesale') && typeof px.purchase === 'function') {
+            px.purchase({
+                total_quantity: String(qty),
+                total_price: String(totalPrice),
+                currency: 'KRW',
+                products: [
+                    {
+                        id: productId || requestType,
+                        name: `파보겔 직영 주문 (${productId || '100ml'})`,
+                        quantity: String(qty),
+                        price: String(unitPrice),
+                    },
+                ],
+            });
+        }
+    });
     
     // GA4 begin_checkout / purchase
     if (ga4) {
