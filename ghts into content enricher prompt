@@ -1,0 +1,64 @@
+[1mdiff --git a/marketing_factory/core/content_enricher.py b/marketing_factory/core/content_enricher.py[m
+[1mindex 678e202..dcf63da 100644[m
+[1m--- a/marketing_factory/core/content_enricher.py[m
+[1m+++ b/marketing_factory/core/content_enricher.py[m
+[36m@@ -214,8 +214,59 @@[m [mclass ParvogelContentEnricher:[m
+ [m
+         return self._sanitize_narrative(narrative_out)[m
+ [m
+[32m+[m[32m    def _load_realtime_insights_feedback(self) -> str:[m
+[32m+[m[32m        import os[m
+[32m+[m[32m        import json[m
+[32m+[m[32m        insights_path = os.path.join("data", "daily_insights.json")[m
+[32m+[m[32m        if not os.path.exists(insights_path):[m
+[32m+[m[32m            return ""[m
+[32m+[m[32m        try:[m
+[32m+[m[32m            with open(insights_path, "r", encoding="utf-8") as f:[m
+[32m+[m[32m                data = json.load(f)[m
+[32m+[m[32m            ga4 = data.get("ga4", {})[m
+[32m+[m[32m            traffic = ga4.get("traffic", [])[m
+[32m+[m[32m            conversions = ga4.get("conversions", [])[m
+[32m+[m[32m            clarity = data.get("clarity", {})[m
+[32m+[m
+[32m+[m[32m            lines = [][m
+[32m+[m[32m            for row in traffic:[m
+[32m+[m[32m                dur = float(row.get("avg_duration_sec", 0))[m
+[32m+[m[32m                if dur >= 30.0:[m
+[32m+[m[32m                    lines.append([m
+[32m+[m[32m                        f"- Channel `{row.get('source_medium')}` (utm_content: `{row.get('utm_content')}`): "[m
+[32m+[m[32m                        f"avg_duration {dur}s, sessions {row.get('sessions')}"[m
+[32m+[m[32m                    )[m
+[32m+[m[32m            for conv in conversions:[m
+[32m+[m[32m                clicks = int(conv.get("outbound_clicks", 0))[m
+[32m+[m[32m                if clicks > 0:[m
+[32m+[m[32m                    lines.append([m
+[32m+[m[32m                        f"- Conversion `{conv.get('source_medium')}` (utm_content: `{conv.get('utm_content')}`): "[m
+[32m+[m[32m                        f"outbound_market_clicks {clicks}"[m
+[32m+[m[32m                    )[m
+[32m+[m
+[32m+[m[32m            clarity_note = ""[m
+[32m+[m[32m            if isinstance(clarity, list) and clarity:[m
+[32m+[m[32m                clarity_note = f"Clarity behavioral metrics ({len(clarity)} indicators) active."[m
+[32m+[m[32m            elif isinstance(clarity, dict) and "error" not in clarity:[m
+[32m+[m[32m                clarity_note = "Clarity behavioral metrics active."[m
+[32m+[m
+[32m+[m[32m            if not lines and not clarity_note:[m
+[32m+[m[32m                return ""[m
+[32m+[m
+[32m+[m[32m            block = "\n[REALTIME_MARKETING_DATA_FEEDBACK]\n"[m
+[32m+[m[32m            if lines:[m
+[32m+[m[32m                block += "Top performing traffic & conversion channels:\n" + "\n".join(lines[:5]) + "\n"[m
+[32m+[m[32m            if clarity_note:[m
+[32m+[m[32m                block += f"UX/Scroll insight: {clarity_note}\n"[m
+[32m+[m[32m            block += "Use these real traffic/conversion signals to reinforce high-retention hooks and address drop-off objections in Korean B2C copy.\n"[m
+[32m+[m[32m            return block[m
+[32m+[m[32m        except Exception as e:[m
+[32m+[m[32m            print(f"[WARN] Failed to load daily_insights.json: {e}")[m
+[32m+[m[32m            return ""[m
+[32m+[m
+     def _generate_with_openai(self, theme: Dict[str, Any], today_date: str, iso_week: int, weekly_angle: str) -> Optional[Dict[str, Any]]:[m
+         prompt = f"""[m
+[32m+[m[32m{self._load_realtime_insights_feedback()}[m
+ 당신은 (주)한국아그로 반려동물 전용 브랜드 '파보겔(ParvoGel)'의 수의학 카피라이터입니다.[m
+ 오늘 날짜({today_date}, {iso_week}주차)와 오늘의 테마, 이번 주 포커스 관점을 반영해 매주 중복되지 않는 신선한 B2C 보호자용 마케팅 내러티브를 JSON으로 작성하세요.[m
+ [m
