@@ -156,7 +156,7 @@ export function getPlacement(anchor) {
     if (explicit) return sanitize(explicit, 40);
     const section = anchor.closest?.('section[id], [id]');
     if (section?.id) return sanitize(section.id, 40);
-    if (typeof window !== 'undefined' && window.location.hash.startsWith('#/blog')) return 'blog';
+    if (typeof window !== 'undefined' && (window.location.pathname.startsWith('/blog') || window.location.hash.startsWith('#/blog'))) return 'blog';
     return 'page';
 }
 

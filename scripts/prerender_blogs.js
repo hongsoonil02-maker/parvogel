@@ -200,7 +200,7 @@ export function prerender() {
 
   const blogListMetaTitle = '수의학 칼럼 & 회복 사례 | 파보겔(Parvogel) 공식몰';
   const blogListMetaDesc = '파보겔 학술자문단 수의사 칼럼 및 강아지·고양이·반려조 장 건강 안심 케어 사례 모음. 수의학적 원인 분석과 실전 응급 가이드.';
-  const blogListUrl = 'https://parvogel.kr/blog';
+  const blogListUrl = 'https://parvogel.kr/blog/';
 
   const blogListJsonLd = {
     "@context": "https://schema.org",
@@ -221,7 +221,7 @@ export function prerender() {
   let listCardsHtml = posts.map(p => `
     <article style="background:#ffffff; border-radius:1rem; border:1px solid #e2e8f0; overflow:hidden; margin-bottom:1.5rem; padding:1.5rem;">
       <span style="display:inline-block; padding:0.25rem 0.75rem; background:#eff6ff; color:#1d4ed8; font-size:0.75rem; font-weight:700; border-radius:9999px; margin-bottom:0.5rem;">${escapeHtml(p.category || '전문 칼럼')}</span>
-      <h2 style="font-size:1.35rem; font-weight:800; margin-bottom:0.5rem;"><a href="/blog/${p.id}" style="color:#0f172a; text-decoration:none;">${escapeHtml(p.title)}</a></h2>
+      <h2 style="font-size:1.35rem; font-weight:800; margin-bottom:0.5rem;"><a href="/blog/${p.id}/" style="color:#0f172a; text-decoration:none;">${escapeHtml(p.title)}</a></h2>
       <p style="color:#64748b; font-size:0.95rem; line-height:1.6; margin-bottom:1rem;">${escapeHtml(p.excerpt)}</p>
       <div style="font-size:0.8rem; color:#94a3b8;">${escapeHtml(p.date)} · ${escapeHtml(p.author || '파보겔 학술연구팀')}</div>
     </article>
@@ -230,13 +230,13 @@ export function prerender() {
   let listHtml = baseHtmlWithoutMainSchema
     .replace(/<title>.*?<\/title>/i, `<title>${escapeHtml(blogListMetaTitle)}</title>`)
     .replace(/<meta\s+name="description"[\s\S]*?\/>/i, `<meta name="description" content="${escapeHtml(blogListMetaDesc)}" />`)
-    .replace(/<link rel="canonical" href=".*?" \/>/i, `<link rel="canonical" href="${blogListUrl}" />`)
+    .replace(/<link\s+rel="canonical"[^>]*\/>/i, `<link rel="canonical" href="${blogListUrl}" data-rh="true" />`)
     .replace(/<meta property="og:title" content=".*?" \/>/i, `<meta property="og:title" content="${escapeHtml(blogListMetaTitle)}" />`)
     .replace(/<meta\s+property="og:description"[\s\S]*?\/>/i, `<meta property="og:description" content="${escapeHtml(blogListMetaDesc)}" />`)
     .replace(/<meta property="og:url" content=".*?" \/>/i, `<meta property="og:url" content="${blogListUrl}" />`)
     .replace(/<meta name="twitter:title" content=".*?" \/>/i, `<meta name="twitter:title" content="${escapeHtml(blogListMetaTitle)}" />`)
     .replace(/<meta name="twitter:description" content=".*?" \/>/i, `<meta name="twitter:description" content="${escapeHtml(blogListMetaDesc)}" />`)
-    .replace('</head>', `\n    <script id="blog-list-schema" type="application/ld+json">\n    ${JSON.stringify(blogListJsonLd, null, 2)}\n    </script>\n</head>`)
+    .replace('</head>', `\n    <script id="blog-list-schema" type="application/ld+json" data-rh="true">\n    ${JSON.stringify(blogListJsonLd, null, 2)}\n    </script>\n</head>`)
     .replace('<div id="root"></div>', `
       <div id="root">
         <main style="max-width:860px; margin:2rem auto; padding:1.5rem; font-family:-apple-system,BlinkMacSystemFont,'Pretendard',sans-serif;">
@@ -260,7 +260,7 @@ export function prerender() {
 
     const postMetaTitle = `${post.title} | 파보겔 공식몰`;
     const postMetaDesc = post.excerpt || '';
-    const postUrl = `https://parvogel.kr/blog/${post.id}`;
+    const postUrl = `https://parvogel.kr/blog/${post.id}/`;
     const postImage = post.image ? (post.image.startsWith('http') ? post.image : `https://parvogel.kr${post.image}`) : 'https://parvogel.kr/og-image.png';
 
     const graphNodes = [
@@ -313,7 +313,7 @@ export function prerender() {
     let postHtml = baseHtmlWithoutMainSchema
       .replace(/<title>.*?<\/title>/i, `<title>${escapeHtml(postMetaTitle)}</title>`)
       .replace(/<meta\s+name="description"[\s\S]*?\/>/i, `<meta name="description" content="${escapeHtml(postMetaDesc)}" />`)
-      .replace(/<link rel="canonical" href=".*?" \/>/i, `<link rel="canonical" href="${postUrl}" />`)
+      .replace(/<link\s+rel="canonical"[^>]*\/>/i, `<link rel="canonical" href="${postUrl}" data-rh="true" />`)
       .replace(/<meta property="og:title" content=".*?" \/>/i, `<meta property="og:title" content="${escapeHtml(postMetaTitle)}" />`)
       .replace(/<meta\s+property="og:description"[\s\S]*?\/>/i, `<meta property="og:description" content="${escapeHtml(postMetaDesc)}" />`)
       .replace(/<meta property="og:url" content=".*?" \/>/i, `<meta property="og:url" content="${postUrl}" />`)
@@ -323,14 +323,14 @@ export function prerender() {
       .replace(/<meta name="twitter:description" content=".*?" \/>/i, `<meta name="twitter:description" content="${escapeHtml(postMetaDesc)}" />`)
       .replace(/<meta name="twitter:image" content=".*?" \/>/i, `<meta name="twitter:image" content="${escapeHtml(postImage)}" />`);
 
-    const scriptInsert = `\n    <script id="geo-dynamic-schema" type="application/ld+json">\n    ${JSON.stringify(articleJsonLd, null, 2)}\n    </script>\n</head>`;
+    const scriptInsert = `\n    <script id="geo-dynamic-schema" type="application/ld+json" data-rh="true">\n    ${JSON.stringify(articleJsonLd, null, 2)}\n    </script>\n</head>`;
     postHtml = postHtml.replace('</head>', scriptInsert);
 
     const injectedBody = `
       <div id="root">
         <main style="max-width:820px; margin:2rem auto; padding:1.5rem; font-family:-apple-system,BlinkMacSystemFont,'Pretendard',sans-serif;">
           <nav style="margin-bottom:1.5rem;">
-            <a href="/blog" style="color:#1d4ed8; text-decoration:none; font-weight:700; font-size:0.9rem;">&larr; 칼럼 목록으로 돌아가기</a>
+            <a href="/blog/" style="color:#1d4ed8; text-decoration:none; font-weight:700; font-size:0.9rem;">&larr; 칼럼 목록으로 돌아가기</a>
             <span style="color:#cbd5e1; margin:0 0.5rem;">|</span>
             <a href="/" style="color:#475569; text-decoration:none; font-size:0.9rem;">파보겔 공식몰 메인</a>
           </nav>

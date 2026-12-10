@@ -13,10 +13,10 @@ export default function BlogList() {
     "@type": "CollectionPage",
     "name": "수의학 칼럼 & 회복 사례",
     "description": "파보겔(Parvogel) 학술자문단 수의사 칼럼과 강아지·고양이·반려조 장 건강 안심 케어 사례를 확인하세요.",
-    "url": absoluteUrl("/blog"),
+    "url": absoluteUrl("/blog/"),
     "hasPart": posts.map(post => ({
       "@type": "Article",
-      "@id": absoluteUrl(`/blog/${post.id}`) + "#article",
+      "@id": absoluteUrl(`/blog/${post.id}/`) + "#article",
       "headline": post.title,
       "description": post.excerpt,
       "image": absoluteUrl(post.image),
@@ -38,6 +38,7 @@ export default function BlogList() {
       <SEO 
         title="수의학 칼럼 & 회복 사례" 
         description="파보겔(Parvogel) 학술자문단 수의사 칼럼과 강아지·고양이·반려조 장 건강 안심 케어 사례를 확인하세요."
+        url="/blog/"
         structuredData={blogListStructuredData}
       />
       
@@ -55,7 +56,7 @@ export default function BlogList() {
           {posts.map((post, i) => (
             <Link 
               key={post.id} 
-              to={`/blog/${post.id}`}
+              to={`/blog/${post.id}/`}
               className="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 flex flex-col"
               style={{ animationDelay: `${i * 100}ms` }}
             >

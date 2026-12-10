@@ -575,7 +575,7 @@ const Landing = () => {
                                     )}
                                 </button>
                             ))}
-                            <Link to="/blog" className="relative text-xs lg:text-sm font-semibold transition-colors px-1 text-gray-700 hover:text-gray-900 whitespace-nowrap shrink-0">
+                            <Link to="/blog/" className="relative text-xs lg:text-sm font-semibold transition-colors px-1 text-gray-700 hover:text-gray-900 whitespace-nowrap shrink-0">
                                 {t('nav.blog', '칼럼')}
                             </Link>
 
@@ -772,7 +772,7 @@ const Landing = () => {
                                     </button>
                                 ))}
                                 <Link
-                                    to="/blog"
+                                    to="/blog/"
                                     onClick={() => setIsMobileMenuOpen(false)}
                                     className="min-h-[44px] flex items-center text-start px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-gray-50"
                                 >

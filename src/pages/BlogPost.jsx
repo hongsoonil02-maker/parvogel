@@ -10,7 +10,7 @@ export default function BlogPost() {
   const post = posts.find(p => p.id === id);
 
   if (!post) {
-    return <Navigate to="/blog" replace />;
+    return <Navigate to="/blog/" replace />;
   }
 
   // 인라인 마크다운 (bold, links) 파싱
@@ -122,7 +122,7 @@ export default function BlogPost() {
     "@graph": [
       {
         "@type": ["Article", "MedicalWebPage"],
-        "@id": `${absoluteUrl(`/blog/${post.id}`)}#article`,
+        "@id": `${absoluteUrl(`/blog/${post.id}/`)}#article`,
         "headline": post.title,
         "description": post.excerpt,
         "image": [
@@ -151,7 +151,7 @@ export default function BlogPost() {
         },
         "mainEntityOfPage": {
           "@type": "WebPage",
-          "@id": absoluteUrl(`/blog/${post.id}`)
+          "@id": absoluteUrl(`/blog/${post.id}/`)
         }
       },
       ...(post.schema_json_ld ? [post.schema_json_ld] : [])
@@ -163,6 +163,7 @@ export default function BlogPost() {
       <SEO
         title={post.title}
         description={post.excerpt}
+        url={`/blog/${post.id}/`}
         type="article"
         image={absoluteUrl(post.image)}
         structuredData={articleStructuredData}
@@ -220,7 +221,7 @@ export default function BlogPost() {
 
         {/* Back link */}
         <div className="mt-12 pt-8 border-t border-gray-100 flex items-center justify-between">
-          <Link to="/blog" className="inline-flex items-center text-gray-500 hover:text-primary-600 font-medium transition-colors">
+          <Link to="/blog/" className="inline-flex items-center text-gray-500 hover:text-primary-600 font-medium transition-colors">
             <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
             목록으로 돌아가기
           </Link>

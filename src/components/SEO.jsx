@@ -3,12 +3,10 @@ import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { SITE_URL, absoluteUrl } from '../config/site';
 
-const SUPPORTED_HREFLANGS = ['ko','en','ja','zh','es','fr','de','th','vi','ru','pt','ar','id','ms','tr'];
-
 export default function SEO({ title, description, url, type = 'website', image, structuredData }) {
   const { t, i18n } = useTranslation();
   const isKorean = (i18n.language || 'ko').startsWith('ko');
-  const siteUrl = SITE_URL;
+  const homeUrl = `${SITE_URL}/`;
   const defaultTitle = isKorean
     ? '파보겔(Parvogel) 공식몰 — 강아지·고양이 급성 묽은 변·파보장염 케어 1초 펌프 보조사료 | 한국아그로'
     : `${t('nav.brandName', 'ParvoGel')} — ${t('heroV2.h1Line3', '0% Systemic Absorption Nano Shield Gel')}`;
@@ -19,21 +17,13 @@ export default function SEO({ title, description, url, type = 'website', image, 
   const seo = {
     title: title ? `${title} | 파보겔(Parvogel)` : defaultTitle,
     description: description || defaultDescription,
-    url: url ? absoluteUrl(url) : siteUrl,
+    url: url ? absoluteUrl(url) : homeUrl,
     image: image || absoluteUrl('/og-image.png'),
   };
 
   // Homepage Product/Organization/WebSite/HowTo/FAQPage JSON-LD is authored statically
   // in index.html (#parvogel-main-schema) as the single source of truth.
   const schema = structuredData;
-
-  // hreflang: generate ?lng= alternates + x-default (ko)
-  const hreflangLinks = SUPPORTED_HREFLANGS.map((lng) => ({
-    rel: 'alternate',
-    hreflang: lng,
-    href: lng === 'ko' ? siteUrl : `${siteUrl}?lng=${lng}`,
-  }));
-  const xDefaultHref = siteUrl;
 
   return (
     <Helmet>
@@ -42,10 +32,6 @@ export default function SEO({ title, description, url, type = 'website', image, 
       <meta name="description" content={seo.description} />
       <meta name="keywords" content="파보겔, parvogel, 강아지설사, 강아지장케어, 강아지묽은변, 고양이설사, 앵무새설사, 새설사, 반려조물설사, 조류낙조예방, 소낭정체, 파보장염, 1초펌프, 한국아그로" />
       <link rel="canonical" href={seo.url} />
-      {hreflangLinks.map((l) => (
-        <link key={l.hreflang} rel={l.rel} hrefLang={l.hreflang} href={l.href} />
-      ))}
-      <link rel="alternate" hrefLang="x-default" href={xDefaultHref} />
 
       {/* Open Graph / Facebook */}
       <meta property="og:type" content={type} />
