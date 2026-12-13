@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { getStoreUrl, isNaverStorePaused } from '../src/config/storeLinks.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -16,6 +17,32 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+/**
+ * 블로그 프리렌더 CTA 버튼.
+ * 예전에는 스마트스토어 URL(parvogel 스마트스토어)이 하드코딩되어 있어
+ * 스토어 주소·휴지 상태가 바뀌어도 정적 HTML에는 그대로 남았습니다.
+ * 이제 storeLinks.js를 유일한 출처로 쓰고, 스마트스토어 휴지(2026-12-14~)는 자동으로 빠집니다.
+ */
+function storeButton(label, url, primary = false) {
+  const style = primary
+    ? 'display:inline-block; background:#0284c7; color:#ffffff; font-weight:800; padding:0.85rem 1.75rem; border-radius:0.75rem; text-decoration:none; box-shadow:0 4px 12px rgba(2,132,199,0.3);'
+    : 'display:inline-block; background:#f8fafc; color:#0f172a; font-weight:700; padding:0.7rem 1.15rem; border-radius:0.75rem; text-decoration:none; border:1px solid #cbd5e1;';
+  return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="${style}">${escapeHtml(label)}</a>`;
+}
+
+function buildStoreCtaHtml() {
+  const buttons = [
+    storeButton('카카오쇼핑 바로구매', getStoreUrl('kakaoStore'), true),
+    storeButton('쿠팡 로켓배송', getStoreUrl('coupang')),
+    storeButton('G마켓 공식몰', getStoreUrl('gmarket')),
+    storeButton('파보겔 공식몰 parvogel.kr', 'https://parvogel.kr/'),
+  ];
+  if (!isNaverStorePaused()) {
+    buttons.splice(1, 0, storeButton('네이버 스마트스토어', getStoreUrl('naver')));
+  }
+  return `<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:0.5rem;">${buttons.join('')}</div>`;
 }
 
 function formatInlineMarkdown(escapedStr) {
@@ -348,9 +375,7 @@ export function prerender() {
           <div style="margin-top:3rem; padding:2rem; background:#f0f9ff; border:1px solid #bae6fd; border-radius:1.25rem; text-align:center;">
             <h4 style="font-size:1.35rem; font-weight:900; color:#0f172a; margin-bottom:0.5rem;">새벽 2시에도 당황하지 않는 1초 펌프 안심 케어</h4>
             <p style="color:#475569; margin-bottom:1.25rem;">주사기 실랑이 없이 간식처럼 냠냠 핥아먹는 천연 나노 몬모릴로나이트 겔, 파보겔</p>
-            <a href="https://smartstore.naver.com/petschury/products/13718496355" target="_blank" rel="noopener noreferrer" style="display:inline-block; background:#0284c7; color:#ffffff; font-weight:800; padding:0.85rem 1.75rem; border-radius:0.75rem; text-decoration:none; box-shadow:0 4px 12px rgba(2,132,199,0.3);">
-              파보겔 공식 스토어 바로가기 &rarr;
-            </a>
+            ${buildStoreCtaHtml()}
           </div>
         </main>
       </div>

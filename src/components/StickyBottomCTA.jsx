@@ -1,14 +1,21 @@
-﻿import React from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { getStoreUrl, isNaverStorePaused } from '../config/storeLinks';
-import { trackOutboundMarketClick } from '../utils/analytics';
+import { trackCTAClick } from '../utils/kakaoPixel';
 
-export default function StickyBottomCTA() {
+/**
+ * 모바일·데스크톱 하단 고정 CTA 바.
+ * - onOpenOrder: 직영 주문/상담 모달을 여는 함수 (Landing.jsx에서 전달). 이전에는 시그니처에 없어 prop이 버려졌음.
+ * - 마켓 링크 클릭 계측은 전역 트래커(installGlobalKakaoLinkTracker → select_item)가 이미 잡으므로
+ *   여기서 outbound 이벤트를 한 번 더 보내지 않는다(2중 집계 방지).
+ */
+export default function StickyBottomCTA({ onOpenOrder }) {
   const { t } = useTranslation();
   const naverPaused = isNaverStorePaused();
 
-  const handleMarketClick = (storeId, location) => {
-    trackOutboundMarketClick(storeId, location);
+  const handleOpenOrder = () => {
+    if (typeof onOpenOrder === 'function') onOpenOrder();
+    trackCTAClick('sticky_order_open', '직영 주문·상담', 'sticky_bottom', 'order_modal');
   };
 
   return (
@@ -32,9 +39,18 @@ export default function StickyBottomCTA() {
         </div>
 
         <div className="grid grid-cols-4 md:flex items-center gap-1 sm:gap-2 w-full md:w-auto">
+          <button
+            type="button"
+            onClick={handleOpenOrder}
+            aria-label={t('stickyCta.orderAria', '직영 주문·상담 신청서 열기')}
+            className="min-w-0 min-h-[44px] md:flex-initial px-1 sm:px-4 py-2 bg-primary-800 hover:bg-primary-900 text-white font-black text-[11px] sm:text-sm rounded-xl shadow-sm transition-all flex items-center justify-center gap-0.5 sm:gap-1.5 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-900 focus-visible:ring-offset-1"
+          >
+            <span className="shrink-0 text-[11px] sm:text-sm" aria-hidden="true">📝</span>
+            <span className="truncate">{t('stickyCta.orderShort', '주문')}</span>
+          </button>
+
           <a
             href={getStoreUrl('coupang')}
-            onClick={() => handleMarketClick('coupang', 'sticky_bottom')}
             target="_blank"
             rel="noopener noreferrer"
             referrerPolicy="no-referrer-when-downgrade"
@@ -49,13 +65,12 @@ export default function StickyBottomCTA() {
           {naverPaused ? (
             <a
               href={getStoreUrl('gmarket')}
-              onClick={() => handleMarketClick('gmarket', 'sticky_bottom')}
               target="_blank"
               rel="noopener noreferrer"
               referrerPolicy="no-referrer-when-downgrade"
               data-product-id="parvogel-100ml"
               aria-label={t('stores.gmarketAria', 'G마켓 공식몰 구매 페이지로 이동 (새 창)')}
-              className="min-w-0 min-h-[44px] md:flex-initial px-1 sm:px-4 py-2 bg-[#028A3D] hover:bg-[#027734] text-white font-black text-[11px] sm:text-sm rounded-xl shadow-sm transition-all flex items-center justify-center gap-0.5 sm:gap-1.5 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-1"
+              className="min-w-0 min-h-[44px] hidden md:flex md:flex-initial px-1 sm:px-4 py-2 bg-[#028A3D] hover:bg-[#027734] text-white font-black text-[11px] sm:text-sm rounded-xl shadow-sm transition-all items-center justify-center gap-0.5 sm:gap-1.5 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-1"
             >
               <span className="shrink-0 text-[11px] sm:text-sm" aria-hidden="true">🛒</span>
               <span className="truncate">{t('stickyCta.gmarketShort', 'G마켓')}</span>
@@ -63,13 +78,12 @@ export default function StickyBottomCTA() {
           ) : (
             <a
               href={getStoreUrl('naver')}
-              onClick={() => handleMarketClick('smartstore', 'sticky_bottom')}
               target="_blank"
               rel="noopener noreferrer"
               referrerPolicy="no-referrer-when-downgrade"
               data-product-id="parvogel-100ml"
               aria-label={t('stores.naverAria', '네이버 스마트스토어 구매 페이지로 이동 (새 창)')}
-              className="min-w-0 min-h-[44px] md:flex-initial px-1 sm:px-4 py-2 bg-[#028A3D] hover:bg-[#027734] text-white font-black text-[11px] sm:text-sm rounded-xl shadow-sm transition-all flex items-center justify-center gap-0.5 sm:gap-1.5 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-1"
+              className="min-w-0 min-h-[44px] hidden md:flex md:flex-initial px-1 sm:px-4 py-2 bg-[#028A3D] hover:bg-[#027734] text-white font-black text-[11px] sm:text-sm rounded-xl shadow-sm transition-all items-center justify-center gap-0.5 sm:gap-1.5 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-1"
             >
               <span className="shrink-0 text-[11px] sm:text-sm" aria-hidden="true">🛍️</span>
               <span className="truncate">{t('stickyCta.naverShort', '네이버')}</span>
@@ -78,7 +92,6 @@ export default function StickyBottomCTA() {
 
           <a
             href={getStoreUrl('kakaoStore')}
-            onClick={() => handleMarketClick('kakaostore', 'sticky_bottom')}
             target="_blank"
             rel="noopener noreferrer"
             referrerPolicy="no-referrer-when-downgrade"
