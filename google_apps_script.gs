@@ -21,6 +21,26 @@ var ALLOWED_ORIGINS = [
 // 허용 요청 타입
 var ALLOWED_REQUEST_TYPES = ["hospital","wholesale","consumer","sample_petshop","sample_breeder","new_partner_lead","partner_board_pop","sample_chuseok_friend"];
 
+// 주문 DB 시트 열 정의 — 기존 13열(A~M) + 유입 귀속 7열(N~T).
+// 기존 시트는 데이터를 옮기지 않고 N~T 헤더만 확장한다(기존 행은 공란).
+var BASE_HEADERS = [
+  "접수시각",
+  "신청구분",
+  "병원/농장/업체명",
+  "담당자/수의사명",
+  "사업자등록번호",
+  "연락처",
+  "이메일",
+  "배송주소",
+  "희망제품",
+  "수량(병)",
+  "예상월구매량",
+  "문의사항/특이사항",
+  "요청ID"
+];
+var ATTRIBUTION_HEADERS = ["유입소스", "유입매체", "캠페인", "소재", "kclid", "유입경로(referrer)", "랜딩경로"];
+var SHEET_HEADERS = BASE_HEADERS.concat(ATTRIBUTION_HEADERS);
+
 // CSV 인젝션 방어: 선행 위험 문자 제거 및 이스케이프
 function sanitizeForSheet(value) {
   if (value == null) return "";
@@ -30,6 +50,40 @@ function sanitizeForSheet(value) {
   // 선행 = + - @ 등 제거 (CSV 인젝션)
   if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
   return s;
+}
+
+// 유입 귀속 값 정리 — 표·메일에 넣기 좋게 공백/줄바꿈만 정돈하고, 값 자체(kclid 대소문자 등)는 보존한다.
+function cleanAttribution(value, max) {
+  var s = String(value == null ? "" : value).trim();
+  if (s === "" || s === "-") return "-";
+  s = s.replace(/[\s\r\n]+/g, " ").slice(0, max || 160);
+  return s;
+}
+
+// 헤더 보장 — 새 시트면 전체 헤더, 기존 시트면 유입 열(N~T) 헤더만 추가(멱등).
+function ensureHeaders(sheet) {
+  if (sheet.getMaxColumns() < SHEET_HEADERS.length) {
+    sheet.insertColumnsAfter(sheet.getMaxColumns(), SHEET_HEADERS.length - sheet.getMaxColumns());
+  }
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(SHEET_HEADERS);
+    styleHeader(sheet, BASE_HEADERS.length + 1, ATTRIBUTION_HEADERS.length);
+    styleHeader(sheet, 1, BASE_HEADERS.length);
+    sheet.setFrozenRows(1);
+    return;
+  }
+  var attrRange = sheet.getRange(1, BASE_HEADERS.length + 1, 1, ATTRIBUTION_HEADERS.length);
+  if (attrRange.getValues()[0].join("") === "") {
+    attrRange.setValues([ATTRIBUTION_HEADERS]);
+    styleHeader(sheet, BASE_HEADERS.length + 1, ATTRIBUTION_HEADERS.length);
+  }
+}
+
+function styleHeader(sheet, startColumn, length) {
+  var range = sheet.getRange(1, startColumn, 1, length);
+  range.setBackground("#1E40AF");
+  range.setFontColor("#FFFFFF");
+  range.setFontWeight("bold");
 }
 
 function doOptions(e) {
@@ -51,30 +105,9 @@ function doPost(e) {
 
   try {
     var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-    
-    if (sheet.getLastRow() === 0) {
-      var headers = [
-        "접수시각",
-        "신청구분",
-        "병원/농장/업체명",
-        "담당자/수의사명",
-        "사업자등록번호",
-        "연락처",
-        "이메일",
-        "배송주소",
-        "희망제품",
-        "수량(병)",
-        "예상월구매량",
-        "문의사항/특이사항",
-        "요청ID"
-      ];
-      sheet.appendRow(headers);
-      var headerRange = sheet.getRange(1, 1, 1, headers.length);
-      headerRange.setBackground("#1E40AF");
-      headerRange.setFontColor("#FFFFFF");
-      headerRange.setFontWeight("bold");
-      sheet.setFrozenRows(1);
-    }
+
+    // 헤더(기존 13열 + 유입 7열) 보장 — 기존 253행 시트는 N~T 헤더만 추가된다.
+    ensureHeaders(sheet);
 
     var p = e.parameter || {};
     var requestId = sanitizeForSheet(p.requestId || "");
@@ -93,6 +126,14 @@ function doPost(e) {
     var orderVolume = sanitizeForSheet(p.orderVolume || "-");
     var message = sanitizeForSheet(p.message || "-");
     var timestamp = p.timestamp ? new Date(p.timestamp) : new Date();
+    // 유입 귀속(어느 광고·소재·클릭으로 들어온 주문인지)
+    var utmSource = sanitizeForSheet(cleanAttribution(p.utmSource));
+    var utmMedium = sanitizeForSheet(cleanAttribution(p.utmMedium));
+    var utmCampaign = sanitizeForSheet(cleanAttribution(p.utmCampaign));
+    var utmContent = sanitizeForSheet(cleanAttribution(p.utmContent));
+    var kclid = sanitizeForSheet(cleanAttribution(p.kclid));
+    var referrer = sanitizeForSheet(cleanAttribution(p.referrer, 300));
+    var landingPath = sanitizeForSheet(cleanAttribution(p.landingPath));
 
     // --- 필수값 검증 ---
     if (!hospitalName || !contactName || !phone) {
@@ -142,7 +183,14 @@ function doPost(e) {
       quantity,
       orderVolume,
       message,
-      requestId
+      requestId,
+      utmSource,
+      utmMedium,
+      utmCampaign,
+      utmContent,
+      kclid,
+      referrer,
+      landingPath
     ];
     
     sheet.appendRow(newRow);
@@ -159,6 +207,11 @@ function doPost(e) {
           product: product,
           quantity: quantity,
           message: message,
+          utmSource: utmSource,
+          utmMedium: utmMedium,
+          utmCampaign: utmCampaign,
+          utmContent: utmContent,
+          kclid: kclid,
           timestamp: formatDate(timestamp)
         });
       }
@@ -187,7 +240,7 @@ function doGet(e) {
       if (lastRow <= 1) {
         return createJsonResponse({ status: "ok", count: 0, rows: [] }, e);
       }
-      var data = sheet.getRange(2, 1, lastRow - 1, 13).getValues();
+      var data = sheet.getRange(2, 1, lastRow - 1, Math.max(13, Math.min(sheet.getLastColumn(), SHEET_HEADERS.length))).getValues();
       var result = [];
       for (var i = 0; i < data.length; i++) {
         var row = data[i];
@@ -208,7 +261,14 @@ function doGet(e) {
           quantity:     String(row[9]),
           orderVolume:  String(row[10]),
           message:      String(row[11]),
-          requestId:    String(row[12])
+          requestId:    String(row[12]),
+          utmSource:    String(row[13] || ""),
+          utmMedium:    String(row[14] || ""),
+          utmCampaign:  String(row[15] || ""),
+          utmContent:   String(row[16] || ""),
+          kclid:        String(row[17] || ""),
+          referrer:     String(row[18] || ""),
+          landingPath:  String(row[19] || "")
         });
       }
       return createJsonResponse({ status: "ok", count: result.length, rows: result }, e);
@@ -225,7 +285,7 @@ function doGet(e) {
       if (lastRow <= 1) {
         return createJsonResponse({ status: "ok", count: 0, rows: [] }, e);
       }
-      var data = sheet.getRange(2, 1, lastRow - 1, 13).getValues();
+      var data = sheet.getRange(2, 1, lastRow - 1, Math.max(13, Math.min(sheet.getLastColumn(), SHEET_HEADERS.length))).getValues();
       var result = [];
       for (var i = 0; i < data.length; i++) {
         var row = data[i];
@@ -243,7 +303,14 @@ function doGet(e) {
           quantity:     String(row[9]),
           orderVolume:  String(row[10]),
           message:      String(row[11]),
-          requestId:    String(row[12])
+          requestId:    String(row[12]),
+          utmSource:    String(row[13] || ""),
+          utmMedium:    String(row[14] || ""),
+          utmCampaign:  String(row[15] || ""),
+          utmContent:   String(row[16] || ""),
+          kclid:        String(row[17] || ""),
+          referrer:     String(row[18] || ""),
+          landingPath:  String(row[19] || "")
         });
       }
       return createJsonResponse({ status: "ok", count: result.length, rows: result }, e);
@@ -302,7 +369,8 @@ function sendAdminNotification(data) {
   if (!ADMIN_EMAIL) return;
   try {
     var subject = "[파보겔 주문접수] " + data.requestType + " - " + data.hospitalName + " (" + data.contactName + " 님)";
-    var body = "\n📌 [파보겔 랜딩페이지 새로운 주문/상담이 접수되었습니다]\n\n- 접수시각: " + data.timestamp + "\n- 신청구분: " + data.requestType + "\n- 병원/농장/업체명: " + data.hospitalName + "\n- 담당자/수의사명: " + data.contactName + "\n- 연락처: " + data.phone + "\n- 이메일: " + data.email + "\n- 신청제품: " + data.product + " (" + data.quantity + "병)\n- 문의사항: " + data.message + "\n\n구글 시트에서 전체 주문 내용을 확인하실 수 있습니다.\n    ";
+    var attributionLine = "- 유입: " + (data.utmSource || "-") + " / " + (data.utmMedium || "-") + " / " + (data.utmCampaign || "-") + (data.utmContent && data.utmContent !== "-" ? " / " + data.utmContent : "") + (data.kclid && data.kclid !== "-" ? "  (kclid: " + data.kclid + ")" : "");
+    var body = "\n📌 [파보겔 랜딩페이지 새로운 주문/상담이 접수되었습니다]\n\n- 접수시각: " + data.timestamp + "\n- 신청구분: " + data.requestType + "\n- 병원/농장/업체명: " + data.hospitalName + "\n- 담당자/수의사명: " + data.contactName + "\n- 연락처: " + data.phone + "\n- 이메일: " + data.email + "\n- 신청제품: " + data.product + " (" + data.quantity + "병)\n- 문의사항: " + data.message + "\n" + attributionLine + "\n\n구글 시트에서 전체 주문 내용을 확인하실 수 있습니다.\n    ";
     MailApp.sendEmail(ADMIN_EMAIL, subject, body);
   } catch (err) {
     Logger.log("Email notification failed: " + err.toString());

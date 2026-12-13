@@ -11,7 +11,7 @@ export default function SEO({ title, description, url, type = 'website', image, 
     ? '파보겔(Parvogel) 공식몰 — 강아지·고양이 급성 묽은 변·파보장염 케어 1초 펌프 보조사료 | 한국아그로'
     : `${t('nav.brandName', 'ParvoGel')} — ${t('heroV2.h1Line3', '0% Systemic Absorption Nano Shield Gel')}`;
   const defaultDescription = isKorean
-    ? '55일령 아기 강아지 실제 진료실 회복 관찰 기록. 강아지·고양이·앵무새(반려조) 급성 묽은 변·구토·혈변·소낭정체 시 1초 펌프/1방울로 장 점막 코팅 및 독소 흡착 배출을 돕는 보조사료. 카카오 쇼핑하기 · 쿠팡 로켓배송 · 네이버 스마트스토어 공식 배송.'
+    ? '55일령 아기 강아지 실제 진료실 회복 관찰 기록. 강아지·고양이·앵무새(반려조) 급성 묽은 변·구토·혈변·소낭정체 시 1초 펌프/1방울로 장 점막 코팅 및 독소 흡착 배출을 돕는 보조사료. 카카오 쇼핑하기 · 쿠팡 로켓배송 · G마켓 공식몰에서 구매 가능.'
     : t('footer.desc', 'ParvoGel 1-second pump home-care gel supplement for pets.');
 
   const seo = {

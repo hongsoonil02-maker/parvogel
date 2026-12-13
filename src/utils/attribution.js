@@ -2,7 +2,8 @@
  * Attribution utilities for parvogel.kr - UTM Standard v2.0
  *
  * 1) captureInboundSource(): 방문자가 어디서 왔는지(카카오 광고 / 네이버 / 직접 등)를
- *    URL UTM 파라미터 또는 referrer로 판별해 30일간 보관합니다 (어트리뷰션 룩백 윈도우).
+ *    URL UTM 파라미터 · 광고 클릭 ID(kclid/gclid) · referrer로 판별해 30일간 보관합니다
+ *    (어트리뷰션 룩백 윈도우). 저장된 값은 getAttribution()으로 주문 payload에 실립니다.
  * 2) decorateMallUrl(): 외부 쇼핑몰 링크에 표준 UTM 파라미터를 붙여
  *    각 몰 판매자센터에서 "parvogel.kr 경유 + 원래 유입 채널 + 콘텐츠 필라 + 배치"를 구분할 수 있게 합니다.
  *
@@ -99,6 +100,38 @@ function sourceFromReferrer() {
     return { source: sanitize(host), medium: 'referral', campaign: 'none' };
 }
 
+/**
+ * 광고 클릭 ID(kclid 등)는 대소문자·특수문자가 식별자 자체의 일부이므로
+ * UTM용 sanitize(소문자화)를 쓰지 않고 공백·따옴표류만 제거한다.
+ */
+function cleanClickId(value, max = 200) {
+    return String(value || '')
+        .trim()
+        .replace(/[\s"'<>]/g, '')
+        .slice(0, max);
+}
+
+function readClickIds(params) {
+    const ids = {};
+    ['kclid', 'gclid', 'fbclid'].forEach((key) => {
+        const value = cleanClickId(params.get(key));
+        if (value) ids[key] = value;
+    });
+    return ids;
+}
+
+function readStoredInbound() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        const data = JSON.parse(raw);
+        if (!data || Date.now() - (data.ts || 0) >= TTL_MS) return null;
+        return data;
+    } catch {
+        return null;
+    }
+}
+
 /** 페이지 진입 시 1회 호출. 새로운 유입 신호가 있으면 덮어씀(last non-direct touch). */
 export function captureInboundSource() {
     if (typeof window === 'undefined') return getInboundSource();
@@ -118,17 +151,32 @@ export function captureInboundSource() {
         }
         const content = params.get('utm_content');
         if (content) detected.content = sanitize(content, 40);
+        const term = params.get('utm_term');
+        if (term) detected.term = sanitize(term, 40);
     } else {
         detected = sourceFromReferrer();
     }
 
-    if (detected) {
+    const clickIds = readClickIds(params);
+    const hasClickId = Object.keys(clickIds).length > 0;
+
+    if (detected || hasClickId) {
+        // kclid만 붙어 들어오는 경우(광고 랜딩)에도 저장한다. 이때 UTM 값은 기존 저장/기본값을 유지한다.
+        const base = detected || getInboundSource();
+        const record = {
+            ...base,
+            ...(detected || {}),
+            ...clickIds,
+            referrer: cleanClickId(typeof document !== 'undefined' ? document.referrer : '', 300),
+            landingPath: cleanClickId(window.location.pathname, 200),
+            ts: Date.now(),
+        };
         try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...detected, ts: Date.now() }));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
         } catch {
             /* ignore */
         }
-        return detected;
+        return record;
     }
     return getInboundSource();
 }
@@ -147,6 +195,33 @@ export function getInboundSource() {
         /* ignore */
     }
     return { source: 'direct', medium: 'none', campaign: 'none' };
+}
+
+/**
+ * 주문 폼 payload용 귀속 정보.
+ * 저장된 30일 룩백 값(마지막 non-direct touch)을 우선하고, 없으면 현재 URL 파라미터를 쓴다.
+ * kclid는 현재 URL(방금 클릭)을 우선해 가장 최근 광고 클릭을 남긴다.
+ */
+export function getAttribution() {
+    if (typeof window === 'undefined') {
+        return {
+            utm_source: '', utm_medium: '', utm_campaign: '', utm_content: '', utm_term: '',
+            kclid: '', gclid: '', referrer: '', landing_path: '',
+        };
+    }
+    const params = readUrlParams();
+    const stored = readStoredInbound() || {};
+    return {
+        utm_source: stored.source || sanitize(params.get('utm_source') || ''),
+        utm_medium: stored.medium || sanitize(params.get('utm_medium') || ''),
+        utm_campaign: stored.campaign || sanitize(params.get('utm_campaign') || ''),
+        utm_content: stored.content || sanitize(params.get('utm_content') || ''),
+        utm_term: stored.term || sanitize(params.get('utm_term') || ''),
+        kclid: cleanClickId(params.get('kclid')) || stored.kclid || '',
+        gclid: cleanClickId(params.get('gclid')) || stored.gclid || '',
+        referrer: stored.referrer || cleanClickId(document.referrer, 300),
+        landing_path: stored.landingPath || window.location.pathname,
+    };
 }
 
 /** 링크가 페이지 어디에 있었는지(버튼 위치) 추정 */

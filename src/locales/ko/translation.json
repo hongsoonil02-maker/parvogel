@@ -263,7 +263,8 @@
     "popular": "표준 상비 추천",
     "best": "한정 재고 · 단종 예정",
     "largeVolume": "한정 재고 · 단종 예정",
-    "vatShippingIncluded": "부가세 포함 · 무료배송",
+    "vatShippingIncluded": "부가세 포함 · 배송비는 판매처별 상이",
+    "priceNote": "※ 표시 가격은 부가세 포함 직영 기준이며, 판매처(쿠팡·G마켓·카카오쇼핑·네이버 등)별 판매가·할인·배송비는 다를 수 있습니다.",
     "bottle": "병",
     "limitedBadge": "한정 재고 · 소진 시 단종 예정",
     "limitedNote": "※ 보유 재고 소진 후 재생산 예정 없음"
@@ -301,6 +302,7 @@
     "badge": "주문 및 상담 안내",
     "title": "지금 바로 주문하세요",
     "subtitle": "카카오 쇼핑하기 · 쿠팡 로켓배송 · 네이버 스마트스토어 간편결제 및 무통장 직영 주문을 지원합니다.",
+    "subtitlePaused": "카카오 쇼핑하기 · 쿠팡 로켓배송 · G마켓 공식몰 간편결제 및 무통장 직영 주문을 지원합니다.",
     "hospitalName": "주문자 성함",
     "contactName": "수령인 성함",
     "phone": "연락처",
@@ -466,7 +468,9 @@
     "naverShort": "네이버",
     "chatShort": "상담",
     "chatAria": "카카오톡 1:1 맞춤 상담 (새 창)",
-    "gmarketShort": "G마켓"
+    "gmarketShort": "G마켓",
+    "orderShort": "주문",
+    "orderAria": "직영 주문·상담 신청서 열기"
   },
   "store": {
     "comingSoon": "입점 예정"
@@ -837,7 +841,7 @@
     "mobileH1": "한밤중 강아지·고양이 설사·구토,",
     "mobileH1b": "주사기 없이 1초 펌프",
     "mobileBrand": "파보겔",
-    "mobilePrice": "100ml 18,000원 무료배송",
+    "mobilePrice": "100ml 18,000원 · 배송비는 판매처별 상이",
     "mobileTrust": "체내 흡수 0% · 약 100회분 · 상온 18개월"
   },
   "heroV2": {
@@ -869,7 +873,7 @@
     "h1Line1": "새벽에 갑자기 토하고 설사할 때 당황하지 마세요",
     "h1Line2Prefix": "입에 대고 1초 톡!",
     "h1Line3": "체내 흡수 0% 나노 보호막 · 스스로 핥아먹는 겔",
-    "priceAnchor": "파보겔 100ml 표준 상비겔 18,000원 (무료배송)",
+    "priceAnchor": "파보겔 100ml 표준 상비겔 18,000원 (배송비는 판매처별 상이)",
     "priceMeta": "· 약 100회분 · 상온 18개월",
     "trust1": "수의학 전문가 자문 검증",
     "trust2": "간·신장 부담 0%",

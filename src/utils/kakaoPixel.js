@@ -132,31 +132,18 @@ export function trackKakaoViewContent(contentId = 'parvogel_golden_time') {
 
 /**
  * Outbound marketplace link click (Coupang, SmartStore, Kakao Shopping, etc.).
- * Fires addToCart + participation for Kakao Pixel, and select_item for GA4.
- * Uses standardized UTM parameters from attribution.js
+ *
+ * ⚠️ 마켓으로 나가는 클릭은 '구매 의사 표시'일 뿐 장바구니·구매가 아니다.
+ * 이 사이트에는 장바구니가 없고 마켓 결제는 카카오 픽셀이 볼 수 없으므로,
+ * px.addToCart / px.participation / px.purchase 같은 카카오 픽셀 전환 신호는
+ * 이 함수에서 일절 발화하지 않는다(가짜 전환이 캠페인 학습·상품 카탈로그를 오염시킴).
+ * 남기는 계측: GA4 select_item, GTM dataLayer, Clarity 클릭 이벤트.
  */
 export function trackKakaoMallClick(mallKey, productId = 'parvogel-100ml', placement = 'unknown', platform = 'unknown') {
     const ga4 = getGA4();
-    const tag = `mall_${mallKey}`;
-    const unitPrice = String(getUnitPrice(productId));
-    const product = { id: `${tag}_${productId}`, name: `파보겔 (${mallKey})`, quantity: '1', price: unitPrice };
-    
-    // Kakao Pixel (queued automatically if kp.js is still loading)
-    runWithKakaoPixel((px) => {
-        if (typeof px.addToCart === 'function') {
-            px.addToCart({
-                total_quantity: '1',
-                total_price: unitPrice,
-                currency: 'KRW',
-                products: [product],
-            });
-        }
-        if (typeof px.participation === 'function') {
-            px.participation(tag);
-        }
-    });
-    
-    // GA4 select_item with enhanced ecommerce
+    const unitPrice = getUnitPrice(productId);
+
+    // GA4 select_item with enhanced ecommerce (상품 ID는 마켓별로 쪼개지 않고 단일 상품 ID 유지)
     if (ga4) {
         ga4('event', 'select_item', {
             item_list_id: 'official_stores',
@@ -166,19 +153,20 @@ export function trackKakaoMallClick(mallKey, productId = 'parvogel-100ml', place
                 item_name: `파보겔 (${mallKey})`,
                 item_category: '반려동물 보조사료',
                 item_variant: mallKey,
-                price: Number(unitPrice),
+                price: unitPrice,
                 quantity: 1,
                 index: 0,
             }]
         });
     }
-    
+    pushGTM('outbound_market_click', { market_name: mallKey, product_id: productId, button_location: placement, platform });
+
     // Clarity with enhanced context
     const pillar = detectContentPillar();
     const version = detectVersion();
-    clarityEvent(`mall_click_${mallKey}`, { 
-        placement, 
-        productId, 
+    clarityEvent(`mall_click_${mallKey}`, {
+        placement,
+        productId,
         platform,
         pillar,
         version
@@ -188,8 +176,9 @@ export function trackKakaoMallClick(mallKey, productId = 'parvogel-100ml', place
 export function trackKakaoChannelChat() {
     const ga4 = getGA4();
     runWithKakaoPixel((px) => {
+        // 카카오 픽셀 표준 잠재고객 태그(Consulting)만 집계된다. 임의 문자열은 태그 미집계.
         if (typeof px.participation === 'function') {
-            px.participation('kakao_channel_chat');
+            px.participation('Consulting');
         }
     });
     if (ga4) {
@@ -208,64 +197,51 @@ export function trackKakaoFormSubmit(requestType = 'consumer', quantity = 1, pro
     const unitPrice = getUnitPrice(productId);
     const totalPrice = qty * unitPrice;
     
-    // Kakao Pixel
+    const isOrder = requestType === 'consumer' || requestType === 'wholesale';
+    const leadType = isOrder ? 'order_request' : 'consultation';
+    const itemName = `파보겔 직영 주문 (${productId || '100ml'})`;
+
+    // Kakao Pixel: 이 폼은 결제가 아니라 '무통장 주문/상담 접수'다.
+    // 따라서 purchase 를 절대 발화하지 않고, 신청 완료(completeRegistration)와
+    // 표준 잠재고객 태그(Consulting)만 남긴다.
     runWithKakaoPixel((px) => {
         if (typeof px.completeRegistration === 'function') {
             px.completeRegistration(`submit_${requestType}`);
         }
         if (typeof px.participation === 'function') {
-            px.participation(`submit_${requestType}`);
-        }
-        if ((requestType === 'consumer' || requestType === 'wholesale') && typeof px.purchase === 'function') {
-            px.purchase({
-                total_quantity: String(qty),
-                total_price: String(totalPrice),
-                currency: 'KRW',
-                products: [
-                    {
-                        id: productId || requestType,
-                        name: `파보겔 직영 주문 (${productId || '100ml'})`,
-                        quantity: String(qty),
-                        price: String(unitPrice),
-                    },
-                ],
-            });
+            px.participation('Consulting');
         }
     });
-    
-    // GA4 begin_checkout / purchase
+
+    // GA4: 미결제 리드이므로 generate_lead (매출 아님)
     if (ga4) {
-        ga4('event', 'begin_checkout', {
+        ga4('event', 'generate_lead', {
             currency: 'KRW',
             value: totalPrice,
+            lead_type: leadType,
+            form_id: `order_form_${requestType}`,
             items: [{
                 item_id: productId,
-                item_name: `파보겔 직영 주문 (${productId || '100ml'})`,
+                item_name: itemName,
                 item_category: '반려동물 보조사료',
                 price: unitPrice,
                 quantity: qty,
             }]
         });
-        
-        // Also fire purchase for direct orders
-        if (requestType === 'consumer' || requestType === 'wholesale') {
-            ga4('event', 'purchase', {
-                transaction_id: `parvogel_${Date.now()}`,
-                currency: 'KRW',
-                value: totalPrice,
-                items: [{
-                    item_id: productId,
-                    item_name: `파보겔 직영 주문 (${productId || '100ml'})`,
-                    item_category: '반려동물 보조사료',
-                    price: unitPrice,
-                    quantity: qty,
-                }]
-            });
-        }
     }
-    
+
     // GTM
-    pushGTM('form_submit', { form_id: `order_form_${requestType}`, form_type: requestType, success: true });
+    pushGTM('generate_lead', {
+        form_id: `order_form_${requestType}`,
+        form_type: requestType,
+        lead_type: leadType,
+        value: totalPrice,
+        currency: 'KRW',
+        success: true,
+    });
+
+    // Clarity: 주문/상담 퍼널의 마지막 단계
+    clarityEvent(`order_complete_${requestType}`);
 }
 
 // New funnel tracking functions

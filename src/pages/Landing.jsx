@@ -13,6 +13,7 @@ import FAQ from '../components/FAQ'
 import FeedDisclaimer from '../components/FeedDisclaimer'
 import PetGallerySection from '../components/PetGallerySection'
 import { trackKakaoFormSubmit, trackKakaoViewContent, trackCTAClick, trackFormStart, trackFormFieldFocus, trackFormError, trackVideoPlay, trackVideoProgress, trackScrollDepth } from '../utils/kakaoPixel'
+import { getAttribution } from '../utils/attribution'
 
 const ClinicalEvidence = lazy(() => import('../components/ClinicalEvidence'))
 const ParvogelClinicalDocumentary = lazy(() => import('../components/ParvogelClinicalDocumentary'))
@@ -321,6 +322,9 @@ const Landing = () => {
                 ? formData.email
                 : `a${normPhone}@parvogel.kr`;
 
+            // 유입 귀속 정보(어느 광고·소재·클릭으로 들어와 주문했는지)를 주문 payload에 함께 저장
+            const attribution = getAttribution()
+
             const params = new URLSearchParams()
             params.append('type', 'parvogel_order')
             params.append('requestId', requestIdRef.current)
@@ -336,6 +340,13 @@ const Landing = () => {
             params.append('orderVolume', '-')
             params.append('message', formData.message || '-')
             params.append('timestamp', new Date().toISOString())
+            params.append('utmSource', attribution.utm_source || '-')
+            params.append('utmMedium', attribution.utm_medium || '-')
+            params.append('utmCampaign', attribution.utm_campaign || '-')
+            params.append('utmContent', attribution.utm_content || '-')
+            params.append('kclid', attribution.kclid || '-')
+            params.append('referrer', attribution.referrer || '-')
+            params.append('landingPath', attribution.landing_path || '-')
 
             const response = await fetch(scriptURL, {
                 method: 'POST',
@@ -1662,6 +1673,11 @@ const Landing = () => {
                         })}
                     </div>
 
+                    {/* 가격·배송 고지 — "무료배송" 단정 문구 대신 판매처별 조건 차이를 명시 */}
+                    <p className="max-w-3xl mx-auto mt-4 mb-2 text-center text-xs text-slate-600 leading-relaxed break-keep">
+                        {t('products.priceNote', '※ 표시 가격은 부가세 포함 직영 기준이며, 판매처(쿠팡·G마켓·카카오쇼핑·네이버 등)별 판매가·할인·배송비는 다를 수 있습니다.')}
+                    </p>
+
                     {/* Online Store Links — 공식 입점 쇼핑몰 7곳 통합 안내 (용량 선택 바로 아래 배치) */}
                     <div id="official-stores" className="max-w-4xl mx-auto mt-10 scroll-mt-24">
                         <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-5 sm:p-7 text-center">
@@ -1841,7 +1857,7 @@ const Landing = () => {
                             </span>
                             <h2 className="section-title">{t('order.title', '지금 바로 주문하세요')}</h2>
                             <p className="section-subtitle">
-                                {t('order.subtitle', '카카오 쇼핑하기·쿠팡 로켓배송·네이버 스마트스토어 간편결제 및 무통장 직영 주문을 지원합니다.')}
+                                {t(naverPaused ? 'order.subtitlePaused' : 'order.subtitle', '카카오 쇼핑하기·쿠팡 로켓배송·네이버 스마트스토어 간편결제 및 무통장 직영 주문을 지원합니다.')}
                             </p>
                         </div>
 
