@@ -1,8 +1,71 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "policy": {
     "brand_isolation_strict": true,
-    "description": "네이버 3개 공식 계정 완벽 분리 매핑 및 한국아그로 전통 축산약품/백신 라인업 확장"
+    "description": "네이버 3개 공식 계정 완벽 분리 매핑 및 한국아그로 전통 축산약품/백신 라인업 확장 + 퀀트랩 개인 SNS 계정 교차오염 차단",
+    "bluesky_handle_denylist": {
+      "reason": "퀀트랩(100-Bagger Quant Lab)의 개인 블루스카이 계정. 파보겔·한국아그로 트랙은 이 계정에 절대 발행하지 않는다.",
+      "exact_handles": [
+        "hongsoonil02.bsky.social"
+      ],
+      "substrings": [
+        "100bagger",
+        "quantlab"
+      ]
+    }
+  },
+  "two_track_channels": {
+    "TRACK_1_QUANT_LAB": {
+      "brand_name": "퀀트랩 (Quant Lab) / 100-Bagger AI Quant",
+      "target_service": "100bagger.app",
+      "owner_repo": "hongsoonil02-maker/quant_system",
+      "channels": {
+        "bluesky": {
+          "handle": "hongsoonil02.bsky.social",
+          "display_name": "Quant Lab",
+          "role": "홍순일님 개인 퀀트 계정 — 파보겔/한국아그로 콘텐츠 절대 금지",
+          "pipeline": "100_bagger_backend/marketing/marketing_master.py (BlueskyAdapter)"
+        }
+      },
+      "strict_guard_rules": [
+        "NEVER mention Parvogel, Monsmecta, Rotagal, livestock, dogs, cats, veterinary, or Parvovirus in this track",
+        "NEVER post Parvogel/Korea Agro content to hongsoonil02.bsky.social — it is the personal Quant Lab account",
+        "STRICTLY focus on AI Quant, ROE/ROIC, Breakout Radar, 100Bagger SaaS, and Quant Lab entity"
+      ]
+    },
+    "TRACK_2_PARVOGEL_AGRO": {
+      "brand_name": "파보겔 & (주)한국아그로 동물의약품",
+      "target_service": "parvogel.kr / 스마트스토어 / 축산방역",
+      "owner_repo": "hongsoonil02-maker/parvogel",
+      "channels": {
+        "bluesky": {
+          "handle": "@parvogel.official",
+          "display_name": "파보겔 (Parvogel)",
+          "handle_status": "NOT_CREATED",
+          "note": "파보겔 전용 블루스카이 계정을 개설한 뒤 GitHub Secrets BLUESKY_HANDLE / BLUESKY_PASSWORD 에 넣는다. 개설 전에는 어댑터가 'NOT CONFIGURED'로 건너뛴다.",
+          "env_vars": [
+            "BLUESKY_HANDLE",
+            "BLUESKY_PASSWORD"
+          ],
+          "adapter": "marketing_factory/adapters/bluesky_adapter.py",
+          "forbidden_handles": [
+            "hongsoonil02.bsky.social"
+          ],
+          "forbidden_substrings": [
+            "100bagger",
+            "quantlab"
+          ]
+        }
+      },
+      "strict_guard_rules": [
+        "NEVER post to hongsoonil02.bsky.social (Quant Lab personal Bluesky) — blocked in code by bluesky_adapter._guard()",
+        "NEVER use a BLUESKY_HANDLE containing 100bagger or quantlab",
+        "NEVER mention stocks, tickers, quant, trading, 100bagger, ROE/ROIC, or NASDAQ in this track",
+        "NEVER upload to 100-Bagger Quant Lab YouTube channel (UCEflZ11l8JAir3g4AYm8Bkg)",
+        "NEVER post to plplurtrte Naver blog",
+        "STRICTLY focus on Parvogel, Monsmecta, Rotagal, animal healthcare, and veterinary clinical recovery"
+      ]
+    }
   },
   "accounts_mapping": {
     "soonilhong": {
