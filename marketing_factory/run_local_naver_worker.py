@@ -88,6 +88,11 @@ def collect_targets(use_firestore: bool, max_attempts: int, per_run: int) -> lis
 
     if use_firestore:
         remote_items = naver_queue_sync.fetch_pending(limit=max(per_run * 5, 20))
+        # 발행 실패로 FAILED 처리된 원고도 재시도 횟수가 남아 있으면 함께 가져온다.
+        remote_items += [
+            item for item in naver_queue_sync.fetch_failed(limit=max(per_run * 5, 20))
+            if _is_retryable(item, max_attempts)
+        ]
         for item in remote_items:
             if str(item.get("product_id") or PRODUCT_ID) != PRODUCT_ID:
                 continue
@@ -95,7 +100,7 @@ def collect_targets(use_firestore: bool, max_attempts: int, per_run: int) -> lis
                 continue
             doc_id = item.get("docId") or naver_queue_sync.build_doc_id(item)
             targets[doc_id] = {"item": item, "doc_id": doc_id, "remote": True, "local_id": None}
-        _log(f"Firestore naver_queue PENDING {len(targets)}건 확인")
+        _log(f"Firestore naver_queue 대기·재시도 대상 {len(targets)}건 확인")
 
     local_queue = load_queue()
     for item in local_queue.get("pending", []):
@@ -285,9 +290,13 @@ def run_worker(argv=None) -> int:
 
         attempts = mark_local_failed(target.get("local_id"), error, naver_queue_sync.ERROR_PUBLISH_FAILED)
         if target.get("remote"):
+            # Firestore에만 있는 원고도 attempts가 증가해야 재시도 상한이 동작한다.
+            remote_attempts = int(item.get("attempts") or 0) + 1
             naver_queue_sync.mark_failed(
-                target["doc_id"], error, naver_queue_sync.ERROR_PUBLISH_FAILED, attempts or None
+                target["doc_id"], error, naver_queue_sync.ERROR_PUBLISH_FAILED,
+                attempts or remote_attempts,
             )
+            attempts = attempts or remote_attempts
         failed.append((target, error, attempts))
         _log(f"❌ 발행 실패 (attempt {attempts}/{args.max_attempts}): {error}")
 

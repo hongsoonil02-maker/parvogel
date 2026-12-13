@@ -312,6 +312,37 @@ class TestLocalWorker(unittest.TestCase):
         self.assertIn("최종 확인", queue["pending"][0]["lastError"])
         notify_mock.assert_called()
 
+    def test_worker_increments_attempts_for_firestore_only_item(self):
+        remote = make_item()
+        remote["docId"] = "2026-11-23_cat-stress-free-2040"
+        remote["attempts"] = 1
+
+        class FailingAdapter:
+            last_post_url = None
+            last_error = "confirm button not found"
+            last_error_kind = "publish_failed"
+
+            def validate_config(self):
+                return True
+
+            def publish(self, data):
+                return False
+
+        with patch.object(worker, "NaverBlogBrowserAdapter", return_value=FailingAdapter()), \
+                patch.object(worker.naver_queue_sync, "is_available", return_value=True), \
+                patch.object(worker.naver_queue_sync, "fetch_pending", return_value=[remote]), \
+                patch.object(worker.naver_queue_sync, "fetch_failed", return_value=[]), \
+                patch.object(worker.naver_queue_sync, "push_queue_to_firestore", return_value={"pushed": 0}), \
+                patch.object(worker.naver_queue_sync, "mark_failed") as mark_failed, \
+                patch.object(worker, "load_queue", return_value={"pending": [], "published": []}), \
+                patch.object(worker, "notify_discord", return_value=True):
+            code = worker.run_worker(["--spacing", "0"])
+
+        self.assertEqual(code, worker.EXIT_PUBLISH_FAILED)
+        args, _kwargs = mark_failed.call_args
+        self.assertEqual(args[0], "2026-11-23_cat-stress-free-2040")
+        self.assertEqual(args[3], 2)  # 기존 attempts 1 + 이번 시도 1
+
     def test_worker_session_expiry_keeps_pending_and_returns_session_code(self):
         item = make_item()
 
