@@ -406,7 +406,8 @@ def dispatch_campaign(campaign: Dict[str, Any], live: bool = False, force: bool 
                 live_urls["bluesky_uri"] = bs_meta["uri"]
             results["Bluesky"] = "SUCCESS"
         else:
-            results["Bluesky"] = "FAILED"
+            blocked = getattr(bs, "blocked_reason", None)
+            results["Bluesky"] = f"BLOCKED (brand isolation: {blocked})" if blocked else "FAILED"
 
     if "Discord" in prev_success:
         results["Discord"] = "SUCCESS (PREVIOUS)"

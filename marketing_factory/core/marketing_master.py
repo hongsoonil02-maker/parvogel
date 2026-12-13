@@ -679,6 +679,9 @@ class ParvogelMarketingMaster:
                         assert_payload_safe(data, context=f"live:{adapter.name}")
                         future = executor.submit(adapter.publish, data)
                         future_to_adapter[future] = adapter
+                    elif getattr(adapter, "blocked_reason", None):
+                        # 브랜드 격리 가드(예: 퀀트랩 개인 블루스카이 계정)로 발행이 차단됨
+                        results[adapter.name] = f"BLOCKED_BRAND_ISOLATION ({adapter.blocked_reason})"
                     elif adapter.name in ("Naver_Blog", "Threads"):
                         ch_data = formatted_channels.get(ch_key, {})
                         if ch_data:
