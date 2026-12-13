@@ -30,7 +30,7 @@ def run_worker():
         return False
 
     queue = load_queue()
-    pending = [item for item in queue.get("pending", []) if item.get("status") == "PENDING" and item.get("product_id") in ("PARVOGEL_D2C", "PARVOGEL_MONSMECTA")]
+    pending = [item for item in queue.get("pending", []) if item.get("status") == "PENDING" and item.get("product_id") == "PARVOGEL_D2C"]
     if not pending:
         print("[LOCAL_NAVER_WORKER] ✅ 현재 발행 대기 중인 파보겔 네이버 블로그 원고가 없습니다.")
         return True

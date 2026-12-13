@@ -131,7 +131,7 @@ class HiggsfieldBrollClient:
     @classmethod
     def assert_no_product_distortion(cls, scene_role: str, prompt_text: str) -> None:
         """
-        실제 파보겔·몬스멕타 제품 용기 및 라벨 왜곡 방지를 위해
+        실제 파보겔 제품 용기 및 라벨 왜곡 방지를 위해
         제품 노출 역할이나 용기/브랜드명 생성 프롬프트는 즉시 차단합니다.
         """
         role_norm = (scene_role or "").strip().lower()

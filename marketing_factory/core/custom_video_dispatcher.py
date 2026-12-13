@@ -4,7 +4,7 @@ Custom Flagship Video Auto-Distribution Pipeline
 - Routes finished custom videos (9:16 + 16:9) directly through Parvogel's
   verified marketing_factory adapters (YouTube Shorts, Instagram Reels,
   Facebook Page, TikTok, Bluesky, Discord, Naver Blog Hybrid Queue).
-- Enforces strict Korea Agro / ParvoGel brand isolation (blocks any SNJ / Monsmecta leakage).
+- Enforces strict Korea Agro / ParvoGel brand isolation (blocks any foreign-brand leakage).
 - Uploads YouTube Shorts first so the real live URL is automatically injected into
   downstream social posts, blog queue items, and Aligo LMS campaign manifests.
 """

@@ -6,15 +6,41 @@ import re
 from typing import Any, Dict, List, Optional, Tuple, Union
 
 
+try:  # `core.*` (FACTORY_DIR on sys.path)와 `marketing_factory.core.*` 양쪽 임포트 지원
+    from core.store_links import (
+        LEGACY_DEAD_URL_TOKENS,
+        format_store_lines,
+        get_store_links,
+    )
+    from core.content_compliance import (
+        load_compliance_rules,
+        sanitize_with_rules,
+        find_rule_violations,
+    )
+except ImportError:  # pragma: no cover - 패키지 임포트 경로
+    from marketing_factory.core.store_links import (
+        LEGACY_DEAD_URL_TOKENS,
+        format_store_lines,
+        get_store_links,
+    )
+    from marketing_factory.core.content_compliance import (
+        load_compliance_rules,
+        sanitize_with_rules,
+        find_rule_violations,
+    )
+
+
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 COMPLIANCE_PATH = os.path.join(PROJECT_DIR, "marketing_factory", "config", "compliance_rules.json")
+
+STORE_LINKS = get_store_links()
 
 
 class ReviewShortsGenerator:
     """
     실제 스마트스토어·쿠팡 구매자 리뷰 기반 '공감형 후킹 쇼츠(episode_type="review_hook")' 대본 및 마스터 JSON 생성기.
-    - 제품별 브랜드 격리 규칙 엄격 적용: ParvoGel((주)한국아그로) vs SNJ 4종(Monsmecta/Hepamax/Renaldetox/Heartcare Gel)
-    - 사료관리법·금지어 자동 순화 (치료/완치/처방/상비약/정식허가/부작용 없음 등 차단 및 순화)
+    - 파보겔((주)한국아그로) 단일 브랜드 전용: 타 브랜드 프로필은 두지 않는다(브랜드 격리 원칙).
+    - 사료관리법·금지어 자동 순화 (치료/완치/처방/기적/상비약/정식허가/부작용 없음 등 차단 및 순화)
     - 15초 4비트 전개(2초 후킹 → 보호자 불편 상황 → 공식 실사 제품 급여 컷 → 한 줄 결론)
     """
 
@@ -22,17 +48,6 @@ class ReviewShortsGenerator:
         "parvogel": "ParvoGel",
         "pavogel": "ParvoGel",
         "파보겔": "ParvoGel",
-        "monsmecta": "Monsmecta",
-        "몬스멕타": "Monsmecta",
-        "hepamax": "Hepamax",
-        "헤파맥스": "Hepamax",
-        "renaldetox": "Renaldetox",
-        "레날디톡스": "Renaldetox",
-        "heartcare gel": "Heartcare Gel",
-        "heartcare_gel": "Heartcare Gel",
-        "heartcare": "Heartcare Gel",
-        "하트케어 겔": "Heartcare Gel",
-        "하트케어겔": "Heartcare Gel",
     }
 
     BRAND_PROFILES: Dict[str, Dict[str, Any]] = {
@@ -41,9 +56,12 @@ class ReviewShortsGenerator:
             "company_name": "(주)한국아그로",
             "phone": "02-6949-5708",
             "display_name": "파보겔 (ParvoGel)",
-            "official_url": "https://parvogel.kr/",
-            "smartstore_url": "https://smartstore.naver.com/koreaagro/products/11119190020",
-            "coupang_url": "https://www.coupang.com/vp/products/8454837497",
+            "official_url": STORE_LINKS["site"],
+            # 채널 링크는 channels_config.json 단일 소스에서만 온다 (하드코딩 금지)
+            "smartstore_url": STORE_LINKS["smartstore"],
+            "coupang_url": STORE_LINKS["coupang"],
+            "kakao_store_url": STORE_LINKS["kakao"],
+            "gmarket_url": STORE_LINKS["gmarket"],
             "official_asset": "public/images/bottle_front.png",
             "official_asset_group": "public/images/bottle_group.png",
             "default_broll_ids": {
@@ -92,136 +110,10 @@ class ReviewShortsGenerator:
             "hashtags": ["#파보겔", "#반려견영양케어", "#강아지장건강", "#반려견비상템", "#한국아그로"],
             "disclaimer": "※ 본 콘텐츠는 실제 보호자 급여 후기를 바탕으로 제작되었으며, 의학적 진단·처치는 수의사 상담을 권장합니다.",
         },
-        "Monsmecta": {
-            "brand_group": "SNJ",
-            "company_name": "에스앤제이동물병원",
-            "phone": "031-321-6562",
-            "display_name": "몬스멕타 (Monsmecta)",
-            "official_url": "https://monsmecta.kr/",
-            "smartstore_url": "https://monsmecta.kr/",
-            "coupang_url": "https://monsmecta.kr/",
-            "official_asset": "monsmecta_landing/public/assets/bottle_mockup.png",
-            "official_asset_group": "monsmecta_landing/public/assets/bottle_mockup.png",
-            "default_broll_ids": {
-                "hook": "SNJ_BROLL_01",
-                "pain": "SNJ_BROLL_02",
-                "happy": "SNJ_BROLL_03",
-            },
-            "default_fallbacks": {
-                "hook": "monsmecta_landing/public/assets/snj_case_01_night.mp4",
-                "pain": "monsmecta_landing/public/assets/snj_case_02_water.mp4",
-                "happy": "monsmecta_landing/public/assets/snj_case_03_recovery.mp4",
-            },
-            "care_focus": "갑작스런 묽은 변과 속 불편이 왔을 때",
-            "feeding_action": "고순도 몬모릴로나이트 겔을 가볍게 급여하면",
-            "target_audience": "반려동물 장 컨디션 케어 보호자",
-            "forbidden_cross_brand_tokens": ["파보겔", "parvogel", "pavogel", "한국아그로", "02-6949-5708"],
-            "hashtags": ["#몬스멕타", "#반려동물장케어", "#강아지묽은변케어", "#에스앤제이동물병원"],
-            "disclaimer": "※ 본 콘텐츠는 실제 보호자 급여 경험을 바탕으로 구성되었으며, 이상 징후 지속 시 동물병원 진료를 권장합니다.",
-        },
-        "Hepamax": {
-            "brand_group": "SNJ",
-            "company_name": "에스앤제이동물병원",
-            "phone": "031-321-6562",
-            "display_name": "헤파맥스 (Hepamax)",
-            "official_url": "https://monsmecta.kr/",
-            "smartstore_url": "https://monsmecta.kr/",
-            "coupang_url": "https://monsmecta.kr/",
-            "official_asset": "monsmecta_landing/public/assets/hepamax_real_front.png",
-            "official_asset_group": "monsmecta_landing/public/assets/hepamax_real_front.png",
-            "default_broll_ids": {
-                "hook": "SNJ_BROLL_01",
-                "pain": "SNJ_BROLL_02",
-                "happy": "SNJ_BROLL_03",
-            },
-            "default_fallbacks": {
-                "hook": "monsmecta_landing/public/assets/snj_case_01_night.mp4",
-                "pain": "monsmecta_landing/public/assets/snj_case_02_water.mp4",
-                "happy": "monsmecta_landing/public/assets/snj_case_03_recovery.mp4",
-            },
-            "care_focus": "노령견·실내견의 간 영양 활력이 신경 쓰일 때",
-            "feeding_action": "간 영양 설계 겔로 데일리 케어를 챙겨주면",
-            "target_audience": "노령견·간 건강 관리 보호자",
-            "forbidden_cross_brand_tokens": ["파보겔", "parvogel", "pavogel", "한국아그로", "02-6949-5708"],
-            "hashtags": ["#헤파맥스", "#반려견간영양", "#노령견케어", "#에스앤제이동물병원"],
-            "disclaimer": "※ 본 콘텐츠는 실제 보호자 급여 경험을 바탕으로 구성되었으며, 의학적 진료는 수의사 상담을 권장합니다.",
-        },
-        "Renaldetox": {
-            "brand_group": "SNJ",
-            "company_name": "에스앤제이동물병원",
-            "phone": "031-321-6562",
-            "display_name": "레날디톡스 (Renaldetox)",
-            "official_url": "https://monsmecta.kr/",
-            "smartstore_url": "https://monsmecta.kr/",
-            "coupang_url": "https://monsmecta.kr/",
-            "official_asset": "monsmecta_landing/public/assets/renaldetox_bottle.png",
-            "official_asset_group": "monsmecta_landing/public/assets/renaldetox_bottle.png",
-            "default_broll_ids": {
-                "hook": "SNJ_BROLL_01",
-                "pain": "SNJ_BROLL_02",
-                "happy": "SNJ_BROLL_03",
-            },
-            "default_fallbacks": {
-                "hook": "monsmecta_landing/public/assets/snj_case_01_night.mp4",
-                "pain": "monsmecta_landing/public/assets/snj_case_02_water.mp4",
-                "happy": "monsmecta_landing/public/assets/snj_case_03_recovery.mp4",
-            },
-            "care_focus": "신장 컨디션과 음수량 밸런스가 걱정될 때",
-            "feeding_action": "부담 적은 신장 영양 케어로 꾸준히 돌봐주면",
-            "target_audience": "신장 영양 밸런스 관리 보호자",
-            "forbidden_cross_brand_tokens": ["파보겔", "parvogel", "pavogel", "한국아그로", "02-6949-5708"],
-            "hashtags": ["#레날디톡스", "#반려동물신장영양", "#노령묘노령견케어", "#에스앤제이동물병원"],
-            "disclaimer": "※ 본 콘텐츠는 실제 보호자 급여 경험을 바탕으로 구성되었으며, 의학적 진료는 수의사 상담을 권장합니다.",
-        },
-        "Heartcare Gel": {
-            "brand_group": "SNJ",
-            "company_name": "에스앤제이동물병원",
-            "phone": "031-321-6562",
-            "display_name": "하트케어 겔 (Heartcare Gel)",
-            "official_url": "https://monsmecta.kr/",
-            "smartstore_url": "https://monsmecta.kr/",
-            "coupang_url": "https://monsmecta.kr/",
-            "official_asset": "monsmecta_landing/public/assets/heartcare_mockup.png",
-            "official_asset_group": "monsmecta_landing/public/assets/heartcare_mockup.png",
-            "default_broll_ids": {
-                "hook": "SNJ_BROLL_01",
-                "pain": "SNJ_BROLL_02",
-                "happy": "SNJ_BROLL_03",
-            },
-            "default_fallbacks": {
-                "hook": "monsmecta_landing/public/assets/snj_case_01_night.mp4",
-                "pain": "monsmecta_landing/public/assets/snj_case_02_water.mp4",
-                "happy": "monsmecta_landing/public/assets/snj_case_03_recovery.mp4",
-            },
-            "care_focus": "산책 후 호흡이나 심장 컨디션이 신경 쓰일 때",
-            "feeding_action": "기호성 좋은 심혈관 영양 겔을 꾸준히 급여하면",
-            "target_audience": "소형견·노령견 심혈관 영양 관리 보호자",
-            "forbidden_cross_brand_tokens": ["파보겔", "parvogel", "pavogel", "한국아그로", "02-6949-5708"],
-            "hashtags": ["#하트케어겔", "#강아지심장영양", "#소형견데일리케어", "#에스앤제이동물병원"],
-            "disclaimer": "※ 본 콘텐츠는 실제 보호자 급여 경험을 바탕으로 구성되었으며, 의학적 진료는 수의사 상담을 권장합니다.",
-        },
     }
 
-    # 사료관리법 및 브랜드 안전 치환 사전 (가장 긴 패턴부터 먼저 치환)
-    COMPLIANCE_REPLACEMENTS: List[Tuple[str, str]] = [
-        ("100% 완치", "빠른 컨디션 회복에 큰 도움"),
-        ("치료 보장", "꾸준한 영양 관리 도움"),
-        ("부작용 제로", "부담 적은 원료 설계"),
-        ("부작용 없음", "부담 적은 원료 설계"),
-        ("부작용이 전혀 없", "자극 부담이 적"),
-        ("무료 샘플", "정품 본품 구매"),
-        ("무료샘플", "정품 본품 구매"),
-        ("특효약", "비상 상비템"),
-        ("치료제", "영양 케어 보조제"),
-        ("처방약", "영양 보조제"),
-        ("상비약", "비상 상비템"),
-        ("상비제", "비상 상비템"),
-        ("정식허가", "엄격한 품질 기준"),
-        ("완치", "컨디션 회복"),
-        ("치료", "영양 케어"),
-        ("처방", "영양 급여"),
-        ("몽모릴로나이트", "몬모릴로나이트"),
-    ]
+    # 준법 순화 사전은 compliance_rules.json 단일 소스(content_compliance)에서 온다.
+    # 이 클래스에는 별도 하드코딩 사본을 두지 않는다 (P0-4).
 
     PAIN_RULES: List[Tuple[str, List[str], str]] = [
         ("야간·새벽 돌발 속불편", ["새벽", "밤", "주말", "병원 문 닫", "토하", "구토", "우엑"], "병원 문 닫은 밤 갑작스러운 속불편"),
@@ -242,6 +134,8 @@ class ReviewShortsGenerator:
     def __init__(self, compliance_path: Optional[str] = None):
         self.compliance_path = compliance_path or COMPLIANCE_PATH
         self.compliance_config = self._load_json(self.compliance_path)
+        # 준법 규칙 파일(단일 규칙 소스)에서 금지 패턴·치환 사전을 가져온다.
+        self.rules = load_compliance_rules(self.compliance_path)
 
     @staticmethod
     def _load_json(path: str) -> Dict[str, Any]:
@@ -256,35 +150,27 @@ class ReviewShortsGenerator:
         if key in cls.PRODUCT_ALIASES:
             return cls.PRODUCT_ALIASES[key]
         supported = ", ".join(cls.BRAND_PROFILES.keys())
-        raise ValueError(f"Unsupported product '{product_name}'. Supported: {supported}")
+        raise ValueError(
+            f"Unsupported product '{product_name}'. This generator is ParvoGel-only "
+            f"(brand isolation policy). Supported: {supported}"
+        )
 
     @classmethod
     def sanitize_copy(cls, text: str) -> Tuple[str, List[str]]:
         """금지 과대광고·의약품 오인 표현을 안전한 보호자 경험 표현으로 자동 순화합니다."""
-        cleaned = text or ""
-        replaced: List[str] = []
-        for bad, safe in cls.COMPLIANCE_REPLACEMENTS:
-            if bad in cleaned:
-                cleaned = cleaned.replace(bad, safe)
-                replaced.append(bad)
+        cleaned, replaced = sanitize_with_rules(text or "", load_compliance_rules(COMPLIANCE_PATH))
         cleaned = re.sub(r"\s{2,}", " ", cleaned).strip()
         return cleaned, replaced
 
     @classmethod
     def check_forbidden_tokens(cls, payload: Dict[str, Any], product_key: str) -> List[str]:
         profile = cls.BRAND_PROFILES[product_key]
-        serialized = json.dumps(payload, ensure_ascii=False).lower()
-        hits: List[str] = []
-
-        prohibited = [
-            "100% 완치", "완치", "치료제", "치료", "처방약", "처방",
-            "상비약", "상비제", "정식허가", "부작용 제로", "부작용 없음", "특효약", "몽모릴로나이트",
-        ]
-        for tok in prohibited:
-            if tok.lower() in serialized:
-                hits.append(tok)
+        serialized = json.dumps(payload, ensure_ascii=False)
+        hits: List[str] = find_rule_violations(serialized, load_compliance_rules(COMPLIANCE_PATH))
+        hits.extend(f"DEAD_LINK:{tok}" for tok in LEGACY_DEAD_URL_TOKENS if tok in serialized)
+        lowered = serialized.lower()
         for tok in profile["forbidden_cross_brand_tokens"]:
-            if tok.lower() in serialized:
+            if tok.lower() in lowered:
                 hits.append(f"CROSS_BRAND:{tok}")
         return hits
 
@@ -605,11 +491,11 @@ class ReviewShortsGenerator:
         title, _ = self.sanitize_copy(
             f"[실제리뷰] {hook_caption} {profile['display_name']} 보호자 리얼 후기"
         )
+        store_lines = format_store_lines(include_site=False)
         pinned_comment, _ = self.sanitize_copy(
             f"실제 보호자 후기로 검증된 {profile['display_name']} 공식 채널 안내\n"
-            f"▶ 공식 스마트스토어: {profile['smartstore_url']}\n"
-            f"▶ 공식 쿠팡 구매처: {profile['coupang_url']}\n"
             f"▶ 공식 홈페이지: {profile['official_url']} ({profile['company_name']} {profile['phone']})\n"
+            + "\n".join(store_lines) + "\n"
             f"{profile['disclaimer']}"
         )
         description, _ = self.sanitize_copy(
@@ -648,8 +534,9 @@ class ReviewShortsGenerator:
             "pinned_comment": pinned_comment,
             "utm_links": {
                 "youtube_shorts": f"{profile['official_url']}?utm_source=youtube&utm_medium=shorts&utm_campaign=review_hook_{compact_date}",
-                "smartstore": profile["smartstore_url"],
+                "kakao_store": profile["kakao_store_url"],
                 "coupang": profile["coupang_url"],
+                "gmarket": profile["gmarket_url"],
             },
             "compliance_status": {
                 "passed": True,
@@ -673,7 +560,7 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description="Generate review_hook Master JSON for Shorts")
-    parser.add_argument("--product", default="ParvoGel", help="ParvoGel, Monsmecta, Hepamax, Renaldetox, Heartcare Gel")
+    parser.add_argument("--product", default="ParvoGel", help="ParvoGel (파보겔 단일 브랜드 전용)")
     parser.add_argument("--reviews", required=True, help="Path to reviews (.json/.csv/.txt) or inline text")
     parser.add_argument("--hook", default="auto", help="auto | empathy_question | review_metric | contrast_crisis")
     parser.add_argument("--model", default="kling-3.0-720p", help="kling-3.0-720p | seedance-2.5-720p")

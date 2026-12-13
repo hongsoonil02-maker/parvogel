@@ -51,6 +51,7 @@ raw_source_videos/
 /*.png
 scripts/*
 !scripts/prerender_blogs.js
+!scripts/check_brand_isolation.py
 !scripts/marketing/
 !scripts/marketing_pipeline/
 scripts/marketing_pipeline/output/
@@ -125,3 +126,9 @@ apps/**/node_modules/
 apps/android_releases/
 
 
+
+# 브랜드 격리: 파보겔 사이트·공개 에셋에는 타 브랜드(몬스멕타/SNJ/로타겔) 자료를 두지 않는다
+public/assets/monsmecta_*
+public/assets/rotagel-*
+dist/assets/monsmecta_*
+dist/assets/rotagel-*

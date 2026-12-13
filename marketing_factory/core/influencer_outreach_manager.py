@@ -12,7 +12,7 @@ import requests
 
 from marketing_factory.core.influencer_gonggu_guard import (
     OFFICIAL_COMPANY_NAME,
-    OFFICIAL_KOREAAGRO_URL,
+    OFFICIAL_PRIMARY_STORE_URL,
     OFFICIAL_PRODUCT_NAME,
     assert_gonggu_safe,
 )
@@ -31,7 +31,7 @@ class InfluencerOutreachManager:
     """
     파보겔 100ml 정품 단독 공동구매 3~4단계 총괄 매니저:
     - 3단계: 이메일(SendGrid / Gmail SMTP) 10시/15시 분할 발송 + 인스타 DM 일일 25건 한도 및 3~7분 딜레이 보호
-    - 4단계: 6단계 파이프라인 상태 관리 + koreaagro 전용 UTM 공구 링크 생성 + 수수료 정산 + 메시지 자판기 HTML 대시보드
+    - 4단계: 6단계 파이프라인 상태 관리 + 공식 스토어 전용 UTM 공구 링크 생성 + 수수료 정산 + 메시지 자판기 HTML 대시보드
     """
 
     DEFAULT_DAILY_DM_LIMIT = 25
@@ -50,12 +50,12 @@ class InfluencerOutreachManager:
         self.max_daily_dm = max(1, min(int(max_daily_dm), 30))
 
     @staticmethod
-    def build_koreaagro_gonggu_link(
+    def build_official_gonggu_link(
         handle: str,
         campaign_tag: Optional[str] = None,
-        base_url: str = OFFICIAL_KOREAAGRO_URL,
+        base_url: str = OFFICIAL_PRIMARY_STORE_URL,
     ) -> str:
-        """인플루언서별 koreaagro 스마트스토어 전용 추적 UTM 공구 링크를 생성합니다."""
+        """인플루언서별 공식 스토어(카카오 1순위) 전용 추적 UTM 공구 링크를 생성합니다."""
         clean_handle = re.sub(r"[^a-z0-9_]+", "", (handle or "partner").lower()) or "partner"
         month_tag = campaign_tag or f"parvogel100ml_{datetime.date.today().strftime('%Y%m')}"
         query = urlencode({
@@ -244,7 +244,7 @@ class InfluencerOutreachManager:
         commission_rate: Optional[float] = None,
         shipping_tracking_no: Optional[str] = None,
     ) -> Dict[str, Any]:
-        """6단계 공동구매 파이프라인 상태를 전환하고 공구 확정 시 koreaagro 전용 UTM 링크를 발급합니다."""
+        """6단계 공동구매 파이프라인 상태를 전환하고 공구 확정 시 공식 스토어 전용 UTM 링크를 발급합니다."""
         if new_stage not in PIPELINE_STAGES:
             raise ValueError(f"Invalid stage '{new_stage}'. Allowed: {PIPELINE_STAGES}")
 
@@ -266,7 +266,7 @@ class InfluencerOutreachManager:
             rate = float(commission_rate if commission_rate is not None else lead.get("commission_rate", 0.25))
             rate = max(0.20, min(0.30, rate))
             patch["commission_rate"] = rate
-            patch["gonggu_url"] = lead.get("gonggu_url") or self.build_koreaagro_gonggu_link(lead.get("handle", lead_id))
+            patch["gonggu_url"] = lead.get("gonggu_url") or self.build_official_gonggu_link(lead.get("handle", lead_id))
 
         return self.crm.upsert_lead(patch)
 
@@ -298,7 +298,7 @@ class InfluencerOutreachManager:
             "commission_rate": rate,
             "gross_sales_krw": gross_sales,
             "commission_payout_krw": payout,
-            "gonggu_url": lead.get("gonggu_url") or self.build_koreaagro_gonggu_link(lead.get("handle", lead_id)),
+            "gonggu_url": lead.get("gonggu_url") or self.build_official_gonggu_link(lead.get("handle", lead_id)),
         }
         if mark_settled:
             patch["status"] = "정산완료"
@@ -309,7 +309,7 @@ class InfluencerOutreachManager:
     def build_gonggu_dashboard(self, out_path: Optional[str] = None) -> str:
         """
         메시지 자판기(원클릭 DM 복사 + 인스타 열기 + 25건 안전 카운터)와
-        6단계 공동구매 칸반 트래킹 & koreaagro 수수료 정산표를 통합한 HTML 대시보드 생성.
+        6단계 공동구매 칸반 트래킹 & 공식 스토어 수수료 정산표를 통합한 HTML 대시보드 생성.
         """
         target_path = out_path or DEFAULT_DASHBOARD_PATH
         os.makedirs(os.path.dirname(target_path), exist_ok=True)
@@ -339,7 +339,7 @@ class InfluencerOutreachManager:
             status_esc = html.escape(str(lead.get("status") or "발굴됨"))
             profile_url_esc = html.escape(str(lead.get("profile_url") or "#"))
             email_esc = html.escape(str(lead.get("email") or "-"))
-            gonggu_url = str(lead.get("gonggu_url") or self.build_koreaagro_gonggu_link(lead.get("handle", lead_id)))
+            gonggu_url = str(lead.get("gonggu_url") or self.build_official_gonggu_link(lead.get("handle", lead_id)))
             gonggu_url_esc = html.escape(gonggu_url)
             units = int(lead.get("units_sold", 0) or 0)
             rate_pct = int(round(float(lead.get("commission_rate", 0.25) or 0.25) * 100))
@@ -377,7 +377,7 @@ class InfluencerOutreachManager:
                   <td>{channel_esc}</td>
                   <td><span class="badge stage">{status_esc}</span></td>
                   <td>{OFFICIAL_PRODUCT_NAME}</td>
-                  <td><a href="{gonggu_url_esc}" target="_blank" rel="noopener">koreaagro UTM 링크</a></td>
+                  <td><a href="{gonggu_url_esc}" target="_blank" rel="noopener">공식 스토어 UTM 링크</a></td>
                   <td>{units:,}개</td>
                   <td>{rate_pct}%</td>
                   <td>{payout:,}원</td>
@@ -438,7 +438,7 @@ class InfluencerOutreachManager:
       {''.join(cards_html) or '<p>등록된 리드가 없습니다. Lead Scraper로 타겟을 수집하거나 CSV를 임포트해 주세요.</p>'}
     </div>
 
-    <h3>2. 공구 진행 파이프라인 &amp; koreaagro UTM 수수료 정산 현황</h3>
+    <h3>2. 공구 진행 파이프라인 &amp; 공식 스토어 UTM 수수료 정산 현황</h3>
     <table>
       <thead>
         <tr>

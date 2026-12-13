@@ -3,7 +3,7 @@
 Firebase Shorts Feed Auto-Sync Module (ParvoGel B2C Only)
 - Connects ParvoGel's YouTube Shorts auto-upload pipeline to Firebase Firestore
   (`parvogel-petcare-vip` -> `shorts_feed` collection).
-- Enforces strict ParvoGel / Korea Agro brand isolation (blocks SNJ / Monsmecta leakage).
+- Enforces strict ParvoGel / Korea Agro brand isolation (blocks foreign-brand leakage).
 - Supports automatic upsert on YouTube upload completion and initial backfill
   from `published_ledger.json`.
 """

@@ -435,7 +435,7 @@ const PartnerNoticeModal = ({ isOpen, onClose }) => {
                                             type="text"
                                             value={noticeData.storeName}
                                             onChange={(e) => setNoticeData(prev => ({ ...prev, storeName: e.target.value }))}
-                                            placeholder="예: 에스앤제이 동물약품"
+                                            placeholder="예: OO동물약품"
                                             className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-black text-blue-900 focus:outline-none focus:border-blue-600"
                                         />
                                     </div>
@@ -717,7 +717,7 @@ const PartnerNoticeModal = ({ isOpen, onClose }) => {
                                                 required
                                                 value={boardRequest.recipientName}
                                                 onChange={(e) => setBoardRequest(prev => ({ ...prev, recipientName: e.target.value }))}
-                                                placeholder="예: 에스앤제이 / 정성대"
+                                                placeholder="예: OO동물병원 / 홍길동"
                                                 className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-800 focus:outline-none focus:border-blue-600"
                                             />
                                         </div>
