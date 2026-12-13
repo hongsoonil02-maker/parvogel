@@ -30,8 +30,12 @@ def save_queue(queue):
     with open(QUEUE_FILE, "w", encoding="utf-8") as f:
         json.dump(queue, f, indent=2, ensure_ascii=False)
 
-def push_post_to_queue(title: str, body: str, links: dict = None, tags: list = None, target_brand: str = "KOREA_AGRO", product_id: str = "PARVOGEL_D2C"):
-    """백엔드 생성 파이프라인에서 발행 대기열에 글 추가 (브랜드별 격리 보장)"""
+def push_post_to_queue(title: str, body: str, links: dict = None, tags: list = None, target_brand: str = "KOREA_AGRO", product_id: str = "PARVOGEL_D2C", channel: str = "Naver_Blog"):
+    """백엔드 생성 파이프라인에서 발행 대기열에 글 추가 (브랜드별 격리 보장)
+
+    로컬 `marketing_queue.json`(기존 동작, 폴백)에 먼저 적재하고, Firebase 자격 증명이 있으면
+    Firestore `naver_queue`에도 upsert한다. Firestore 실패는 로컬 발행을 막지 않는다.
+    """
     # 몬모릴로나이트 무결성 검증
     title = title.replace("몽모릴로나이트", "몬모릴로나이트")
     body = body.replace("몽모릴로나이트", "몬모릴로나이트")
@@ -46,10 +50,30 @@ def push_post_to_queue(title: str, body: str, links: dict = None, tags: list = N
         "links": links or {},
         "tags": tags or (["로타갈", "한우백신", "송아지설사"] if product_id == "ROTAGAL_VACCINE" else ["파보겔", "강아지설사", "파보장염", "몬모릴로나이트", "강아지장영양제"]),
         "status": "PENDING",
-        "createdAt": datetime.now().isoformat()
+        "createdAt": datetime.now().isoformat(),
+        "channel": channel,
     }
-    queue["pending"].append(post_item)
+
+    # 네이버 스마트스토어 일시중지 기간에는 대기 원고 단계에서 스마트스토어 노출을 제거한다.
+    try:
+        from core.store_links import strip_paused_store_references
+        post_item["links"], post_item["body"] = strip_paused_store_references(
+            post_item["links"], post_item["body"]
+        )
+    except Exception as exc:
+        print(f"[QUEUE_SERVER] Store link sanitize skipped: {exc}")
+    queue.setdefault("pending", []).append(post_item)
     save_queue(queue)
+
+    # Firestore `naver_queue` 동기화 (클라우드 → 로컬 워커 전달용, 실패해도 로컬 큐 유지)
+    # 네이버 블로그 원고만 대상 — Threads 등 다른 채널 본문이 블로그로 발행되지 않도록 한다.
+    if str(channel) == "Naver_Blog":
+        try:
+            from core import naver_queue_sync
+            naver_queue_sync.push_post_to_firestore(post_item)
+        except Exception as exc:
+            print(f"[QUEUE_SERVER] Firestore naver_queue sync skipped: {exc}")
+
     return post_item
 
 class QueueHandler(BaseHTTPRequestHandler):

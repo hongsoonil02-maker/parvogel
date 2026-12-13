@@ -45,6 +45,13 @@ LEGACY_DEAD_URL_TOKENS: Tuple[str, ...] = (
     "vp/products/8454837497",
 )
 
+# 일시중지 기간에 발행물에서 지워야 하는 스마트스토어 흔적(링크 키·문구·도메인)
+PAUSED_STORE_LINK_KEYS: Tuple[str, ...] = ("smartstore", "smartstore_url")
+PAUSED_STORE_TEXT_MARKERS: Tuple[str, ...] = (
+    "smartstore.naver.com",
+    "스마트스토어",
+)
+
 
 def load_channels_config(path: Optional[str] = None) -> Dict[str, Any]:
     """channels_config.json을 읽는다. 파일이 없으면 명시적으로 실패한다."""
@@ -115,6 +122,32 @@ def format_store_lines(
     for _key, label, url in default_purchase_channels(now, path):
         lines.append(f"▶ {label}: {url}")
     return lines
+
+
+def strip_paused_store_references(
+    links: Optional[Dict[str, str]],
+    body: str = "",
+    now: Optional[datetime.datetime] = None,
+) -> Tuple[Dict[str, str], str]:
+    """네이버 스마트스토어 일시중지 기간에는 링크 맵과 본문에서 스마트스토어 노출을 제거한다.
+
+    이미 생성돼 큐에 쌓인 원고를 12/14 이후에 발행해도 일시중지된 스토어 링크가
+    나가지 않도록 하기 위한 발행 직전 정화(sanitize) 헬퍼.
+    """
+    clean_links = dict(links or {})
+    clean_body = body or ""
+    if not is_naver_store_paused(now):
+        return clean_links, clean_body
+
+    for key in PAUSED_STORE_LINK_KEYS:
+        clean_links.pop(key, None)
+
+    kept_lines = [
+        line
+        for line in clean_body.split("\n")
+        if not any(marker in line for marker in PAUSED_STORE_TEXT_MARKERS)
+    ]
+    return clean_links, "\n".join(kept_lines)
 
 
 def assert_store_links_sane(path: Optional[str] = None) -> None:

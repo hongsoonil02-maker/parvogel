@@ -33,11 +33,30 @@ try:
 except ImportError:
     pass
 
-# 스토어 링크 환경변수 또는 기본 스마트스토어/쿠팡 링크
-DEFAULT_STORE_URL = os.environ.get(
-    "PARVOGEL_STORE_URL",
-    "https://smartstore.naver.com/petschury/products/13718496355"
-)
+# 스토어 링크 — store_links.py(단일 소스)를 따르며, 스마트스토어 일시중지 기간에는 카카오 쇼핑하기로 대체된다.
+DEFAULT_STORE_URL = os.environ.get("PARVOGEL_STORE_URL", "").strip()
+
+
+def resolve_store_url(now=None) -> str:
+    """현재 살아 있는 기본 구매처 URL을 돌려준다(스마트스토어 일시중지 자동 반영)."""
+    if DEFAULT_STORE_URL:
+        return DEFAULT_STORE_URL
+    try:
+        try:
+            from . import store_links as _store_links
+        except (ImportError, ValueError):
+            from core import store_links as _store_links
+
+        if not _store_links.is_naver_store_paused(now):
+            smartstore = _store_links.get_store_links().get("smartstore") or ""
+            if smartstore:
+                return smartstore
+        channels = _store_links.default_purchase_channels(now=now)
+        if channels:
+            return channels[0][2]
+        return _store_links.get_store_links().get("site") or "https://parvogel.kr/"
+    except Exception:
+        return "https://parvogel.kr/"
 
 # 큐레이션된 수의학 임상 팩트베이스 (김동준 원장 감수 기반 템플릿 풀)
 EXPERT_TEMPLATES = {
@@ -138,9 +157,10 @@ EXPERT_TEMPLATES = {
 class ThreadsContentGenerator:
     """스레드 고수익·고도달 바이럴 콘텐츠 생성 엔진"""
 
-    def __init__(self):
+    def __init__(self, now=None):
         self.gemini_api_key = os.environ.get("GEMINI_API_KEY", "")
-        self.store_url = DEFAULT_STORE_URL
+        self._now = now  # 테스트/시뮬레이션용 기준 시각 (None이면 현재 KST)
+        self.store_url = resolve_store_url(now)
 
     def generate_single_thread(self, content_type: str = None) -> Dict[str, Any]:
         """지정된 타입(Type A, B, C) 또는 4:4:2 가중치로 단일 스레드 생성"""

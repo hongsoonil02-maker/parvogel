@@ -687,7 +687,8 @@ class ParvogelMarketingMaster:
                                 body=ch_data.get("body", ch_data.get("main_post", "")),
                                 links=ch_data.get("links", {}),
                                 target_brand="KOREA_AGRO",
-                                product_id="PARVOGEL_D2C"
+                                product_id="PARVOGEL_D2C",
+                                channel=adapter.name
                             )
                             results[adapter.name] = f"QUEUED_HYBRID ({queued['id']})"
                         else:
@@ -717,7 +718,8 @@ class ParvogelMarketingMaster:
                                 body=ch_data.get("body", ch_data.get("main_post", "")),
                                 links=ch_data.get("links", {}),
                                 target_brand="KOREA_AGRO",
-                                product_id="PARVOGEL_D2C"
+                                product_id="PARVOGEL_D2C",
+                                channel=ad_name
                             )
                             results[ad_name] = f"QUEUED_HYBRID_FALLBACK ({queued['id']})"
                         else:
