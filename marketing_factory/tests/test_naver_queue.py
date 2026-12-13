@@ -312,6 +312,36 @@ class TestLocalWorker(unittest.TestCase):
         self.assertIn("최종 확인", queue["pending"][0]["lastError"])
         notify_mock.assert_called()
 
+    def test_worker_skips_non_naver_blog_channels(self):
+        threads_item = make_item(id="th1", title="[Threads] 본문", channel="Threads",
+                                links={"landing": "https://parvogel.kr/?utm_content=threads_1"})
+        blog_item = make_item(id="bl1", channel="Naver_Blog",
+                              links={"landing": "https://parvogel.kr/?utm_content=blog_1"})
+
+        class FakeAdapter:
+            last_post_url = "https://blog.naver.com/hong/1"
+            last_error = None
+            last_error_kind = None
+
+            def validate_config(self):
+                return True
+
+            def publish(self, data):
+                self.titles = getattr(self, "titles", []) + [data.get("title")]
+                return True
+
+        adapter = FakeAdapter()
+        queue = {"pending": [threads_item, blog_item], "published": []}
+
+        with patch.object(worker, "NaverBlogBrowserAdapter", return_value=adapter), \
+                patch.object(worker, "load_queue", return_value=queue), \
+                patch.object(worker, "save_queue"):
+            code = worker.run_worker(["--local-only", "--spacing", "0"])
+
+        self.assertEqual(code, worker.EXIT_OK)
+        self.assertEqual(adapter.titles, [blog_item["title"]])
+        self.assertEqual([p["id"] for p in queue["pending"]], ["th1"])
+
     def test_worker_increments_attempts_for_firestore_only_item(self):
         remote = make_item()
         remote["docId"] = "2026-11-23_cat-stress-free-2040"

@@ -73,6 +73,11 @@ def notify_discord(content: str) -> bool:
         return False
 
 
+def _is_naver_blog_item(item: dict) -> bool:
+    """네이버 블로그 원고만 발행한다(Threads 등 다른 채널 본문이 블로그로 나가지 않도록)."""
+    return str(item.get("channel") or "Naver_Blog") == "Naver_Blog"
+
+
 def _is_retryable(item: dict, max_attempts: int) -> bool:
     status = str(item.get("status") or "").upper()
     if status == naver_queue_sync.STATUS_PENDING:
@@ -96,6 +101,8 @@ def collect_targets(use_firestore: bool, max_attempts: int, per_run: int) -> lis
         for item in remote_items:
             if str(item.get("product_id") or PRODUCT_ID) != PRODUCT_ID:
                 continue
+            if not _is_naver_blog_item(item):
+                continue
             if not _is_retryable(item, max_attempts):
                 continue
             doc_id = item.get("docId") or naver_queue_sync.build_doc_id(item)
@@ -105,6 +112,8 @@ def collect_targets(use_firestore: bool, max_attempts: int, per_run: int) -> lis
     local_queue = load_queue()
     for item in local_queue.get("pending", []):
         if str(item.get("product_id") or PRODUCT_ID) != PRODUCT_ID:
+            continue
+        if not _is_naver_blog_item(item):
             continue
         if not _is_retryable(item, max_attempts):
             continue
