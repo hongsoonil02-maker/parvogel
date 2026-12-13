@@ -2,7 +2,7 @@
 """
 Content Formatter — 파보겔(Parvogel) 순수 B2C 멀티채널 최적화 포매터
 - 각 채널의 규격과 알고리즘에 맞춘 자동 텍스트 & 해시태그 변환
-- 카카오 쇼핑하기 1순위 배치 + 8개 공식 온라인몰 링크 및 UTM 어트리뷰션 자동 주입
+- 판매처 링크는 store_links.py 단일 소스(카카오 쇼핑하기 1순위, 스마트스토어 일시중지 자동 반영) + UTM 어트리뷰션 자동 주입
 - 숏폼 비디오(쇼츠/릴스/틱톡) 메타데이터 및 핀 고정 댓글 생성
 - 엄격한 브랜드 분리(타 브랜드·동물병원 전용 라인업/축산/B2B 무료샘플 배제) 및 '응급 상비겔' 용어 통일
 """
@@ -35,11 +35,37 @@ try:
 except (ImportError, ValueError):
     from core.threads_generator import ThreadsContentGenerator
 
+try:
+    from . import store_links as store_links_module
+except (ImportError, ValueError):
+    from core import store_links as store_links_module
+
 
 class ParvogelContentFormatter:
     """멀티채널별 맞춤형 포맷팅 및 트래픽 유도 링크 주입기 (순수 B2C 반려동물 전용)"""
 
-    def __init__(self):
+    # (스토어 key, links 키) — 노출 순서. 스마트스토어는 2026-12-14 00:00 KST부터 자동 제외.
+    STORE_LINK_FIELDS = (
+        ("kakao", "kakao_store"),
+        ("smartstore", "smartstore"),
+        ("coupang", "coupang"),
+        ("gmarket", "gmarket"),
+        ("auction", "auction"),
+        ("elevenst", "elevenst"),
+        ("toss", "toss"),
+    )
+    STORE_META = {
+        "kakao": {"emoji": "💬", "short": "카카오 쇼핑하기", "long": "카카오 쇼핑하기 (톡딜 1순위)"},
+        "smartstore": {"emoji": "🟢", "short": "네이버 스마트스토어", "long": "네이버 스마트스토어 공식몰"},
+        "coupang": {"emoji": "🚀", "short": "쿠팡 로켓배송", "long": "쿠팡 로켓배송 즉시 구매"},
+        "gmarket": {"emoji": "🟡", "short": "G마켓 공식", "long": "G마켓 공식스토어"},
+        "auction": {"emoji": "🟠", "short": "옥션 공식", "long": "옥션 공식스토어"},
+        "elevenst": {"emoji": "🔴", "short": "11번가 공식", "long": "11번가 공식스토어"},
+        "toss": {"emoji": "🔵", "short": "토스쇼핑 공식", "long": "토스쇼핑 공식스토어"},
+    }
+
+    def __init__(self, now=None):
+        self._now = now  # 테스트/시뮬레이션용 기준 시각 (None이면 현재 KST)
         self.config = self._load_json(os.path.join(CONFIG_DIR, "channels_config.json"))
         self.keywords = self._load_json(os.path.join(DATA_DIR, "keywords_seo.json"))
         self.papers_data = self._load_json(os.path.join(DATA_DIR, "scientific_papers.json"))
@@ -60,6 +86,51 @@ class ParvogelContentFormatter:
                 return json.load(f)
         return {}
 
+    # ------------------------------------------------------------------ #
+    # 판매처 링크 (store_links.py의 스마트스토어 일시중지 윈도우 준수)
+    # ------------------------------------------------------------------ #
+    def is_naver_store_paused(self) -> bool:
+        return store_links_module.is_naver_store_paused(self._now)
+
+    def active_store_keys(self, links: Dict[str, str]) -> List[str]:
+        """지금 노출 가능한 스토어 key 목록 (일시중지된 스마트스토어는 제외)."""
+        paused = self.is_naver_store_paused()
+        keys: List[str] = []
+        for key, link_key in self.STORE_LINK_FIELDS:
+            if key == "smartstore" and paused:
+                continue
+            if str(links.get(link_key) or "").strip():
+                keys.append(key)
+        return keys
+
+    def _store_line(self, links: Dict[str, str], key: str, style: str = "plain") -> str:
+        field = dict(self.STORE_LINK_FIELDS).get(key, key)
+        url = str(links.get(field) or "").strip()
+        meta = self.STORE_META.get(key)
+        if not url or not meta:
+            return ""
+        if style == "blog":
+            return f"- {meta['emoji']} **{meta['long']}**: {url}"
+        if style == "inline":
+            return f"[{meta['short']}]({url})"
+        return f"{meta['emoji']} {meta['short']}: {url}"
+
+    def _store_lines(
+        self,
+        links: Dict[str, str],
+        keys: List[str] = None,
+        style: str = "plain",
+    ) -> List[str]:
+        active = self.active_store_keys(links)
+        selected = [k for k in (keys or active) if k in active]
+        lines = [self._store_line(links, k, style) for k in selected]
+        return [line for line in lines if line]
+
+    def _store_names(self, links: Dict[str, str], keys: List[str] = None) -> str:
+        active = self.active_store_keys(links)
+        selected = [k for k in (keys or active) if k in active]
+        return " / ".join(f"{self.STORE_META[k]['emoji']} {self.STORE_META[k]['short']}" for k in selected)
+
     def _build_utm_links(self, channel: str, theme_id: str = "daily") -> Dict[str, str]:
         """채널별·테마별 UTM 추적 파라미터가 결합된 공식 B2C 구매 링크 생성"""
         from urllib.parse import urlparse, parse_qsl, urlencode, urlunparse
@@ -79,16 +150,18 @@ class ParvogelContentFormatter:
             new_q = urlencode(qs)
             return urlunparse((parsed.scheme, parsed.netloc, parsed.path, parsed.params, new_q, parsed.fragment))
 
-        return {
+        links = {
             "landing": _append(self.landing_base),
             "kakao_store": self.kakao_store_base,
-            "smartstore": _append(self.smartstore_base),
             "coupang": _append(self.coupang_base),
             "gmarket": self.gmarket_base,
             "auction": self.auction_base,
             "elevenst": self.elevenst_base,
             "toss": self.toss_base,
         }
+        if not self.is_naver_store_paused():
+            links["smartstore"] = _append(self.smartstore_base)
+        return links
 
     def format_all_channels(self, narrative: Dict[str, Any]) -> Dict[str, Any]:
         """모든 활성 채널 포맷 일괄 생성"""
@@ -127,6 +200,7 @@ class ParvogelContentFormatter:
     def _format_facebook_page(self, n: Dict[str, Any]) -> Dict[str, Any]:
         links = self._build_utm_links("facebook_page", n.get("theme_id", "daily"))
         tags = " ".join(self.keywords.get("hashtags", {}).get("b2c_general", [])[:6])
+        store_lines = "\n".join(self._store_lines(links))
         text = f"""🐾 {n.get('headline')}
 
 {n.get('subheadline')}
@@ -135,14 +209,8 @@ class ParvogelContentFormatter:
 ✅ 1-deoxinojirimycin 특허성분 + 천연 나노 몬모릴로나이트 장 점막 실크 코팅 (체내 흡수 0%)
 ✅ 실온 18개월 보관 · 100ml 주력 표준 용량
 
-💬 카카오 쇼핑하기(톡딜): {links['kakao_store']}
 📹 실제 진료실 회복 영상 & 공식 안내: {links['landing']}
-🟢 네이버 스마트스토어: {links['smartstore']}
-🚀 쿠팡 로켓배송: {links['coupang']}
-🟡 G마켓 공식: {links['gmarket']}
-🟠 옥션 공식: {links['auction']}
-🔴 11번가 공식: {links['elevenst']}
-🔵 토스쇼핑 공식: {links['toss']}
+{store_lines}
 ☎ 고객센터: 02-6949-5708 ((주)한국아그로)
 
 {tags}"""
@@ -178,7 +246,7 @@ class ParvogelContentFormatter:
         content_pillars = th_strategy.get("contentPillars", [])
         
         try:
-            gen = ThreadsContentGenerator()
+            gen = ThreadsContentGenerator(now=self._now)
             thread_data = gen.generate_single_thread()
             if thread_data:
                 thread_data["links"] = links
@@ -226,8 +294,7 @@ Day 1: 혈변 빈도 감소 / Day 3: 사료 자발 섭취 / Day 7: 정상 변·�
 
 간·신장 부담 없이 장 점막 보호를 돕는 초미세 나노 몬모릴로나이트 응급 상비겔(파보겔)입니다.
 
-💬 카카오 쇼핑하기: {links['kakao_store']}
-🟢 네이버 스마트스토어: {links['smartstore']}
+{chr(10).join(self._store_lines(links, keys=["kakao", "smartstore"]))}
 (아이 체온이 떨어지거나 기립이 어려우면 지체 없이 동물병원 응급 진료를 받으셔야 합니다.)
 
 자세한 건 프로필 링크에서 👉 https://parvogel.kr"""
@@ -245,6 +312,10 @@ Day 1: 혈변 빈도 감소 / Day 3: 사료 자발 섭취 / Day 7: 정상 변·�
         links = self._build_utm_links("telegram", n.get("theme_id", "daily"))
         telegram_coupang_link = f"{self.landing_base}?target=coupang&utm_source=telegram&utm_medium=auto_factory&utm_campaign=parvogel_b2c_shorts"
         tags = " ".join(self.keywords.get("hashtags", {}).get("b2c_general", [])[:5])
+        tg_store_lines = self._store_lines(links, keys=["kakao", "smartstore"])
+        if "coupang" in self.active_store_keys(links):
+            tg_store_lines.append(f"🚀 쿠팡 로켓배송: {telegram_coupang_link}")
+        tg_store_block = "\n".join(tg_store_lines)
         msg = f"""🚨 *[긴급 케어 속보]* {n.get('headline')}
 
 💡 *{n.get('badge', '우리 집 펫 구급함 1순위 응급 상비겔')}*
@@ -262,9 +333,7 @@ Day 1: 혈변 빈도 감소 / Day 3: 사료 자발 섭취 / Day 7: 정상 변·�
 {links['landing']}
 
 🛒 *공식 직영 구매처:*
-💬 카카오 쇼핑하기: {links['kakao_store']}
-🟢 네이버 스마트스토어: {links['smartstore']}
-🚀 쿠팡 로켓배송: {telegram_coupang_link}
+{tg_store_block}
 
 {tags}
 """
@@ -273,13 +342,15 @@ Day 1: 혈변 빈도 감소 / Day 3: 사료 자발 섭취 / Day 7: 정상 변·�
     # 2. 디스코드 (웹훅 임베드용)
     def _format_discord(self, n: Dict[str, Any]) -> Dict[str, Any]:
         links = self._build_utm_links("discord", n.get("theme_id", "daily"))
+        store_inline = self._store_lines(links, keys=["kakao", "smartstore", "coupang"], style="inline")
+        store_inline.append(f"[공식몰]({links['landing']})")
         return {
             "title": f"🐾 {n.get('headline')}",
             "description": f"**{n.get('subheadline')}**\n\n{n.get('video_highlight')}",
             "fields": [
                 {"name": "⚠️ 위급 증상 & 고민", "value": n.get('pain_point', '')[:200], "inline": False},
                 {"name": "🔬 1초 펌프 응급 상비겔 원리", "value": n.get('clinical_solution', '')[:200], "inline": False},
-                {"name": "🛒 공식 스토어 바로가기", "value": f"[카카오 쇼핑하기]({links['kakao_store']}) | [네이버 스마트스토어]({links['smartstore']}) | [쿠팡 로켓배송]({links['coupang']}) | [공식몰]({links['landing']})", "inline": False}
+                {"name": "🛒 공식 스토어 바로가기", "value": " | ".join(store_inline), "inline": False}
             ],
             "color": 0x10b981,
             "url": links["landing"],
@@ -306,8 +377,7 @@ Day 1: 혈변 빈도 감소 / Day 3: 사료 자발 섭취 / Day 7: 정상 변·�
         tweet3 = f"""📹 55일령 아기 푸들 실제 회복 영상 & 공식 안내 ((주)한국아그로):
 {links['landing']}
 
-💬 카카오 쇼핑하기: {links['kakao_store']}
-🟢 네이버 스마트스토어: {links['smartstore']}
+{chr(10).join(self._store_lines(links, keys=['kakao', 'smartstore']))}
 {tags} (3/3)"""
 
         return {
@@ -350,6 +420,10 @@ Day 1: 혈변 빈도 감소 / Day 3: 사료 자발 섭취 / Day 7: 정상 변·�
 > - **1일 차:** 기립 불능, 수양성 설사 -> 파보겔 1초 펌프 급여 후 탈수 방지 안정화
 > - **3일 차:** 복통 경감, 구토 반사 멈춤, 캔사료 밥그릇 싹싹 비워내며 기력 회복
 > - **7일 차:** 단단한 정상 황금변 형성, 네 발로 활발히 보행하며 퇴원 판정"""
+
+        # 판매처 목록은 store_links의 일시중지 윈도우를 따른다 (12/14 KST부터 스마트스토어 자동 제외)
+        blog_store_lines = self._store_lines(links, style="blog")
+        mall_count = len(blog_store_lines) + 1  # +1 = 공식 홈페이지
 
         post_content = f"""# {title}
 
@@ -424,14 +498,8 @@ Day 1: 혈변 빈도 감소 / Day 3: 사료 자발 섭취 / Day 7: 정상 변·�
 
 ---
 
-### 🏥 파보겔 공식 정보 및 8개 온라인 쇼핑몰 안내 ((주)한국아그로)
-- 💬 **카카오 쇼핑하기 (톡딜 1순위)**: {links['kakao_store']}
-- 🟢 **네이버 스마트스토어 공식몰**: {links['smartstore']}
-- 🚀 **쿠팡 로켓배송 즉시 구매**: {links['coupang']}
-- 🟡 **G마켓 공식스토어**: {links['gmarket']}
-- 🟠 **옥션 공식스토어**: {links['auction']}
-- 🔴 **11번가 공식스토어**: {links['elevenst']}
-- 🔵 **토스쇼핑 공식스토어**: {links['toss']}
+### 🏥 파보겔 공식 정보 및 {mall_count}개 온라인몰 안내 ((주)한국아그로)
+{chr(10).join(blog_store_lines)}
 - 📹 **실제 회복 직캠 & 학술 데이터 확인**: {links['landing']}
 - ☎ **고객센터 문의**: 02-6949-5708 ((주)한국아그로)
 
@@ -469,14 +537,8 @@ Day 1: 혈변 빈도 감소 / Day 3: 사료 자발 섭취 / Day 7: 정상 변·�
         description = f"""{n.get('subheadline', '우리 집 펫 구급함 1순위 응급 상비겔 파보겔 실제 진료실 회복 기록!')}
 주사기 없이 입가에 1초 펌프로 스스로 핥아먹는 장 점막 보호 응급 상비겔 (체내 흡수 0%)
 
-💬 카카오 쇼핑하기(톡딜): {links['kakao_store']}
 📹 실제 회복 풀영상 & 공식 안내 ((주)한국아그로): {links['landing']}
-🟢 네이버 스마트스토어: {links['smartstore']}
-🚀 쿠팡 로켓배송: {links['coupang']}
-🟡 G마켓 공식: {links['gmarket']}
-🟠 옥션 공식: {links['auction']}
-🔴 11번가 공식: {links['elevenst']}
-🔵 토스쇼핑 공식: {links['toss']}
+{chr(10).join(self._store_lines(links))}
 ☎ 고객센터: 02-6949-5708 ((주)한국아그로)
 
 *보조사료는 질병 치료를 대체하지 않으며, 중증 증상 시 반드시 수의사 진료를 병행하세요.
@@ -516,8 +578,8 @@ Day 1: 혈변 빈도 감소 / Day 3: 사료 자발 섭취 / Day 7: 정상 변·�
 프로필 링크에서 실제 회복 기록 및 공식 안내를 확인하세요!
 👉 @parvogel.official | https://parvogel.kr
 
-구매처 안내 (공식 8개 온라인 쇼핑몰 입점):
-💬 카카오 쇼핑하기 / 🟢 네이버 스마트스토어 / 🚀 쿠팡 / 🟡 G마켓 / 🟠 옥션 / 🔴 11번가 / 🔵 토스쇼핑에서 '파보겔' 검색!
+구매처 안내 (공식 온라인 쇼핑몰 입점):
+{self._store_names(links)}에서 '파보겔' 검색!
 문의: 02-6949-5708 | (주)한국아그로
 
 .
@@ -570,10 +632,8 @@ Official Product Information (Korea Agro Co., Ltd.):
 4. [실온 18개월 보관]: 거실 서랍 속 우리 집 펫 구급함 1순위 응급 상비겔 (100ml 표준 주력)
 
 🛒 [공식 온라인몰 바로가기]:
-- 카카오 쇼핑하기: {links['kakao_store']}
 - 공식 홈페이지: {links['landing']}
-- 네이버 스마트스토어: {links['smartstore']}
-- 쿠팡 로켓배송: {links['coupang']}
+{chr(10).join(self._store_lines(links, keys=['kakao', 'smartstore', 'coupang'], style='blog'))}
 
 고객센터: 02-6949-5708 ((주)한국아그로)"""
         return {"content": letter.strip(), "links": links}

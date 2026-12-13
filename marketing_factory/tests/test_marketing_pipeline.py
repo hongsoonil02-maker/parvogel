@@ -12,6 +12,7 @@ import os
 import sys
 import unittest
 import json
+from datetime import datetime, timedelta, timezone
 
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 FACTORY_DIR = os.path.dirname(CURRENT_DIR)
@@ -35,7 +36,11 @@ class TestParvogelMarketingPipeline(unittest.TestCase):
 
     def setUp(self):
         self.enricher = ParvogelContentEnricher()
-        self.formatter = ParvogelContentFormatter()
+        # 스마트스토어 일시중지(2026-12-14 00:00 KST) 이전 시점으로 고정해 링크 검증을 결정적으로 만든다
+        kst = timezone(timedelta(hours=9))
+        self.before_pause = datetime(2026, 12, 13, 12, 0, tzinfo=kst)
+        self.after_pause = datetime(2026, 12, 14, 9, 0, tzinfo=kst)
+        self.formatter = ParvogelContentFormatter(now=self.before_pause)
 
     def test_7_days_themes_and_brand_isolation(self):
         days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]

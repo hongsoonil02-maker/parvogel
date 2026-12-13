@@ -26,6 +26,12 @@ try:
 except (ImportError, ValueError):
     from adapters.base_adapter import BaseMarketingAdapter
 
+try:
+    from core.store_links import is_naver_store_paused
+except ImportError:  # pragma: no cover - 최후 폴백
+    def is_naver_store_paused(now=None):
+        return False
+
 DATA_DIR = os.path.join(FACTORY_DIR, "data")
 USER_PROFILE_DIR = os.path.join(DATA_DIR, "naver_user_profile")
 SESSION_FLAG = os.path.join(DATA_DIR, "naver_session_ready.json")
@@ -37,6 +43,11 @@ WRITE_URL_MARKERS = ("GoBlogWrite", "PostWriteForm", "Redirect=Write")
 
 class NaverBlogBrowserAdapter(BaseMarketingAdapter):
     name = "Naver_Blog"
+
+    # 발행 결과 메타 (run_local_naver_worker가 큐에 되돌려 쓴다)
+    last_post_url = None
+    last_error = None
+    last_error_kind = None  # "session_expired" | "publish_failed" | "session_missing"
 
     def validate_config(self) -> bool:
         """세션 프로필 및 준비 플래그 확인"""
@@ -50,9 +61,21 @@ class NaverBlogBrowserAdapter(BaseMarketingAdapter):
 
         kakao_url = links.get("kakao_store", "https://store.kakao.com/agrowellness/products/800840808")
         coupang_url = links.get("coupang", "https://www.coupang.com/vp/products/9690739565")
-        smartstore_url = links.get("smartstore", "https://smartstore.naver.com/petschury/products/13718496355")
         landing_url = links.get("landing", "https://parvogel.kr/")
 
+        # 네이버 스마트스토어는 2026-12-14 00:00 KST부터 일시중지 — 기간 중에는 CTA 카드에서 제외
+        naver_paused = is_naver_store_paused()
+        smartstore_url = "" if naver_paused else str(links.get("smartstore") or "").strip()
+        smartstore_card = ""
+        if smartstore_url:
+            smartstore_card = f"""
+          <div style="background-color: #ffffff; border: 1.5px solid #03C75A; border-radius: 10px; padding: 16px 20px; margin-bottom: 14px;">
+            <a href="{smartstore_url}" target="_blank" style="text-decoration: none; color: inherit; display: block;">
+              <div style="font-size: 17px; font-weight: 700; color: #03C75A; margin-bottom: 4px;">🟢 네이버 스마트스토어 (펫츄리 공식몰) 바로가기 &gt;</div>
+              <div style="font-size: 13.5px; color: #475569;">네이버페이 포인트 적립 · 최우선 신속 출고 지원</div>
+            </a>
+          </div>
+"""
         # 오기 방지 (몽모릴로나이트 -> 몬모릴로나이트 자동 치환)
         body = body.replace("몽모릴로나이트", "몬모릴로나이트")
         title = title.replace("몽모릴로나이트", "몬모릴로나이트")
@@ -147,14 +170,7 @@ class NaverBlogBrowserAdapter(BaseMarketingAdapter):
               <div style="font-size: 13.5px; color: #475569;">카카오페이 간편결제 · 공식 정품 출고</div>
             </a>
           </div>
-
-          <div style="background-color: #ffffff; border: 1.5px solid #03C75A; border-radius: 10px; padding: 16px 20px; margin-bottom: 14px;">
-            <a href="{smartstore_url}" target="_blank" style="text-decoration: none; color: inherit; display: block;">
-              <div style="font-size: 17px; font-weight: 700; color: #03C75A; margin-bottom: 4px;">🟢 네이버 스마트스토어 (펫츄리 공식몰) 바로가기 &gt;</div>
-              <div style="font-size: 13.5px; color: #475569;">네이버페이 포인트 적립 · 최우선 신속 출고 지원</div>
-            </a>
-          </div>
-
+{smartstore_card}
           <div style="background-color: #ffffff; border: 1.5px solid #ef4444; border-radius: 10px; padding: 16px 20px; margin-bottom: 14px;">
             <a href="{coupang_url}" target="_blank" style="text-decoration: none; color: inherit; display: block;">
               <div style="font-size: 17px; font-weight: 700; color: #dc2626; margin-bottom: 4px;">🚀 쿠팡 공식 판매처 바로가기 &gt;</div>
@@ -284,12 +300,20 @@ class NaverBlogBrowserAdapter(BaseMarketingAdapter):
         if note:
             print(f"[NAVER_BLOG] [FAIL] detail     : {note}")
         print("[NAVER_BLOG] [FAIL] " + "-" * 46)
+        self.last_error = (note or stage)[:1000]
+        if not self.last_error_kind:
+            self.last_error_kind = "publish_failed"
         return path
 
     def publish(self, content_data: Dict[str, Any]) -> bool:
         """네이버 블로그 스마트에디터 ONE 자동 포스팅"""
+        self.last_post_url = None
+        self.last_error = None
+        self.last_error_kind = None
         if not self.validate_config():
             print("[NAVER_BLOG] ⚠️ Session not found. Please run 'python setup_naver_session.py' first.")
+            self.last_error_kind = "session_missing"
+            self.last_error = "naver_user_profile / naver_session_ready.json not found"
             return False
 
         from playwright.sync_api import sync_playwright
@@ -354,6 +378,8 @@ class NaverBlogBrowserAdapter(BaseMarketingAdapter):
                 # 로그인 풀림 체크
                 if "nidlogin.login" in page.url or "nid.naver.com" in page.url:
                     print("[NAVER_BLOG] [AUTH] Session expired. Re-authentication required.")
+                    self.last_error_kind = "session_expired"
+                    self.last_error = f"Naver login session expired (redirected to {page.url})"
                     return False
 
                 # 로그인 유효 확인 시 최신 쿠키 백업 자동 갱신
@@ -514,10 +540,15 @@ class NaverBlogBrowserAdapter(BaseMarketingAdapter):
                     return False
 
                 print(f"[NAVER_BLOG] [SUCCESS] Naver Blog post published! URL: {final_post_url}")
+                self.last_post_url = final_post_url
+                self.last_error = None
+                self.last_error_kind = None
                 return True
 
         except Exception as e:
             print(f"[NAVER_BLOG] [ERROR] Error during automated posting: {e}")
+            self.last_error = f"exception: {e}"[:1000]
+            self.last_error_kind = self.last_error_kind or "publish_failed"
             self._save_debug_screenshot(page, "exception", f"자동 발행 중 예외 발생: {e}")
             return False
 

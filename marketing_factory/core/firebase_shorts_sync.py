@@ -21,8 +21,12 @@ if hasattr(sys.stderr, "reconfigure"):
 
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 FACTORY_DIR = os.path.dirname(CURRENT_DIR)
+if FACTORY_DIR not in sys.path:
+    sys.path.insert(0, FACTORY_DIR)
 DEFAULT_SA_PATH = os.path.join(FACTORY_DIR, "config", "secrets", "parvogel-firebase-sa.json")
 LEDGER_PATH = os.path.join(FACTORY_DIR, "data", "published_ledger.json")
+
+from core.firestore_client import get_firestore_client  # noqa: E402
 
 FORBIDDEN_PARVOGEL_TOKENS = [
     "에스앤제이",
@@ -39,27 +43,11 @@ _firestore_client = None
 
 
 def _get_firestore_client():
+    """공용 firestore_client 모듈로 위임 (base64/파일 자격 증명 모두 지원)."""
     global _firestore_client
     if _firestore_client is not None:
         return _firestore_client
-
-    try:
-        import firebase_admin
-        from firebase_admin import credentials, firestore
-    except ImportError as exc:
-        print(f"[WARN] firebase-admin not installed: {exc}")
-        return None
-
-    sa_path = os.getenv("PARVOGEL_FIREBASE_SA_PATH") or DEFAULT_SA_PATH
-    if not os.path.exists(sa_path):
-        print(f"[WARN] ParvoGel Firebase service account not found: {sa_path}")
-        return None
-
-    if not firebase_admin._apps:
-        cred = credentials.Certificate(sa_path)
-        firebase_admin.initialize_app(cred, {"projectId": "parvogel-petcare-vip"})
-
-    _firestore_client = firestore.client()
+    _firestore_client = get_firestore_client()
     return _firestore_client
 
 
