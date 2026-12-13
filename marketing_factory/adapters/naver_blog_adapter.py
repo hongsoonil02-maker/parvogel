@@ -30,6 +30,10 @@ DATA_DIR = os.path.join(FACTORY_DIR, "data")
 USER_PROFILE_DIR = os.path.join(DATA_DIR, "naver_user_profile")
 SESSION_FLAG = os.path.join(DATA_DIR, "naver_session_ready.json")
 COOKIES_FILE = os.path.join(DATA_DIR, "naver_cookies.json")
+OUTPUT_DIR = os.path.join(FACTORY_DIR, "output")
+
+# 글쓰기(에디터) URL 판별 마커 — 이 URL에 머물러 있으면 발행이 완료되지 않은 상태
+WRITE_URL_MARKERS = ("GoBlogWrite", "PostWriteForm", "Redirect=Write")
 
 class NaverBlogBrowserAdapter(BaseMarketingAdapter):
     name = "Naver_Blog"
@@ -231,6 +235,57 @@ class NaverBlogBrowserAdapter(BaseMarketingAdapter):
             pass
 
 
+    @staticmethod
+    def _is_editor_write_url(url: str) -> bool:
+        """아직 스마트에디터 글쓰기 URL에 머물러 있는지 여부"""
+        return any(marker in url for marker in WRITE_URL_MARKERS)
+
+    @staticmethod
+    def _is_published_post_url(url: str) -> bool:
+        """실제 게시물(포스트) 화면으로 이동했는지 여부"""
+        import re
+
+        if "blog.naver.com" not in url:
+            return False
+        if "PostView.naver" in url:
+            return True
+        # blog.naver.com/<blogId>/<logNo> 형태의 게시물 주소
+        return re.search(
+            r"blog\.naver\.com/(?!GoBlogWrite|PostWriteForm|PostList|BlogHome|MyBlog)[A-Za-z0-9_\-]+/\d{6,}",
+            url,
+        ) is not None
+
+    def _save_debug_screenshot(self, page, stage: str, note: str = "") -> str:
+        """실패 원인 파악용 스크린샷 저장 후 현재 URL/디버그 로그 출력"""
+        path = ""
+        try:
+            os.makedirs(OUTPUT_DIR, exist_ok=True)
+            timestamp = time.strftime("%Y%m%d_%H%M%S")
+            path = os.path.join(OUTPUT_DIR, f"naver_debug_fail_{timestamp}.png")
+            if page is not None:
+                page.screenshot(path=path, full_page=True)
+            else:
+                path = ""
+        except Exception as se:
+            print(f"[NAVER_BLOG] [DEBUG] Could not save failure screenshot: {se}")
+            path = ""
+
+        current_url = ""
+        try:
+            if page is not None:
+                current_url = page.url
+        except Exception:
+            pass
+
+        print("[NAVER_BLOG] [FAIL] " + "-" * 46)
+        print(f"[NAVER_BLOG] [FAIL] stage      : {stage}")
+        print(f"[NAVER_BLOG] [FAIL] page.url   : {current_url}")
+        print(f"[NAVER_BLOG] [FAIL] screenshot : {path or '(not saved)'}")
+        if note:
+            print(f"[NAVER_BLOG] [FAIL] detail     : {note}")
+        print("[NAVER_BLOG] [FAIL] " + "-" * 46)
+        return path
+
     def publish(self, content_data: Dict[str, Any]) -> bool:
         """네이버 블로그 스마트에디터 ONE 자동 포스팅"""
         if not self.validate_config():
@@ -247,6 +302,8 @@ class NaverBlogBrowserAdapter(BaseMarketingAdapter):
 
         rich_html = self._convert_markdown_to_smart_html(title, body, links)
 
+        page = None
+        context = None
         try:
             with sync_playwright() as p:
                 context = p.chromium.launch_persistent_context(
@@ -297,7 +354,6 @@ class NaverBlogBrowserAdapter(BaseMarketingAdapter):
                 # 로그인 풀림 체크
                 if "nidlogin.login" in page.url or "nid.naver.com" in page.url:
                     print("[NAVER_BLOG] [AUTH] Session expired. Re-authentication required.")
-                    context.close()
                     return False
 
                 # 로그인 유효 확인 시 최신 쿠키 백업 자동 갱신
@@ -318,6 +374,9 @@ class NaverBlogBrowserAdapter(BaseMarketingAdapter):
                 # 1. 제목 입력
                 print("[NAVER_BLOG] Typing post title...")
                 title_locator = frame.locator(".se-documentTitle, .se-section-documentTitle, span:has-text('제목을 입력하세요')").first
+                if not title_locator.is_visible(timeout=5000):
+                    self._save_debug_screenshot(page, "title_input", "제목 입력 영역(.se-documentTitle)을 찾지 못했습니다.")
+                    return False
                 title_locator.click(force=True)
                 page.wait_for_timeout(500)
                 page.keyboard.type(title, delay=30)
@@ -326,9 +385,22 @@ class NaverBlogBrowserAdapter(BaseMarketingAdapter):
                 # 제목 입력 후 비동기로 뜰 수 있는 팝업 재확인
                 self._dismiss_popups(frame, page)
 
+                # 제목이 실제로 들어갔는지 확인 (비어 있으면 발행 결과를 신뢰할 수 없음)
+                try:
+                    typed_title = (title_locator.inner_text(timeout=2000) or "").strip()
+                except Exception:
+                    typed_title = ""
+                if not typed_title:
+                    self._save_debug_screenshot(page, "title_input", "제목을 타이핑했지만 제목 영역이 비어 있습니다.")
+                    return False
+                print(f"[NAVER_BLOG] Title confirmed: '{typed_title[:40]}'")
+
                 # 2. 본문으로 이동
                 print("[NAVER_BLOG] Moving to body editor...")
                 body_locator = frame.locator(".se-main-container, .se-component-content").last
+                if not body_locator.is_visible(timeout=5000):
+                    self._save_debug_screenshot(page, "body_focus", "본문 에디터(.se-main-container)가 화면에 없습니다.")
+                    return False
                 body_locator.click(force=True)
                 page.wait_for_timeout(500)
 
@@ -347,13 +419,30 @@ class NaverBlogBrowserAdapter(BaseMarketingAdapter):
                 page.keyboard.press("Control+V")
                 page.wait_for_timeout(3000)
 
+                # 본문이 실제로 주입되었는지 확인
+                try:
+                    body_text = (frame.locator(".se-main-container").first.inner_text(timeout=3000) or "").strip()
+                except Exception:
+                    body_text = ""
+                if len(body_text) < 50:
+                    self._save_debug_screenshot(page, "body_paste", f"본문 붙여넣기 실패 (확인된 본문 {len(body_text)}자).")
+                    return False
+                print(f"[NAVER_BLOG] Body content confirmed ({len(body_text)} chars).")
+
                 # 4. 발행 전 팝업 재확인 및 정리
                 self._dismiss_popups(frame, page)
 
                 # 상단 초록색 발행 버튼 클릭 (발행 레이어 열기)
                 print("[NAVER_BLOG] Clicking header publish button...")
                 header_publish_btn = frame.locator('button[data-click-area="tpb.publish"], button[class*="publish_btn__"]').first
-                header_publish_btn.click(force=True)
+                if not header_publish_btn.is_visible(timeout=5000):
+                    self._save_debug_screenshot(page, "header_publish_btn", "상단 발행 버튼(tpb.publish)이 보이지 않거나 비활성 상태입니다.")
+                    return False
+                try:
+                    header_publish_btn.click(force=True)
+                except Exception as he:
+                    self._save_debug_screenshot(page, "header_publish_btn", f"상단 발행 버튼 클릭 실패: {he}")
+                    return False
                 page.wait_for_timeout(2500)
 
                 # 5. 태그 입력 (가능한 경우)
@@ -373,30 +462,71 @@ class NaverBlogBrowserAdapter(BaseMarketingAdapter):
                 # 6. 레이어 하단 최종 발행 확인 버튼 클릭
                 print("[NAVER_BLOG] Confirming final publication in publish modal...")
                 confirm_btn = frame.locator('button[data-click-area="tpb*i.publish"], button[class*="confirm_btn__"]').first
+                clicked_confirm = False
                 if confirm_btn.is_visible(timeout=3000):
-                    confirm_btn.click(force=True)
-                    print("[NAVER_BLOG] Clicked confirm publish button!")
-                else:
-                    print("[NAVER_BLOG] Confirm button fallback...")
-                    frame.locator('button:has-text("발행")').last.click(force=True)
+                    try:
+                        confirm_btn.click(force=True)
+                        clicked_confirm = True
+                        print("[NAVER_BLOG] Clicked confirm publish button!")
+                    except Exception as ce:
+                        print(f"[NAVER_BLOG] Confirm button click failed: {ce}")
 
-                # 7. 실제 발행 완료 및 리디렉션 대기 (최대 15초)
+                if not clicked_confirm:
+                    print("[NAVER_BLOG] Confirm button fallback...")
+                    fallback_btn = frame.locator('button:has-text("발행")').last
+                    if fallback_btn.is_visible(timeout=2000):
+                        try:
+                            fallback_btn.click(force=True)
+                            clicked_confirm = True
+                            print("[NAVER_BLOG] Clicked fallback publish button.")
+                        except Exception as fe:
+                            print(f"[NAVER_BLOG] Fallback publish button click failed: {fe}")
+
+                if not clicked_confirm:
+                    self._save_debug_screenshot(page, "confirm_btn", "발행 레이어의 최종 확인 버튼(tpb*i.publish)을 찾지 못했습니다.")
+                    return False
+
+                # 7. 실제 발행 완료 검증: 글쓰기 URL을 벗어나 게시물 URL로 이동했을 때만 성공 (최대 15초)
                 print("[NAVER_BLOG] Waiting for post publishing redirect...")
-                final_post_url = page.url
+                redirected = False
+                final_post_url = ""
                 for _ in range(15):
                     page.wait_for_timeout(1000)
-                    if "Redirect=Write" not in page.url and "PostWriteForm" not in page.url and "GoBlogWrite" not in page.url:
-                        final_post_url = page.url
-                        print(f"[NAVER_BLOG] Successfully redirected to published post: {final_post_url}")
-                        break
+                    current_url = page.url
+                    if not self._is_editor_write_url(current_url):
+                        if self._is_published_post_url(current_url):
+                            redirected = True
+                            final_post_url = current_url
+                            print(f"[NAVER_BLOG] Successfully redirected to published post: {final_post_url}")
+                            break
+                        print(f"[NAVER_BLOG] [DEBUG] Left the write page but not a post URL yet: {current_url}")
+                    else:
+                        print(f"[NAVER_BLOG] [DEBUG] Still on write page ({_ + 1}s): {current_url}")
+
+                if not redirected:
+                    self._save_debug_screenshot(
+                        page,
+                        "post_redirect",
+                        "최종 발행 확인 후 15초 안에 글쓰기 URL"
+                        "(GoBlogWrite/PostWriteForm/Redirect=Write)을 벗어나 게시물 URL로 이동하지 않았습니다. "
+                        f"현재 URL: {page.url}",
+                    )
+                    return False
 
                 print(f"[NAVER_BLOG] [SUCCESS] Naver Blog post published! URL: {final_post_url}")
-                context.close()
                 return True
 
         except Exception as e:
             print(f"[NAVER_BLOG] [ERROR] Error during automated posting: {e}")
+            self._save_debug_screenshot(page, "exception", f"자동 발행 중 예외 발생: {e}")
             return False
+
+        finally:
+            try:
+                if context is not None:
+                    context.close()
+            except Exception:
+                pass
 
 if __name__ == "__main__":
     adapter = NaverBlogBrowserAdapter()
