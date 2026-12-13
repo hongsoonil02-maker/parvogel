@@ -6,7 +6,7 @@ Marketing Master — 파보겔(Parvogel) 순수 B2C 멀티채널 마케팅 자�
   · 월요일: 170회 검증 리얼 임상 28초 다큐(주차별 훅 변주) + 1초 펌프 가이드
   · 화/목/금/토/일: 노마드크리스형 랭킹 TOP 5 (ISO 주차 구간 시프트로 매주 다른 컷) + 실사/펌프 쇼츠
   · 수요일: 반려조 '꼬미' 실제 전·후 24시간 배변 회복 사진 실증 쇼츠 + 조류 랭킹 TOP 5
-- 엄격한 브랜드 분리 & 정책 가드 (SNJ/몬스멕타/축산/B2B 무료샘플/상비약 원천 차단)
+- 엄격한 브랜드 분리 & 정책 가드 (타 브랜드/축산/B2B 무료샘플/상비약 원천 차단)
 - 배포 실패 시 Discord 알림 + 엄격 종료코드(False Green 차단)
 """
 
@@ -36,6 +36,8 @@ CONFIG_DIR = os.path.join(FACTORY_DIR, "config")
 sys.path.insert(0, FACTORY_DIR)
 
 from core.content_enricher import ParvogelContentEnricher, now_kst
+from core.content_compliance import find_rule_violations, load_compliance_rules
+from core.store_links import LEGACY_DEAD_URL_TOKENS, assert_store_links_sane, format_store_lines, get_store_links
 from core.content_formatter import ParvogelContentFormatter
 from core.video_maker import ParvogelVideoMaker
 from core.viral_shortform_engine import ViralShortformEngine
@@ -63,14 +65,22 @@ FORBIDDEN_PUBLISH_TOKENS = [
     "080-881-1289", "0808811289", "로타갈", "베타콜", "송아지", "자돈",
     "엠오바이오", "무료 샘플", "무료샘플", "정식허가", "몽모릴로나이트",
     "상비약", "상비제", "?sample=petshop", "?sample=breeder",
+    *LEGACY_DEAD_URL_TOKENS,
 ]
+
+COMPLIANCE_RULES = load_compliance_rules()
 
 
 def assert_payload_safe(payload: Any, context: str = "publish"):
-    blob = json.dumps(payload, ensure_ascii=False).lower()
+    """브랜드 격리 + 준법(compliance_rules.json) + 죽은 링크 토큰을 한 번에 검사한다."""
+    blob = json.dumps(payload, ensure_ascii=False)
+    lowered = blob.lower()
     for tok in FORBIDDEN_PUBLISH_TOKENS:
-        if tok.lower() in blob:
+        if tok.lower() in lowered:
             raise ValueError(f"[BRAND/POLICY GUARD VIOLATION] Forbidden token '{tok}' found in {context}!")
+    hits = find_rule_violations(blob, COMPLIANCE_RULES)
+    if hits:
+        raise ValueError(f"[COMPLIANCE GUARD VIOLATION] {hits} found in {context}!")
 
 
 def load_channel_strategy() -> Dict[str, Any]:
@@ -457,6 +467,7 @@ class ParvogelMarketingMaster:
         publish_at: Optional[str] = None,
     ) -> Dict[str, Any]:
         start_time = now_kst()
+        assert_store_links_sane()  # channels_config.json에 죽은 상품 URL이 남아 있으면 즉시 중단
         date_str = start_time.strftime("%Y-%m-%d")
         date_tag = start_time.strftime("%Y%m%d")
         iso_week = start_time.isocalendar()[1]
@@ -655,12 +666,12 @@ class ParvogelMarketingMaster:
                                 data["description"] = review_master.get("caption", data.get("description", ""))
                                 data["pinned_comment"] = review_master.get("pinned_comment", "")
                             else:
+                                store_lines = "\n".join(format_store_lines(include_site=False))
                                 data.setdefault(
                                     "pinned_comment",
                                     "파보겔 공식 정품 안내\n"
-                                    "▶ 공식 스마트스토어: https://smartstore.naver.com/koreaagro/products/11119190020\n"
-                                    "▶ 공식 쿠팡 구매처: https://www.coupang.com/vp/products/8454837497\n"
-                                    "▶ 공식 홈페이지: https://parvogel.kr/ ((주)한국아그로 02-6949-5708)",
+                                    f"▶ 공식 홈페이지: {get_store_links()['site']} ((주)한국아그로 02-6949-5708)\n"
+                                    f"{store_lines}",
                                 )
                             sched_at = publish_at or os.getenv("YOUTUBE_PUBLISH_AT", "").strip()
                             if sched_at:

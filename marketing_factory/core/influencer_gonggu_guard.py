@@ -2,13 +2,30 @@ import json
 import re
 from typing import Any, Dict, List, Tuple
 
+try:
+    from marketing_factory.core.store_links import (
+        default_purchase_channels,
+        format_store_lines,
+        get_store_links,
+    )
+except ImportError:  # pragma: no cover - core.* 경로로 임포트되는 경우
+    from store_links import (  # type: ignore
+        default_purchase_channels,
+        format_store_lines,
+        get_store_links,
+    )
+
 
 OFFICIAL_COMPANY_NAME = "(주)한국아그로"
 OFFICIAL_CEO_NAME = "홍효선"
 OFFICIAL_PHONE = "02-6949-5708"
-OFFICIAL_DOMAIN = "https://parvogel.kr"
+OFFICIAL_DOMAIN = get_store_links()["site"]
 OFFICIAL_PRODUCT_NAME = "파보겔 100ml 정품"
-OFFICIAL_KOREAAGRO_URL = "https://smartstore.naver.com/koreaagro/products/11119190020"
+
+# 공식 구매처는 channels_config.json 단일 소스에서만 온다.
+# (카카오톡 쇼핑하기 → 쿠팡 → G마켓 순, 2026-12-14부터 네이버 스마트스토어 자동 제외)
+OFFICIAL_STORES: List[Tuple[str, str, str]] = default_purchase_channels()
+OFFICIAL_PRIMARY_STORE_URL = OFFICIAL_STORES[0][2] if OFFICIAL_STORES else OFFICIAL_DOMAIN
 
 # 확정된 브랜드 분리 & 법규 안전 USP (에스앤제이 동물병원 상호 배제, 100ml 정품 단독, 대표이사/고문 분리 표기)
 APPROVED_USPS: Dict[str, str] = {
@@ -93,10 +110,15 @@ def build_prompt_negative_constraints() -> str:
         "[절대 준수 브랜드 분리 및 법규 가드레일]\n"
         f"1. 오직 '{OFFICIAL_PRODUCT_NAME}'만 제안하며 200ml·500ml·타 브랜드 용량은 절대 언급 금지.\n"
         "2. 동물병원 전용 라인업('몬스멕타', '헤파맥스', '레날디톡스', '하트케어 겔') 및 '에스앤제이 동물병원' 상호 절대 언급 금지.\n"
-        f"3. 공식 공급사는 반드시 '{OFFICIAL_COMPANY_NAME} ({OFFICIAL_PHONE}, {OFFICIAL_DOMAIN})', 스토어는 'koreaagro' 기준만 사용.\n"
+        f"3. 공식 공급사는 반드시 '{OFFICIAL_COMPANY_NAME} ({OFFICIAL_PHONE}, {OFFICIAL_DOMAIN})'이며, 공식 스토어는 카카오톡 쇼핑하기·쿠팡·G마켓(카카오 1순위)만 사용한다.\n"
         "4. 사료관리법 준수: '완치', '치료제', '치료', '처방', '무료 샘플', '부작용 제로', '정식허가', '상비약' 단어 절대 금지.\n"
         "5. 효능 표현은 '장 건강·점막 보호 및 컨디션 관리에 도움 (동물용 정식등록 보조사료)' 범위 내에서만 작성.\n"
     )
+
+
+def official_store_lines() -> List[str]:
+    """인플루언서 메일·DM에 넣을 공식 구매처 안내 라인."""
+    return format_store_lines(include_site=False)
 
 
 def sanitize_gonggu_copy(text: str) -> Tuple[str, List[str]]:

@@ -74,17 +74,25 @@ class TestReviewHiggsfieldPipeline(unittest.TestCase):
             self.assertFalse(scene3["use_ai_broll"])
             self.assertEqual(scene3["official_asset_path"], "public/images/bottle_front.png")
 
-    def test_brand_isolation_all_five_products(self):
-        snj_products = ["Monsmecta", "Hepamax", "Renaldetox", "Heartcare Gel"]
+    def test_monsmecta_profiles_removed(self):
+        """Monsmecta/SNJ 계열 프로필은 파보겔 생성기에 존재하지 않아야 한다(브랜드 격리)."""
+        self.assertEqual(list(self.gen.BRAND_PROFILES.keys()), ["ParvoGel"])
         sample_txt = "밤에 갑자기 컨디션이 떨어져서 급여했는데 잘 먹고 다음 날 한결 편해졌어요."
-        for prod in snj_products:
-            master = self.gen.generate_master_json(prod, sample_txt, date_str="2026-11-26")
-            self.assertEqual(master["brand_profile"]["brand_group"], "SNJ")
-            self.assertEqual(master["brand_profile"]["phone"], "031-321-6562")
-            serialized = json.dumps(master, ensure_ascii=False).lower()
-            self.assertNotIn("parvogel", serialized)
-            self.assertNotIn("파보겔", serialized)
-            self.assertNotIn("02-6949-5708", serialized)
+        for prod in ("Monsmecta", "Hepamax", "Renaldetox", "Heartcare Gel", "몬스멕타"):
+            with self.assertRaises(ValueError):
+                self.gen.generate_master_json(prod, sample_txt, date_str="2026-11-26")
+
+    def test_pinned_comment_uses_live_store_links(self):
+        master = self.gen.generate_master_json(
+            "ParvoGel", "새벽에 묽은 변 봐서 급여했는데 기호성이 좋아요", date_str="2026-12-13"
+        )
+        comment = master["pinned_comment"]
+        self.assertIn("parvogel.kr", comment)
+        self.assertIn("store.kakao.com/agrowellness/products/800840808", comment)
+        self.assertIn("9690739565", comment)
+        self.assertIn("gmarket", comment)
+        self.assertNotIn("11119190020", comment)
+        self.assertNotIn("8454837497", comment)
 
     def test_higgsfield_720p_lock_product_guard_cache_and_cost(self):
         self.assertEqual(HiggsfieldBrollClient.enforce_720p("1080p"), "720p")
@@ -221,7 +229,7 @@ class TestReviewHiggsfieldPipeline(unittest.TestCase):
                     "title": "파보겔 실제 리뷰",
                     "description": "설명",
                     "publish_at": "2026-11-27T09:00:00+09:00",
-                    "pinned_comment": "공식 구매처: https://smartstore.naver.com/koreaagro/products/11119190020",
+                    "pinned_comment": "공식 구매처: https://parvogel.kr/ | https://store.kakao.com/agrowellness/products/800840808",
                 })
                 self.assertTrue(ok)
                 self.assertEqual(adapter.last_result["id"], "yt_test_123")
@@ -236,7 +244,7 @@ class TestReviewHiggsfieldPipeline(unittest.TestCase):
                 # 2차 POST(commentThreads.insert)에 구매 링크 댓글 확인
                 cmt_json = mock_post.call_args_list[1].kwargs["json"]
                 self.assertEqual(cmt_json["snippet"]["videoId"], "yt_test_123")
-                self.assertIn("smartstore.naver.com", cmt_json["snippet"]["topLevelComment"]["snippet"]["textOriginal"])
+                self.assertIn("store.kakao.com", cmt_json["snippet"]["topLevelComment"]["snippet"]["textOriginal"])
         finally:
             os.remove(vid_path)
 

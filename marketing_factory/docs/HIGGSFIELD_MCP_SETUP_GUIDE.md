@@ -1,6 +1,6 @@
 # Higgsfield MCP 연동 및 720p 저비용 B-roll 운용 가이드
 
-본 문서는 파보겔(`ParvoGel`) 및 SNJ 격리 브랜드(`Monsmecta`, `Hepamax`, `Renaldetox`, `Heartcare Gel`) 쇼츠 자동화 파이프라인에 **Higgsfield 720p B-roll MCP 커넥터**를 연결하고, 실제 제품 외형 왜곡을 차단하며 월간 운영비를 절반 이하로 절감하는 운영 표준입니다.
+본 문서는 파보겔(`ParvoGel`) 단일 브랜드 쇼츠 자동화 파이프라인에 **Higgsfield 720p B-roll MCP 커넥터**를 연결하고, 실제 제품 외형 왜곡을 차단하며 월간 운영비를 절반 이하로 절감하는 운영 표준입니다.
 
 ---
 

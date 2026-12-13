@@ -135,11 +135,12 @@
     "#한국아그로"
   ],
   "trigger_keyword": "리뷰후기",
-  "pinned_comment": "실제 보호자 후기로 검증된 파보겔 (ParvoGel) 공식 채널 안내\n▶ 공식 스마트스토어: https://smartstore.naver.com/koreaagro/products/11119190020\n▶ 공식 쿠팡 구매처: https://www.coupang.com/vp/products/8454837497\n▶ 공식 홈페이지: https://parvogel.kr/ ((주)한국아그로 02-6949-5708)\n※ 본 콘텐츠는 실제 보호자 급여 후기를 바탕으로 제작되었으며, 의학적 진단·처치는 수의사 상담을 권장합니다.",
+  "pinned_comment": "실제 보호자 후기로 검증된 파보겔 (ParvoGel) 공식 채널 안내\n▶ 공식 홈페이지: https://parvogel.kr/ ((주)한국아그로 02-6949-5708)\n▶ 카카오톡 쇼핑하기: https://store.kakao.com/agrowellness/products/800840808\n▶ 쿠팡: https://www.coupang.com/vp/products/9690739565?itemId=28983118193&vendorItemId=95912261090\n▶ G마켓: https://item.gmarket.co.kr/Item?goodscode=4876751217\n※ 본 콘텐츠는 실제 보호자 급여 후기를 바탕으로 제작되었으며, 의학적 진단·처치는 수의사 상담을 권장합니다.",
   "utm_links": {
     "youtube_shorts": "https://parvogel.kr/?utm_source=youtube&utm_medium=shorts&utm_campaign=review_hook_20261126",
-    "smartstore": "https://smartstore.naver.com/koreaagro/products/11119190020",
-    "coupang": "https://www.coupang.com/vp/products/8454837497"
+    "kakao_store": "https://store.kakao.com/agrowellness/products/800840808",
+    "coupang": "https://www.coupang.com/vp/products/9690739565?itemId=28983118193&vendorItemId=95912261090",
+    "gmarket": "https://item.gmarket.co.kr/Item?goodscode=4876751217"
   },
   "compliance_status": {
     "passed": true,

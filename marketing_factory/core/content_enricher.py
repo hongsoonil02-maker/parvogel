@@ -3,7 +3,7 @@
 Content Enricher — 파보겔(Parvogel) 순수 B2C 반려동물 마케팅 내러티브 AI 엔진
 - KST(Asia/Seoul) 기준 요일별 7대 반려동물 B2C 테마 자동 회전 + ISO 주차별 훅 변주
 - OpenAI / Gemini API 및 주차별 변주 템플릿 3단 폴백 탑재
-- 엄격한 브랜드 분리(SNJ/몬스멕타/축산/B2B 무료샘플 원천 차단) 및 '응급 상비겔' 용어 통일
+- 엄격한 브랜드 분리(타 브랜드/축산/B2B 무료샘플 원천 차단) 및 '응급 상비겔' 용어 통일
 """
 
 import os
@@ -24,6 +24,22 @@ CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 FACTORY_DIR = os.path.dirname(CURRENT_DIR)
 DATA_DIR = os.path.join(FACTORY_DIR, "data")
 CONFIG_DIR = os.path.join(FACTORY_DIR, "config")
+
+if FACTORY_DIR not in sys.path:
+    sys.path.insert(0, FACTORY_DIR)
+
+try:
+    from .content_compliance import (
+        assert_rules_compliant,
+        load_compliance_rules,
+        sanitize_with_rules,
+    )
+except (ImportError, ValueError):  # `core.*` 경로로 임포트되는 경우
+    from content_compliance import (
+        assert_rules_compliant,
+        load_compliance_rules,
+        sanitize_with_rules,
+    )
 
 
 def now_kst() -> datetime.datetime:
@@ -48,19 +64,10 @@ DAILY_COST_TRACK = os.path.join(DATA_DIR, "daily_cost.json")
 class ParvogelContentEnricher:
     """파보겔 순수 B2C 반려동물 마케팅 내러티브 지능형 생성기"""
 
-    BANNED_PHRASES = [
-        "정식허가", "치료제", "완치 보장", "100% 치료", "부작용 없음",
-        "몽모릴로나이트", "상비약", "상비제"
-    ]
-    REPLACEMENTS = {
-        "정식허가": "정식등록",
-        "치료제": "보조사료",
-        "완치 보장": "완화에 도움을 줄 수 있음",
+    # 준법 규칙 파일에 없는 생성기 전용 추가 치환 (규칙 파일이 단일 소스이며, 여기는 보조분만)
+    ENRICHER_REPLACEMENTS = {
+        "완치 보장": "회복에 도움을 줄 수 있음",
         "100% 치료": "증상 완화에 도움",
-        "부작용 없음": "수의사 상담 권장",
-        "몽모릴로나이트": "몬모릴로나이트",
-        "상비약": "응급 상비겔",
-        "상비제": "응급 상비겔",
     }
     FORBIDDEN_BRAND_TOKENS = [
         "몬스멕타", "monsmecta", "에스앤제이", "031-321-6562", "0313216562",
@@ -84,6 +91,8 @@ class ParvogelContentEnricher:
         self.clinical_data = self._load_json(os.path.join(DATA_DIR, "clinical_case_store.json"))
         self.keywords_data = self._load_json(os.path.join(DATA_DIR, "keywords_seo.json"))
         self.calendar_data = self._load_json(os.path.join(DATA_DIR, "daily_calendar.json"))
+        # 준법 규칙(금지어·패턴·필수 고지)은 compliance_rules.json 단일 소스에서만 온다.
+        self.compliance_rules = load_compliance_rules()
 
         self.openai_client = None
         if OPENAI_API_KEY:
@@ -140,15 +149,26 @@ class ParvogelContentEnricher:
 
     def _sanitize_narrative(self, d: Dict[str, Any]) -> Dict[str, Any]:
         txt = json.dumps(d, ensure_ascii=False)
-        for banned, repl in self.REPLACEMENTS.items():
+
+        # 1) 준법 규칙 파일 기반 순화 (금지어 + 패턴, 고지문은 보호)
+        txt, _replaced = sanitize_with_rules(txt, self.compliance_rules)
+        # 2) 생성기 전용 보조 치환
+        for banned, repl in self.ENRICHER_REPLACEMENTS.items():
             txt = txt.replace(banned, repl)
         # 중복 표현 정리 ("응급 응급 상비겔" -> "응급 상비겔")
         txt = txt.replace("응급 응급 상비겔", "응급 상비겔")
+
+        # 3) 타 브랜드 혼입 차단
         lowered = txt.lower()
         for token in self.FORBIDDEN_BRAND_TOKENS:
             if token.lower() in lowered:
                 raise ValueError(f"[BRAND GUARD] Forbidden token '{token}' detected in narrative!")
-        return json.loads(txt)
+
+        # 4) 순화 후에도 남은 금지어·패턴이 있으면 발행하지 않고 즉시 중단
+        sanitized = json.loads(txt)
+        flat = json.dumps(sanitized, ensure_ascii=False)
+        assert_rules_compliant(flat, context="enricher:narrative", rules=self.compliance_rules)
+        return sanitized
 
     def generate_narrative(self, day_name: Optional[str] = None) -> Dict[str, Any]:
         """AI 또는 주차별 변주 템플릿을 통해 당일 마케팅 패키지 생성 — OpenAI→Gemini→템플릿 3단 폴백"""
@@ -281,6 +301,8 @@ class ParvogelContentEnricher:
 
 [절대 금지 규칙]:
 - 금지어: "정식허가", "치료제", "상비약", "상비제", "몽모릴로나이트", "몬스멕타", "에스앤제이", "송아지", "자돈", "로타갈", "베타콜", "엠오바이오", "펫샵", "브리더", "무료 샘플"
+- 금지 패턴: "완치", "치료", "처방", "특효", "기적", "수액 없이", "단독 급여만으로" — 어떤 변형도 쓰지 말 것
+- 임상 사례는 반드시 '관찰 사례'로만 서술하고, 질병을 고쳤다는 단정적 효능 표현을 쓰지 말 것
 - 반드시 "몬모릴로나이트"와 "응급 상비겔" 표현 사용.
 - clinical_solution에는 반드시 "1-deoxinojirimycin"과 "2011B0042620.8"을 포함할 것.
 
@@ -319,7 +341,8 @@ class ParvogelContentEnricher:
             f"날짜 {today_date}({iso_week}주차), 강조 각도 '{weekly_angle}', 오늘 테마 '{theme.get('headline_core')}'에 대해 "
             f"JSON 6키(headline, subheadline, pain_point, clinical_solution, video_highlight, cta_text)를 작성하세요. "
             f"clinical_solution에 1-deoxinojirimycin 및 특허 2011B0042620.8을 반드시 포함하고, "
-            f"상비약/정식허가/몬스멕타/송아지/무료샘플/펫샵/브리더 단어는 절대 금지하며 응급 상비겔을 사용하세요."
+            f"상비약/정식허가/몬스멕타/송아지/무료샘플/펫샵/브리더 단어는 절대 금지하며 응급 상비겔을 사용하세요. "
+            f"완치·치료·처방·특효·기적·수액 없이·단독 급여만으로 표현도 금지하고 임상 사례는 '관찰 사례'로만 서술하세요."
         )
         url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={GEMINI_API_KEY}"
         body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json", "temperature": 0.8}}

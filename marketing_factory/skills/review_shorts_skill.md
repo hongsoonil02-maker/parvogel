@@ -8,18 +8,17 @@ description: 실제 스마트스토어·쿠팡 구매자 리뷰 데이터를 분
 ## 1. 목적 및 적용 범위
 실제 구매자 리뷰(스마트스토어·쿠팡·자사몰 텍스트/CSV/JSON)에서 보호자가 가장 크게 공감하는 **불편 포인트(Pain Point)**와 **구매 후 만족 포인트**를 추출하여, **15초 내외의 전환형 쇼츠 마스터 JSON(`episode_type: "review_hook"`)**을 생성한다.
 
-### 지원 제품군 및 브랜드 격리 철칙 (Cross-Brand Isolation Mandatory)
-두 브랜드 계열은 법인, 도메인, 연락처, 제품 이미지, 유통 채널이 **완전히 분리**되어 있으므로 단일 에피소드 내에서 절대 교차 혼용하지 않는다.
+### 지원 제품 및 브랜드 격리 철칙 (Cross-Brand Isolation Mandatory)
+이 생성기는 **파보겔(ParvoGel) 단일 브랜드 전용**이다. 타 브랜드·동물병원 전용 라인업은 프로필 자체를 두지 않으며, 요청 시 `ValueError`로 차단한다.
 
-| 브랜드 트랙 | 허용 `product_code` | 공식 상호 / 도메인 / 연락처 | 허용 정품 이미지 레퍼런스 | 절대 금지 교차 토큰 |
+| 브랜드 | 허용 `product_code` | 공식 상호 / 도메인 / 연락처 | 허용 정품 이미지 레퍼런스 | 절대 금지 교차 토큰 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Korea Agro (B2C)** | `PARVOGEL` (`Pavogel`, `ParvoGel`) | `(주)한국아그로` · `https://parvogel.kr` · `02-6949-5708` | `public/images/bottle_front.png`, `bottle_group.png`, `bottle_back.png` | `몬스멕타`, `에스앤제이`, `031-321-6562`, `080-881-1289`, `송아지`, `무료샘플`, `상비약` |
-| **SNJ Vet (Isolated)** | `MONSMECTA`, `HEPAMAX`, `RENALDETOX`, `HEARTCARE_GEL` | `에스앤제이동물병원` · `https://monsmecta.kr/` · `031-321-6562` · `080-881-1289` | `assets/bottle_mockup.png`, `hepamax_real_front.png`, `heartcare_mockup.png` 등 | `파보겔`, `(주)한국아그로`, `parvogel.kr`, `02-6949-5708` |
+| **Korea Agro (B2C)** | `PARVOGEL` (`Pavogel`, `ParvoGel`) | `(주)한국아그로` · `https://parvogel.kr` · `02-6949-5708` | `public/images/bottle_front.png`, `bottle_group.png`, `bottle_back.png` | 타 브랜드·동물병원 전용 라인업 상호/연락처, `송아지`, `무료샘플`, `상비약` |
 
 ---
 
 ## 2. 입력 인터페이스
-1. `product_name`: `ParvoGel` (또는 `Pavogel`), `Monsmecta`, `Hepamax`, `Renaldetox`, `Heartcare Gel`
+1. `product_name`: `ParvoGel` (또는 `Pavogel`) — 파보겔 단일 브랜드 전용
 2. `reviews_input`:
    - 원시 리뷰 텍스트 문자열 (줄바꿈 구분)
    - 또는 `.csv` (`rating`, `content`, `author`, `platform` 컬럼)
@@ -67,7 +66,7 @@ description: 실제 스마트스토어·쿠팡 구매자 리뷰 데이터를 분
 ## 5. Higgsfield 720p B-roll 생성 제약 (필수 준수)
 1. **해상도 고정:** `resolution: "720p"`, `aspect_ratio: "9:16"` (`1080p`/`4K` 요청 시 강제 차단 또는 `720p`로 다운클램핑).
 2. **모델 라우팅:** 기본 `"kling-3.0-720p"` (대체 `"seedance-2.5-720p"`). 15초 통짜 AI 생성 금지 → 상황 컷 2~3개만 `5s` 단위로 수급 후 로컬 캐시 재사용.
-3. **제품 외형 보호:** 프롬프트에 제품명·용기·라벨(`bottle`, `label`, `파보겔`, `몬스멕타`, `헤파맥스`) 포함 금지. 제품 컷은 반드시 기존 레퍼런스 PNG 합성 모듈로 렌더링한다.
+3. **제품 외형 보호:** 프롬프트에 제품명·용기·라벨(`bottle`, `label`, `파보겔`) 포함 금지. 제품 컷은 반드시 기존 레퍼런스 PNG 합성 모듈로 렌더링한다.
 
 ---
 

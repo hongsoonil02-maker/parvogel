@@ -9,7 +9,7 @@ PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__
 sys.path.insert(0, PROJECT_DIR)
 
 from marketing_factory.core.influencer_gonggu_guard import (
-    OFFICIAL_KOREAAGRO_URL,
+    OFFICIAL_PRIMARY_STORE_URL,
     assert_gonggu_safe,
     find_forbidden_gonggu_tokens,
 )
@@ -41,7 +41,7 @@ class TestInfluencerGongguSystem(unittest.TestCase):
 
         safe_text = (
             "서울대 수의대 출신 수의학 전문가 홍순일 수의사(학술고문) 설계 · (주)한국아그로(대표이사 홍효선) · 파보겔 100ml 정품 단독 "
-            "장 건강·점막 보호 및 컨디션 관리에 도움 · https://smartstore.naver.com/koreaagro/products/11119190020"
+            "장 건강·점막 보호 및 컨디션 관리에 도움 · " + OFFICIAL_PRIMARY_STORE_URL
         )
         assert_gonggu_safe(safe_text)
 
@@ -77,7 +77,7 @@ class TestInfluencerGongguSystem(unittest.TestCase):
         self.assertIn("홍순일 수의사(학술고문) 설계", pitch["email_body"])
         self.assertIn("대표이사 홍효선", pitch["email_body"])
         self.assertIn("파보겔 100ml 정품", pitch["email_body"])
-        self.assertIn(OFFICIAL_KOREAAGRO_URL, pitch["email_body"])
+        self.assertIn(OFFICIAL_PRIMARY_STORE_URL, pitch["email_body"])
         self.assertEqual(find_forbidden_gonggu_tokens(pitch), [])
         for b in pitch["recommended_bundles"]:
             self.assertIn("100ml", b["composition"])
@@ -157,13 +157,13 @@ class TestInfluencerGongguSystem(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 manager.record_dm_dispatched("instagram_second", date_str="2026-11-27")
 
-            # 3) 6단계 파이프라인 전이 + koreaagro UTM 링크 + 수수료 정산
+            # 3) 6단계 파이프라인 전이 + 공식 스토어 UTM 링크 + 수수료 정산
             for stage in PIPELINE_STAGES[2:5]:  # 파보겔100ml발송요청 -> 발송완료 -> 공구확정
                 manager.transition_stage("instagram_dubu_mom", stage, commission_rate=0.25)
 
             lead_after_confirm = crm.get_lead("instagram_dubu_mom")
             self.assertEqual(lead_after_confirm["status"], "공구확정")
-            self.assertIn("https://smartstore.naver.com/koreaagro/products/11119190020", lead_after_confirm["gonggu_url"])
+            self.assertIn(OFFICIAL_PRIMARY_STORE_URL, lead_after_confirm["gonggu_url"])
             self.assertIn("utm_content=dubu_mom", lead_after_confirm["gonggu_url"])
 
             settled = manager.record_gonggu_sales("instagram_dubu_mom", units_sold=100, unit_price_krw=29000, mark_settled=True)
@@ -177,7 +177,7 @@ class TestInfluencerGongguSystem(unittest.TestCase):
             self.assertTrue(os.path.exists(out_dash))
             with open(out_dash, "r", encoding="utf-8") as df:
                 html_text = df.read()
-            self.assertIn("koreaagro UTM 링크", html_text)
+            self.assertIn("공식 스토어 UTM 링크", html_text)
             self.assertIn("파보겔(ParvoGel) 100ml 정품 단독", html_text)
             self.assertEqual(find_forbidden_gonggu_tokens(html_text), [])
 

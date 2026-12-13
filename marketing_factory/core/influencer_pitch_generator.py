@@ -10,12 +10,12 @@ from marketing_factory.core.influencer_gonggu_guard import (
     OFFICIAL_CEO_NAME,
     OFFICIAL_COMPANY_NAME,
     OFFICIAL_DOMAIN,
-    OFFICIAL_KOREAAGRO_URL,
     OFFICIAL_PHONE,
     OFFICIAL_PRODUCT_NAME,
     assert_gonggu_safe,
     build_prompt_negative_constraints,
     find_forbidden_gonggu_tokens,
+    official_store_lines,
     sanitize_gonggu_copy,
 )
 
@@ -25,7 +25,7 @@ class InfluencerPitchGenerator:
     파보겔 100ml 정품 단독 - AI 초개인화 '메시지 자판기' 생성기.
     - 인플루언서의 반려동물 이름 또는 최근 게시물 3~5개 중 핵심 내용을 첫 문장에 자연스럽게 반영
     - DM용 숏버전 + 이메일용 상세 제안서 동시 생성
-    - 몬스멕타·에스앤제이·500ml·사료관리법 위반어 자동 차단(Guardrail)
+    - 타 브랜드(동물병원 전용 라인업)·500ml·사료관리법 위반어 자동 차단(Guardrail)
     """
 
     def __init__(self, use_llm: bool = True):
@@ -172,7 +172,7 @@ class InfluencerPitchGenerator:
                 "■ 공식 스토어 및 문의처\n"
                 "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
                 f"- 공식 브랜드몰: {OFFICIAL_DOMAIN}\n"
-                f"- 공식 스마트스토어(koreaagro): {OFFICIAL_KOREAAGRO_URL}\n"
+                + "\n".join(official_store_lines()) + "\n"
                 f"- 공식 공급사: {OFFICIAL_COMPANY_NAME} (대표이사 {OFFICIAL_CEO_NAME} · 학술고문 홍순일 수의사 · {OFFICIAL_PHONE})\n\n"
                 "체험 수령을 원하시면 편하신 회신으로 [성함 / 연락처 / 수령 주소]만 알려주시면\n"
                 "바로 파보겔 100ml 정품 본품을 발송해 드리겠습니다.\n\n"
