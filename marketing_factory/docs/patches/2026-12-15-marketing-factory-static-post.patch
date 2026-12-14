@@ -1,0 +1,93 @@
+diff --git a/.github/workflows/marketing-factory.yml b/.github/workflows/marketing-factory.yml
+index 6c5dd03..f8ee88a 100644
+--- a/.github/workflows/marketing-factory.yml
++++ b/.github/workflows/marketing-factory.yml
+@@ -30,6 +30,15 @@ on:
+         required: false
+         default: false
+         type: boolean
++      post_type:
++        description: "인스타·페북 포맷 (auto=요일 로테이션: 월/목 카드뉴스·수/토 사진·화/금 릴스·일 휴식 | reel=영상만 | static=정적 포스트 강제)"
++        required: false
++        default: "auto"
++        type: choice
++        options:
++          - auto
++          - reel
++          - static
+       track:
+         description: "쇼츠 제작 트랙 선택 (auto_mix: 화·금 리뷰후킹+나머지 정규 | review_hook | standard)"
+         required: false
+@@ -40,6 +49,9 @@ on:
+           - review_hook
+           - standard
+ 
++permissions:
++  contents: write   # 정적 포스트 카드 이미지를 social-assets 브랜치에 커밋하기 위해 필요(PARVOGEL_IMAGE_HOST=github 일 때만 사용)
++
+ jobs:
+   run-marketing-factory:
+     runs-on: ubuntu-latest
+@@ -66,7 +78,7 @@ jobs:
+       - name: Install Python dependencies
+         run: |
+           python -m pip install --upgrade pip
+-          pip install openai edge-tts requests python-dotenv requests-oauthlib firebase-admin
++          pip install openai edge-tts requests python-dotenv requests-oauthlib firebase-admin Pillow
+ 
+       - name: Install FFmpeg & Korean CJK Fonts (for 9:16 Shorts drawtext)
+         run: |
+@@ -77,7 +89,9 @@ jobs:
+       - name: Restore & persist daily publish ledger cache
+         uses: actions/cache@v4
+         with:
+-          path: marketing_factory/data/published_ledger.json
++          path: |
++            marketing_factory/data/published_ledger.json
++            marketing_factory/data/static_post_history.json
+           key: marketing-ledger-${{ github.run_id }}
+           restore-keys: |
+             marketing-ledger-
+@@ -125,6 +139,12 @@ jobs:
+           TIKTOK_REFRESH_TOKEN=${{ secrets.TIKTOK_REFRESH_TOKEN }}
+           BLUESKY_HANDLE=${{ secrets.BLUESKY_HANDLE }}
+           BLUESKY_PASSWORD=${{ secrets.BLUESKY_PASSWORD }}
++          # 정적 포스트(카드뉴스·사진) 트랙 — 이미지 공개 URL 확보 경로
++          MARKETING_STATIC_TRACK=on
++          PARVOGEL_IMAGE_HOST=auto
++          PARVOGEL_FIREBASE_STORAGE_BUCKET=${{ vars.PARVOGEL_FIREBASE_STORAGE_BUCKET }}
++          SOCIAL_ASSET_BRANCH=social-assets
++          PARVOGEL_FIRST_COMMENT_DELAY=75
+           EOF
+           cp marketing_factory/.env .env
+           if [ -n "$PARVOGEL_FIREBASE_SA_BASE64" ]; then
+@@ -137,7 +157,11 @@ jobs:
+           INPUT_FORCE: ${{ inputs.force }}
+           INPUT_DRY_RUN: ${{ inputs.dry_run }}
+           INPUT_TRACK: ${{ inputs.track }}
++          INPUT_POST_TYPE: ${{ inputs.post_type }}
+           MARKETING_TRACK: ${{ inputs.track || 'auto_mix' }}
++          MARKETING_POST_TYPE: ${{ inputs.post_type || 'auto' }}
++          SOCIAL_ASSET_REPO: ${{ github.repository }}
++          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+         run: |
+           ARGS="--strict-youtube"
+           if [ -n "$INPUT_TARGET_DAY" ]; then
+@@ -152,6 +176,9 @@ jobs:
+           if [ -n "$INPUT_TRACK" ]; then
+             ARGS="$ARGS --track $INPUT_TRACK"
+           fi
++          if [ -n "$INPUT_POST_TYPE" ]; then
++            ARGS="$ARGS --post-type $INPUT_POST_TYPE"
++          fi
+           echo "KST Date: $(date '+%Y-%m-%d %H:%M:%S %Z (%A)')"
+           python marketing_factory/core/marketing_master.py $ARGS
+           node scripts/marketing/parvogel_content_generator.cjs
+@@ -170,6 +197,7 @@ jobs:
+           path: |
+             marketing_factory/output/Shorts_*.mp4
+             marketing_factory/output/ranking_shorts/Shorts_*.mp4
++            marketing_factory/output/social_cards/
+             scripts/marketing/output/
+           retention-days: 7
+ 

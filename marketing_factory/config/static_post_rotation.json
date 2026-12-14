@@ -1,0 +1,159 @@
+{
+  "version": "1.0.0",
+  "description": "파보겔 정적 포스트(카드뉴스·사진·텍스트 트랙) 요일별 포맷 로테이션. 매일 9:16 릴스만 올라가던 문제를 없애기 위해 인스타·페이스북은 이 표에 따라 포맷을 섞는다. 영상(YouTube·TikTok)은 기존 파이프라인을 그대로 쓴다.",
+  "repeat_guard_days": 21,
+  "caption_similarity_threshold": 0.8,
+  "schedule": {
+    "Monday": {
+      "format": "carousel",
+      "label": "카드뉴스 5장",
+      "optional": false
+    },
+    "Tuesday": {
+      "format": "reel",
+      "label": "릴스",
+      "optional": false
+    },
+    "Wednesday": {
+      "format": "photo",
+      "label": "사진+짧은 글",
+      "optional": false
+    },
+    "Thursday": {
+      "format": "carousel",
+      "label": "카드뉴스 5장(오해 편)",
+      "optional": false
+    },
+    "Friday": {
+      "format": "reel",
+      "label": "릴스",
+      "optional": false
+    },
+    "Saturday": {
+      "format": "photo",
+      "label": "사진+짧은 글(주말 선택 운영)",
+      "optional": true
+    },
+    "Sunday": {
+      "format": "rest",
+      "label": "휴식(정적 포스트 없음)",
+      "optional": true
+    }
+  },
+  "fallback_format": "carousel",
+  "creatives": {
+    "carousel": [
+      {
+        "id": "misconception",
+        "label": "흔한 오해 바로잡기",
+        "accent": "#0E7C66",
+        "hook_style": "question"
+      },
+      {
+        "id": "checklist",
+        "label": "집에서 먼저 확인할 체크리스트",
+        "accent": "#E2761B",
+        "hook_style": "checklist"
+      },
+      {
+        "id": "principle",
+        "label": "작동 원리(비흡수성 코팅)",
+        "accent": "#1D4ED8",
+        "hook_style": "principle"
+      },
+      {
+        "id": "vet_note",
+        "label": "진료실 단골 질문",
+        "accent": "#0B7285",
+        "hook_style": "vet_note"
+      }
+    ],
+    "photo": [
+      {
+        "id": "real_home",
+        "label": "집에서의 실제 급여 컷",
+        "accent": "#0E7C66",
+        "hook_style": "empathy"
+      },
+      {
+        "id": "clinical_cut",
+        "label": "진료실 회복 컷",
+        "accent": "#E2761B",
+        "hook_style": "story"
+      },
+      {
+        "id": "product_cut",
+        "label": "제품 컷 + 급여법",
+        "accent": "#1D4ED8",
+        "hook_style": "how_to"
+      },
+      {
+        "id": "weekend_kit",
+        "label": "주말 구급함 점검",
+        "accent": "#0B7285",
+        "hook_style": "weekend"
+      }
+    ],
+    "text": [
+      {
+        "id": "empathy_story",
+        "label": "고민 공감형 글",
+        "accent": "#0E7C66",
+        "hook_style": "empathy"
+      },
+      {
+        "id": "fact_check",
+        "label": "팩트 체크형 글",
+        "accent": "#E2761B",
+        "hook_style": "principle"
+      },
+      {
+        "id": "vet_note",
+        "label": "진료실 메모형 글",
+        "accent": "#0B7285",
+        "hook_style": "vet_note"
+      }
+    ]
+  },
+  "hero_pools": {
+    "dog_emergency_2040": [
+      "public/images/gallery/gallery_cookie_1.jpg",
+      "public/images/bottle_front.png",
+      "public/assets/clinical_thumbs/case_02.jpg"
+    ],
+    "cat_stress_free_2040": [
+      "public/images/bottle_front.png",
+      "public/images/bottle_group.png",
+      "public/assets/clinical_thumbs/case_01.jpg"
+    ],
+    "bird_parrot_special": [
+      "public/images/bottle_front.png",
+      "public/images/gomi/after_poop_top_crop.jpg",
+      "public/images/gomi/before_poop_crop.jpg"
+    ],
+    "poodle_7day_miracle": [
+      "public/images/gallery/gallery_daebak_1.jpg",
+      "public/assets/clinical_thumbs/case_03.jpg",
+      "public/assets/clinical_thumbs/case_05.jpg"
+    ],
+    "pump_zero_stress_2040": [
+      "public/images/bottle_front.png",
+      "public/assets/parvogel-bottle-tight.png",
+      "public/assets/parvogel_real_clinical_poster.jpg"
+    ],
+    "mukbang_recovery": [
+      "public/assets/clinical_thumbs/case_05.jpg",
+      "public/images/gallery/gallery_cookie_1.jpg",
+      "public/images/bottle_group.png"
+    ],
+    "home_first_aid_kit": [
+      "public/images/bottle_group.png",
+      "public/images/bottle_front.png",
+      "public/images/gallery/gallery_daebak_1.jpg"
+    ]
+  },
+  "default_hero_pool": [
+    "public/images/bottle_front.png",
+    "public/images/bottle_group.png"
+  ]
+}
