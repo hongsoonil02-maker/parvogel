@@ -132,3 +132,7 @@ public/assets/monsmecta_*
 public/assets/rotagel-*
 dist/assets/monsmecta_*
 dist/assets/rotagel-*
+
+# 정적 포스트 트랙(카드뉴스·사진) 렌더 산출물 & 21일 중복 방지 이력
+marketing_factory/output/social_cards/
+marketing_factory/data/static_post_history.json

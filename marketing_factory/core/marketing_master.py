@@ -17,7 +17,7 @@ import datetime
 import math
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from typing import Dict, Any, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -46,6 +46,16 @@ from core.dashboard_service import DashboardService
 from core.ranking_shorts_generator import ParvogelRankingShortsGenerator
 from core.pump_shorts_generator import PumpShortsGenerator
 from core.queue_server import push_post_to_queue
+from core.social_post_factory import ParvogelStaticPostFactory
+from core.static_post_rotation import (
+    FORMAT_CAROUSEL,
+    FORMAT_PHOTO,
+    FORMAT_REST,
+    POST_TYPE_AUTO,
+    STATIC_FORMATS,
+    StaticPostRotation,
+)
+from core.image_hosting import host_images
 from adapters.telegram_adapter import TelegramAdapter
 from adapters.discord_adapter import DiscordAdapter
 from adapters.twitter_adapter import TwitterAdapter
@@ -127,6 +137,10 @@ class ParvogelMarketingMaster:
             ThreadsAdapter(),
             KakaoChannelAdapter()
         ]
+        # 정적 포스트 트랙(카드뉴스·사진·텍스트) — 매일 릴스만 올라가던 문제를 없앤다
+        self.static_factory = ParvogelStaticPostFactory()
+        self.static_rotation = StaticPostRotation()
+
         self.ledger_path = os.path.join(DATA_DIR, "published_ledger.json")
         
         # 자동화 업그레이드: 크리에이티브 피로도 추적
@@ -465,8 +479,10 @@ class ParvogelMarketingMaster:
         reviews_file: Optional[str] = None,
         hook_pattern: str = "auto",
         publish_at: Optional[str] = None,
+        post_type: str = POST_TYPE_AUTO,
     ) -> Dict[str, Any]:
         start_time = now_kst()
+        self._static_rest_day = False  # 요일 로테이션이 '휴식'이면 인스타·페북은 발행하지 않는다
         assert_store_links_sane()  # channels_config.json에 죽은 상품 URL이 남아 있으면 즉시 중단
         date_str = start_time.strftime("%Y-%m-%d")
         date_tag = start_time.strftime("%Y%m%d")
@@ -606,6 +622,28 @@ class ParvogelMarketingMaster:
                 return yt_vid
             return rendered_video or rendered_ranking or rendered_pump
 
+        # 3-3. 정적 포스트 트랙 — 요일 로테이션(카드뉴스·사진·텍스트)으로 포맷을 섞는다
+        static_plan: Optional[Dict[str, Any]] = None
+        static_package: Optional[Dict[str, Any]] = None
+        static_hosting: Dict[str, Any] = {}
+        static_note = ""
+        try:
+            static_plan, static_package, static_hosting, static_note = self._prepare_static_post(
+                active_day=active_day,
+                narrative=narrative,
+                date_tag=date_tag,
+                dry_run=dry_run,
+                post_type=post_type,
+            )
+            if static_package:
+                print(f"✓ Static post           : {static_plan['format']} / {static_plan['creative_id']} "
+                      f"(cards={len(static_package['images'])}, host={static_hosting.get('provider', 'n/a')})")
+            else:
+                print(f"· Static post           : {static_note or 'none'}")
+        except Exception as e:
+            static_note = f"STATIC_TRACK_ERROR: {e}"
+            print(f"! Static post track notice: {e}")
+
         # 4. 멀티스레드 병렬 배포 및 아카이브 저장
         print("\n[STEP 4/5] Publishing and archiving content...")
         results: Dict[str, str] = {}
@@ -630,6 +668,13 @@ class ParvogelMarketingMaster:
                     results[adapter.name] = "DISABLED"
                 elif publish_mode != "auto":
                     results[adapter.name] = "DRY_RUN_DRAFT_ONLY"
+                elif getattr(self, "_static_rest_day", False) and adapter.name in ("Instagram_Reels", "Facebook_Page"):
+                    results[adapter.name] = "SKIPPED_REST_DAY (요일 로테이션: 휴식)"
+                elif static_package and adapter.name in ("Instagram_Reels", "Facebook_Page"):
+                    results[adapter.name] = (
+                        f"DRY_RUN_READY (static {static_plan['format']}/{static_plan['creative_id']}, "
+                        f"cards={len(static_package['images'])}, hosting=skipped)"
+                    )
                 else:
                     results[adapter.name] = f"DRY_RUN_READY (cfg={cfg_ok}, video={os.path.basename(vid) if vid else 'none'})"
         else:
@@ -647,6 +692,11 @@ class ParvogelMarketingMaster:
 
                     if publish_mode != "auto":
                         results[adapter.name] = "SKIPPED_DRAFT_ONLY"
+                        continue
+
+                    if getattr(self, "_static_rest_day", False) and adapter.name in ("Instagram_Reels", "Facebook_Page"):
+                        print(f"🛌 [REST] {adapter.name}: 요일 로테이션상 휴식일이라 인스타·페북은 발행하지 않습니다.")
+                        results[adapter.name] = "SKIPPED_REST_DAY (요일 로테이션: 휴식)"
                         continue
 
                     if adapter.name in prev_success:
@@ -676,6 +726,10 @@ class ParvogelMarketingMaster:
                             sched_at = publish_at or os.getenv("YOUTUBE_PUBLISH_AT", "").strip()
                             if sched_at:
                                 data["publish_at"] = sched_at
+                        static_skip = self._apply_static_payload(adapter.name, data, static_package)
+                        if static_skip:
+                            results[adapter.name] = static_skip
+                            continue
                         assert_payload_safe(data, context=f"live:{adapter.name}")
                         future = executor.submit(adapter.publish, data)
                         future_to_adapter[future] = adapter
@@ -759,12 +813,31 @@ class ParvogelMarketingMaster:
             "rendered_ranking_video": os.path.basename(rendered_ranking) if rendered_ranking else None,
             "rendered_pump_video": os.path.basename(rendered_pump) if rendered_pump else None,
             "live_urls": live_urls,
+            "static_post": self._static_ledger_entry(static_plan, static_package, static_hosting, static_note),
             "publish_results": results,
         }
         if not dry_run:
             ledger = self._load_ledger()
             ledger.append(ledger_entry)
             self._save_ledger(ledger)
+
+        # 5-2. 정적 포스트 이력 기록(21일 중복 방지 가드의 근거) — 실제로 한 채널이라도 나갔을 때만
+        if static_plan and static_package and not dry_run:
+            published_channels = {
+                ch: st for ch, st in results.items()
+                if ch in ("Instagram_Reels", "Facebook_Page") and str(st).startswith("SUCCESS")
+            }
+            if published_channels:
+                try:
+                    self.static_rotation.record(
+                        static_plan,
+                        caption=static_package.get("caption", ""),
+                        image_hashes=static_package.get("image_hashes") or [],
+                        channels=published_channels,
+                    )
+                    print(f"✓ Static post history recorded: {static_plan['rotation_key']} ({len(published_channels)} channels)")
+                except Exception as e:
+                    print(f"! Static post history notice: {e}")
 
         # 6. 실패 알림 — Discord 웹훅 브로드캐스트
         failed = {k: v for k, v in results.items() if v in ("FAILED", "SKIPPED_NO_KEY") or str(v).startswith("ERROR") or str(v).startswith("FAILED")}
@@ -806,6 +879,155 @@ class ParvogelMarketingMaster:
 
         return ledger_entry
 
+    # ── 정적 포스트 트랙 ────────────────────────────────────────────────
+    @staticmethod
+    def _static_track_disabled() -> bool:
+        return os.getenv("MARKETING_STATIC_TRACK", "on").strip().lower() in ("0", "off", "false", "no")
+
+    def _prepare_static_post(
+        self,
+        active_day: str,
+        narrative: Dict[str, Any],
+        date_tag: str,
+        dry_run: bool,
+        post_type: str = POST_TYPE_AUTO,
+    ) -> Tuple[Optional[Dict[str, Any]], Optional[Dict[str, Any]], Dict[str, Any], str]:
+        """오늘의 정적 포스트(카드뉴스·사진·텍스트)를 만들고 이미지 공개 URL까지 확보한다.
+
+        반환: (plan, package, hosting_report, note)
+        - 요일 로테이션이 reel/rest면 plan=None (영상 트랙만 돈다)
+        - 21일 중복 가드(조합·캡션 유사도·이미지 해시)에서 떨어진 후보는 다음 후보로 넘어간다
+        """
+        if self._static_track_disabled():
+            return None, None, {}, "DISABLED (MARKETING_STATIC_TRACK=off)"
+
+        decision = self.static_rotation.format_for_day(active_day, post_type)
+        self._static_rest_day = str(decision["format"]) == FORMAT_REST
+        if decision["format"] not in STATIC_FORMATS:
+            return None, None, {}, f"FORMAT_{str(decision['format']).upper()}"
+
+        theme_id = str(narrative.get("theme_id") or "")
+        candidates = self.static_rotation.ordered_candidates(active_day, theme_id=theme_id, post_type=post_type)
+        if not candidates:
+            return None, None, {}, "NO_CANDIDATE"
+
+        out_dir = os.path.join(FACTORY_DIR, "output", "social_cards", date_tag)
+        plan: Optional[Dict[str, Any]] = None
+        package: Optional[Dict[str, Any]] = None
+        rejected: List[str] = []
+        for candidate in candidates[:6]:
+            try:
+                built = self.static_factory.build_package(candidate, narrative, out_dir)
+            except Exception as e:
+                rejected.append(f"{candidate['rotation_key']} render_failed:{e}")
+                continue
+            caption_issue = self.static_rotation.caption_conflict(built["caption"], candidate)
+            if caption_issue:
+                rejected.append(f"{candidate['rotation_key']} {caption_issue}")
+                continue
+            image_issue = self.static_rotation.image_conflict(built.get("image_hashes") or [], candidate)
+            if image_issue:
+                rejected.append(f"{candidate['rotation_key']} {image_issue}")
+                continue
+            plan, package = candidate, built
+            break
+
+        if plan is None or package is None:
+            return None, None, {}, "NO_CANDIDATE (" + "; ".join(rejected[:2]) + ")"
+
+        hosting: Dict[str, Any] = {"provider": "none", "attempts": [], "urls": {}, "needs": []}
+        if dry_run:
+            hosting = {
+                "provider": "skipped",
+                "attempts": [{"provider": "none", "status": "dry_run", "detail": "dry-run에서는 이미지 호스팅 생략"}],
+                "urls": {},
+                "needs": [],
+            }
+            package["image_urls"] = []
+        else:
+            try:
+                report = host_images(package.get("images") or [], date_tag=date_tag)
+                hosting = report.as_dict()
+                package["image_urls"] = [hosting["urls"][p] for p in package.get("images") or [] if hosting["urls"].get(p)]
+            except Exception as e:
+                hosting = {"provider": "none", "attempts": [{"provider": "none", "status": "failed", "detail": str(e)[:160]}], "urls": {}, "needs": [str(e)[:160]]}
+                package["image_urls"] = []
+
+        if not dry_run and not package.get("image_urls"):
+            note = "IMAGE_HOSTING_UNAVAILABLE"
+        else:
+            note = ""
+        return plan, package, hosting, note
+
+    def _apply_static_payload(
+        self,
+        adapter_name: str,
+        data: Dict[str, Any],
+        package: Optional[Dict[str, Any]],
+    ) -> str:
+        """인스타·페이스북 payload를 정적 포스트로 바꾼다. 발행 불가면 상태 문자열을 돌려준다."""
+        if not package:
+            return ""
+        fmt = str(package.get("format") or "").lower()
+        image_urls = [u for u in (package.get("image_urls") or []) if u]
+
+        if adapter_name == "Instagram_Reels":
+            if fmt not in (FORMAT_CAROUSEL, FORMAT_PHOTO):
+                return ""
+            if fmt == FORMAT_CAROUSEL and len(image_urls) < 2:
+                return "FAILED_NO_PUBLIC_IMAGE_URL (carousel은 공개 URL 2장 이상 필요 — 이미지 호스팅 확인)"
+            if fmt == FORMAT_PHOTO and not image_urls:
+                return "FAILED_NO_PUBLIC_IMAGE_URL (IMAGE는 공개 URL 필수 — 이미지 호스팅 확인)"
+            data.pop("video_path", None)
+            data.pop("video_url", None)
+            data["media_type"] = "CAROUSEL" if len(image_urls) >= 2 else "IMAGE"
+            data["image_urls"] = image_urls
+            data["caption"] = package.get("caption", "")
+            data["first_comment"] = package.get("first_comment", "")
+            data["static_format"] = fmt
+            return ""
+
+        if adapter_name == "Facebook_Page":
+            data.pop("video_path", None)
+            if fmt == "text":
+                data["media_type"] = "TEXT"
+                data["caption"] = package.get("body", "")
+            else:
+                images = [p for p in (package.get("images") or []) if p]
+                data["media_type"] = "PHOTOS" if len(images) > 1 else "PHOTO"
+                data["images"] = images
+                if image_urls:
+                    data["image_urls"] = image_urls
+                data["caption"] = package.get("caption", "")
+            data["first_comment"] = package.get("first_comment", "")
+            data["static_format"] = fmt
+            return ""
+
+        return ""
+
+    @staticmethod
+    def _static_ledger_entry(
+        plan: Optional[Dict[str, Any]],
+        package: Optional[Dict[str, Any]],
+        hosting: Dict[str, Any],
+        note: str = "",
+    ) -> Optional[Dict[str, Any]]:
+        if not plan or not package:
+            return {"skipped": True, "note": note or "no_static_post"}
+        return {
+            "format": plan.get("format"),
+            "theme_id": plan.get("theme_id"),
+            "creative_id": plan.get("creative_id"),
+            "rotation_key": plan.get("rotation_key"),
+            "hero_image": plan.get("hero_image"),
+            "cards": len(package.get("images") or []),
+            "image_files": [os.path.basename(p) for p in package.get("images") or []],
+            "image_urls": package.get("image_urls") or [],
+            "hosting_provider": hosting.get("provider"),
+            "hosting_needs": hosting.get("needs") or [],
+            "note": note or None,
+        }
+
     def generate_viral_shortform_campaign(self, reference_stt: str, source_url: Optional[str] = None) -> Dict[str, Any]:
         """바이럴 숏폼 역설계 및 3종 숏폼 대본/어셈블러 패키지 생성"""
         print("\n" + "=" * 65)
@@ -831,6 +1053,9 @@ if __name__ == "__main__":
     parser.add_argument("--reviews-file", default=None, help="Reviews file path (.json/.csv/.txt) for review_hook track")
     parser.add_argument("--hook-pattern", default="auto", help="auto | empathy_question | review_metric | contrast_crisis")
     parser.add_argument("--publish-at", default=None, help="Optional ISO-8601 publishAt schedule for YouTube Shorts")
+    parser.add_argument("--post-type", default=os.getenv("MARKETING_POST_TYPE", "auto"),
+                        choices=["auto", "reel", "static"],
+                        help="Instagram/Facebook 포맷: auto=요일 로테이션 | reel=영상만 | static=정적 포스트 강제")
 
     cli_args, _ = parser.parse_known_args()
     strict_yt_flag = cli_args.strict_youtube or (os.getenv("GITHUB_ACTIONS") == "true")
@@ -845,4 +1070,5 @@ if __name__ == "__main__":
         reviews_file=cli_args.reviews_file,
         hook_pattern=cli_args.hook_pattern,
         publish_at=cli_args.publish_at,
+        post_type=cli_args.post_type,
     )

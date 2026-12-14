@@ -2,3 +2,5 @@
 google-auth
 requests
 python-dotenv
+
+Pillow
