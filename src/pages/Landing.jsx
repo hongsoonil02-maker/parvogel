@@ -6,12 +6,13 @@ import GomiPoopStory from '../components/GomiPoopStory'
 import AudioTestimonial from '../components/AudioTestimonial'
 import StickyBottomCTA from '../components/StickyBottomCTA'
 import OrderForm from '../components/OrderForm'
-import { getStoreUrl, getKakaoChannelUrl, VIP_APP_URL, isNaverStorePaused } from '../config/storeLinks'
+import { getStoreUrl, getKakaoChannelUrl, VIP_APP_URL, VIP_APP_PLAY_URL, isNaverStorePaused } from '../config/storeLinks'
 import SEO from '../components/SEO'
 import A11yToolbar from '../components/A11yToolbar'
 import FAQ from '../components/FAQ'
 import FeedDisclaimer from '../components/FeedDisclaimer'
 import PetGallerySection from '../components/PetGallerySection'
+import VipAppSection from '../components/VipAppSection'
 import { trackKakaoFormSubmit, trackKakaoViewContent, trackCTAClick, trackFormStart, trackFormFieldFocus, trackFormError, trackVideoPlay, trackVideoProgress, trackScrollDepth } from '../utils/kakaoPixel'
 import { getAttribution } from '../utils/attribution'
 
@@ -1004,6 +1005,17 @@ const Landing = () => {
                                     <span aria-hidden="true">📱</span>
                                     <span>{t('heroV2.btnDoseApp', '체중별 급여 계산 앱')}</span>
                                 </a>
+                                <a
+                                    href={VIP_APP_PLAY_URL}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={t('vipApp.playBadgeAlt', 'Google Play에서 파보겔 펫케어 VIP 앱 다운로드 (새 창)')}
+                                    onClick={() => trackCTAClick('hero_play_app', 'Google Play 앱', 'hero_secondary_cta', 'play_store')}
+                                    className="min-h-[42px] px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-extrabold shadow-xs transition-all inline-flex items-center gap-1.5"
+                                >
+                                    <span aria-hidden="true">▶</span>
+                                    <span>{t('heroV2.btnPlayApp', 'Google Play 앱')}</span>
+                                </a>
                                 <button
                                     type="button"
                                     onClick={() => { scrollToSection('why-parvogel'); trackCTAClick('hero_why_parvogel', '왜 파보겔인가?', 'hero_secondary_cta', 'why_parvogel_section'); }}
@@ -1798,6 +1810,9 @@ const Landing = () => {
                     </div>
                 </div>
             </section>
+
+            {/* 파보겔 펫케어 VIP 앱 (Google Play 다운로드 + 웹앱) */}
+            <VipAppSection />
 
             {/* 자주 묻는 질문 (FAQ) */}
             <FAQ />
