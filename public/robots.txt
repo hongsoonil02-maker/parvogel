@@ -50,3 +50,18 @@ Allow: /
 
 User-agent: PerplexityBot
 Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# 생성형 엔진용 요약 문서 (제품·가격·판매처·FAQ의 단일 요약)
+# https://parvogel.kr/llms.txt

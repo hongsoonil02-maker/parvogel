@@ -1,13 +1,19 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { getStoreUrl, isNaverStorePaused } from '../src/config/storeLinks.js';
+import {
+  getStoreUrl,
+  isNaverStorePaused,
+  VIP_APP_PLAY_URL,
+  VIP_APP_URL,
+} from '../src/config/storeLinks.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 const distDir = path.resolve(rootDir, 'dist');
 const postsPath = path.resolve(rootDir, 'src/data/posts.json');
+const koLocalePath = path.resolve(rootDir, 'src/locales/ko/translation.json');
 
 function escapeHtml(str) {
   if (!str) return '';
@@ -170,6 +176,166 @@ function markdownToSimpleHtml(md) {
 
   closeOpenBlocks();
   return html;
+}
+
+function readKoLocale() {
+  try {
+    return JSON.parse(fs.readFileSync(koLocalePath, 'utf-8'));
+  } catch (err) {
+    console.warn('[SEO Prerender] ko locale을 읽지 못했습니다. 홈 프리렌더는 기본 문구로 생성합니다.', err.message);
+    return {};
+  }
+}
+
+/**
+ * 홈('/') 정적 본문.
+ * 홈은 CSR이라 AI 크롤러(GPTBot·ClaudeBot·PerplexityBot 등)와 비JS 환경에서 본문이 168자만 보였습니다.
+ * 블로그와 같은 방식으로 dist/index.html의 #root 안에 홈 핵심 정보(제품·용량별 가격·판매처·
+ * 스마트스토어 휴지 안내·#vip-app·화면 FAQ 9문)를 정적 HTML로 심습니다.
+ * JS가 실행되면 React가 #root를 그대로 대체하므로 화면 동작에는 영향이 없습니다.
+ */
+function buildHomeStaticBody(ko, posts) {
+  const faq = ko.faq || {};
+  const products = ko.products || {};
+  const tech = ko.tech || {};
+  const clinical = ko.clinical || {};
+  const about = ko.about || {};
+
+  const faqItems = [];
+  for (let i = 1; i <= 9; i += 1) {
+    const q = faq[`q${i}`];
+    const a = faq[`a${i}`];
+    if (q && a) faqItems.push({ q, a });
+  }
+
+  const priceRows = [
+    ['파보겔 100ml (표준)', products.p1Price || '18,000원', '공식 상시 주력 제품'],
+    ['파보겔 200ml (한정 재고)', products.p2Price || '30,000원', '보유 재고 소진 시 재생산 종료'],
+    ['파보겔 500ml (한정 재고)', products.p3Price || '60,000원', '보유 재고 소진 시 재생산 종료'],
+  ];
+
+  const storeList = [
+    ['쿠팡 로켓배송', getStoreUrl('coupang')],
+    ['G마켓 공식몰', getStoreUrl('gmarket')],
+    ['톡스토어 (카카오쇼핑)', getStoreUrl('kakaoStore')],
+    ['토스쇼핑', getStoreUrl('toss')],
+  ];
+
+  const naverPaused = isNaverStorePaused();
+
+  const priceTable = `<div style="overflow-x:auto; margin:1rem 0;"><table style="width:100%; border-collapse:collapse; font-size:0.95rem; border:1px solid #e2e8f0;">
+      <thead><tr style="background:#f8fafc;"><th style="padding:0.7rem 1rem; text-align:left; border:1px solid #e2e8f0;">용량</th><th style="padding:0.7rem 1rem; text-align:left; border:1px solid #e2e8f0;">권장 소비자가</th><th style="padding:0.7rem 1rem; text-align:left; border:1px solid #e2e8f0;">비고</th></tr></thead>
+      <tbody>${priceRows
+        .map(
+          (row) =>
+            `<tr>${row
+              .map(
+                (cell) =>
+                  `<td style="padding:0.7rem 1rem; border:1px solid #e2e8f0; color:#334155;">${escapeHtml(cell)}</td>`,
+              )
+              .join('')}</tr>`,
+        )
+        .join('')}</tbody>
+    </table></div>`;
+
+  const storeHtml = storeList
+    .map(
+      ([label, url]) =>
+        `<li style="margin-bottom:0.4rem;"><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="color:#0284c7; font-weight:600;">${escapeHtml(label)}</a></li>`,
+    )
+    .join('');
+
+  const naverNotice = naverPaused
+    ? `<p style="margin:1rem 0; padding:0.9rem 1.1rem; background:#fff7ed; border:1px solid #fdba74; border-radius:0.75rem; color:#7c2d12; font-weight:600;">⏸️ 네이버 스마트스토어는 사업자 전환(신젠 → 아그로웰니스) 준비로 2026년 12월 14일부터 <strong>일시 휴지</strong> 중입니다. 재개 일정이 확정되면 이 페이지에서 안내드립니다. 그동안은 쿠팡 로켓배송 · G마켓 공식몰 · 톡스토어 · 토스쇼핑에서 정품을 구매하실 수 있습니다.</p>`
+    : `<p style="margin:1rem 0; color:#334155;">네이버 스마트스토어에서도 정품을 구매하실 수 있습니다. <a href="${escapeHtml(getStoreUrl('naver'))}" target="_blank" rel="noopener noreferrer" style="color:#0284c7; font-weight:600;">네이버 스마트스토어 바로가기</a></p>`;
+
+  const faqHtml = faqItems
+    .map(
+      ({ q, a }, idx) =>
+        `<div style="margin-bottom:1.25rem;">
+          <h3 style="font-size:1.05rem; font-weight:800; color:#0f172a; margin-bottom:0.4rem;">Q${idx + 1}. ${escapeHtml(q)}</h3>
+          ${markdownToSimpleHtml(a)}
+        </div>`,
+    )
+    .join('');
+
+  return `
+      <div id="root">
+        <main id="static-home" style="max-width:900px; margin:2rem auto; padding:1.5rem; font-family:-apple-system,BlinkMacSystemFont,'Pretendard','Malgun Gothic',sans-serif; color:#0f172a;">
+          <h1 style="font-size:2rem; font-weight:900; line-height:1.3; margin-bottom:1rem; word-break:keep-all;">파보겔(Parvogel) — 강아지·고양이·반려조 급성 설사·구토 1초 펌프 장 점막 케어 보조사료</h1>
+          <p style="font-size:1.05rem; line-height:1.75; color:#334155;">파보겔은 (주)한국아그로가 제조·판매하는 반려동물용 보조사료입니다. 주성분은 초미세 나노 몬모릴로나이트로, 체내 흡수율 0%로 장 점막을 물리적으로 코팅하고 장내 유해 물질을 흡착해 대변과 함께 배출되도록 돕습니다. 새끼 강아지·고양이의 급성 묽은 변, 구토, 혈변, 파보장염 의심 상황에서 주사기 없이 1초 펌프로 급여할 수 있고, 간·신장 대사 부담이 없는 것이 일반 화학 지사제와 다릅니다. 앵무새·햄스터 같은 소동물과 특수동물에도 급여할 수 있습니다.</p>
+
+          <h2 style="font-size:1.5rem; font-weight:800; margin:2rem 0 0.75rem;">파보겔 제품 정보</h2>
+          <ul style="margin:0 0 1rem 1.2rem; padding-left:0.4rem; line-height:1.8; color:#334155;">
+            <li>제품명: 파보겔 (Parvogel) · 카카오쇼핑(톡스토어) 정품</li>
+            <li>분류: 동물용 보조사료 (의약품 아님)</li>
+            <li>제조·판매원: (주)한국아그로 (대표 홍효선 · 사업자등록번호 312-86-14852 · 통신판매업 신고 2017-서울마포-1483)</li>
+            <li>주원료: 초미세 나노 몬모릴로나이트 (체내 흡수율 0%)</li>
+            <li>급여 단위: 1펌핑 ≒ 약 1ml, 체중 5kg 기준 1회 1~2펌프</li>
+            <li>보관: 상온 1~30℃ · 제조일로부터 18개월</li>
+            <li>고객센터: 02-6949-5708 (평일 09:00~18:00)</li>
+          </ul>
+
+          <h2 style="font-size:1.5rem; font-weight:800; margin:2rem 0 0.75rem;">용량과 가격</h2>
+          ${priceTable}
+          <p style="color:#475569; font-size:0.95rem;">100ml 표준 용량이 공식 상시 주력 제품입니다. 200ml·500ml 대용량은 보유 재고 소진 시 재생산이 종료됩니다.</p>
+
+          <h2 style="font-size:1.5rem; font-weight:800; margin:2rem 0 0.75rem;">공식 판매처</h2>
+          <ul style="margin:0 0 0.5rem 1.2rem; padding-left:0.4rem; line-height:1.8;">${storeHtml}</ul>
+          ${naverNotice}
+          <p style="color:#64748b; font-size:0.9rem;">비공식 셀러·중고 거래 제품은 정품 및 보관 상태를 보장할 수 없습니다. 위 공식 판매처에서 구매하세요.</p>
+
+          <h2 style="font-size:1.5rem; font-weight:800; margin:2rem 0 0.75rem;">급여 방법</h2>
+          <p style="font-size:1.05rem; line-height:1.75; color:#334155;">아이가 구토나 물설사로 지쳐 있을 때 입을 가볍게 벌리고 혀 뒤편이나 잇몸에 1~2회 펌핑해 묻혀 줍니다. 주사기 투약 스트레스 없이 스스로 핥아먹으며, 장 점막 코팅과 독소 흡착을 돕습니다. 동물병원 처방약과 병용할 때는 나노 몬모릴로나이트의 흡착 특성 때문에 투약 전후 1~2시간 간격을 두는 것을 권장합니다.</p>
+
+          <h2 style="font-size:1.5rem; font-weight:800; margin:2rem 0 0.75rem;">기술력과 임상 데이터</h2>
+          <p style="font-size:1.05rem; line-height:1.75; color:#334155;">${escapeHtml(tech.subtitle || '파보겔의 핵심 기술인 울트라파인 초미세공정이 기존 정장지사제 원료와 비교해 높은 흡착 성능을 보입니다.')}</p>
+          <div style="overflow-x:auto; margin:1rem 0;"><table style="width:100%; border-collapse:collapse; font-size:0.95rem; border:1px solid #e2e8f0;">
+            <thead><tr style="background:#f8fafc;">
+              <th style="padding:0.7rem 1rem; text-align:left; border:1px solid #e2e8f0;">${escapeHtml(tech.colItem || '지표')}</th>
+              <th style="padding:0.7rem 1rem; text-align:left; border:1px solid #e2e8f0;">${escapeHtml(tech.colGeneral || '파보겔 고순도 초미세 나노 몬모릴로나이트')}</th>
+              <th style="padding:0.7rem 1rem; text-align:left; border:1px solid #e2e8f0;">${escapeHtml(tech.colLiqi || '약품등급 몬모릴로나이트')}</th>
+              <th style="padding:0.7rem 1rem; text-align:left; border:1px solid #e2e8f0;">${escapeHtml(tech.colEffect || '일반 몬모릴로나이트')}</th>
+            </tr></thead>
+            <tbody>
+              <tr><td style="padding:0.7rem 1rem; border:1px solid #e2e8f0;">${escapeHtml(tech.r1Item || '표면적 m²/g')}</td><td style="padding:0.7rem 1rem; border:1px solid #e2e8f0;">${escapeHtml(tech.r1General || '≥800')}</td><td style="padding:0.7rem 1rem; border:1px solid #e2e8f0;">${escapeHtml(tech.r1Liqi || '71 *')}</td><td style="padding:0.7rem 1rem; border:1px solid #e2e8f0;">${escapeHtml(tech.r1Effect || '≥100')}</td></tr>
+              <tr><td style="padding:0.7rem 1rem; border:1px solid #e2e8f0;">${escapeHtml(tech.r2Item || '입자도 (um) D90')}</td><td style="padding:0.7rem 1rem; border:1px solid #e2e8f0;">${escapeHtml(tech.r2General || '≤6.5')}</td><td style="padding:0.7rem 1rem; border:1px solid #e2e8f0;">${escapeHtml(tech.r2Liqi || '≥200')}</td><td style="padding:0.7rem 1rem; border:1px solid #e2e8f0;">${escapeHtml(tech.r2Effect || '≥325')}</td></tr>
+            </tbody>
+          </table></div>
+          <ul style="margin:0 0 1rem 1.2rem; padding-left:0.4rem; line-height:1.8; color:#334155;">
+            <li>${escapeHtml(tech.t1Item || '곰팡이 독소(AFB1) 흡착')} — ${escapeHtml(`${tech.t1Cond || '100 ppm 농도 노출'} 조건에서 ${tech.t1Result || '98.5% 흡착 제거'}`)}</li>
+            <li>${escapeHtml(tech.t2Item || '위내 산도 완충')} — ${escapeHtml(`${tech.t2Cond || 'pH 2.0 위산 환경'}에서 ${tech.t2Result || 'pH 4.5~5.5 유지'}`)}</li>
+            <li>${escapeHtml(tech.t3Item || '임상 회복 속도')} — ${escapeHtml(`${tech.t3Cond || '파보 장염 환축 6,000례'} 관찰, ${tech.t3Result || '회복 단축에 도움'}`)}</li>
+            <li>${escapeHtml(tech.t4Item || '바이러스 증식 억제')} — ${escapeHtml(`${tech.t4Cond || '바실러스 서브틸리스 병용'} 시 ${tech.t4Result || '증식 억제에 도움'}`)}</li>
+          </ul>
+          <p style="font-size:0.9rem; line-height:1.7; color:#64748b;">${escapeHtml(clinical.researchBasis || '경상국립대학교 수의과대학 이후장 교수 연구진 학술 연구 데이터 기반')} · ${escapeHtml(clinical.badge || '서울대·경상국립대 수의학 연구진 검증')} · ${escapeHtml(about.trust2 || 'HACCP 인증 시설 제조')}</p>
+          <p style="font-size:0.85rem; line-height:1.7; color:#94a3b8;">* 수치는 시험 조건에서의 참고값이며 개체별 차이가 있을 수 있습니다. 파보겔은 보조사료로 질병 치료를 대체하지 않습니다.</p>
+
+          <section id="vip-app" style="margin:2.5rem 0; padding:1.5rem; background:#f0fdfa; border:1px solid #99f6e4; border-radius:1.25rem;">
+            <h2 style="font-size:1.5rem; font-weight:800; margin-bottom:0.6rem;">파보겔 펫케어 VIP 앱</h2>
+            <p style="line-height:1.75; color:#334155;">(주)한국아그로 공식 보호자 전용 앱입니다. 10칸 VIP 스탬프와 재구매 할인 쿠폰, AI 맞춤 급여량 안내, 파보겔 펫TV 쇼츠·펫포인트 리워드, 공식 판매처 바로가기를 제공합니다.</p>
+            <ul style="margin:0.75rem 0 0 1.2rem; padding-left:0.4rem; line-height:1.8;">
+              <li><a href="${escapeHtml(VIP_APP_PLAY_URL)}" target="_blank" rel="noopener noreferrer" style="color:#0d9488; font-weight:600;">Android · Google Play에서 설치</a></li>
+              <li><a href="${escapeHtml(VIP_APP_URL)}" target="_blank" rel="noopener noreferrer" style="color:#0d9488; font-weight:600;">iOS·PC 웹앱으로 바로 사용</a> (설치 없이 동일 기능)</li>
+            </ul>
+          </section>
+
+          <h2 style="font-size:1.5rem; font-weight:800; margin:2rem 0 0.75rem;">자주 묻는 질문 (FAQ)</h2>
+          ${faqHtml}
+
+          <h2 style="font-size:1.5rem; font-weight:800; margin:2rem 0 0.75rem;">수의학 칼럼 &amp; 회복 사례</h2>
+          <ul style="margin:0 0 1rem 1.2rem; padding-left:0.4rem; line-height:1.8;">
+            <li><a href="/blog/" style="color:#0284c7; font-weight:600;">수의학 칼럼 &amp; 회복 사례 전체 보기</a></li>
+            ${posts.map((p) => `<li><a href="/blog/${escapeHtml(p.id)}/" style="color:#0284c7;">${escapeHtml(p.title)}</a></li>`).join('')}
+          </ul>
+
+          <p style="margin-top:2rem; padding-top:1rem; border-top:1px solid #e2e8f0; color:#64748b; font-size:0.9rem; line-height:1.7;">
+            (주)한국아그로 · 서울특별시 마포구 큰우물로 75 1506호 (도화동, 성지빌딩) · 고객센터 02-6949-5708 · 이메일 name_hyosun@naver.com<br />
+            파보겔은 동물용 보조사료이며 의약품이 아닙니다. 증상이 지속되거나 중증이면 수의사 진료를 받으세요.
+          </p>
+        </main>
+      </div>
+    `;
 }
 
 export function prerender() {
@@ -388,6 +554,16 @@ export function prerender() {
   }
 
   console.log('[SEO Prerender] All static HTML pages successfully generated! Google/Naver bot 100% indexing ready.');
+
+  // 3. 홈('/') 프리렌더 — AI·비JS 크롤러가 보는 홈 본문을 실제 콘텐츠로 교체
+  if (baseHtml.includes('<div id="root"></div>')) {
+    const koLocale = readKoLocale();
+    const homeHtml = baseHtml.replace('<div id="root"></div>', buildHomeStaticBody(koLocale, posts));
+    fs.writeFileSync(baseHtmlPath, homeHtml, 'utf-8');
+    console.log('[SEO Prerender] Generated: dist/index.html (home static body)');
+  } else {
+    console.warn('[SEO Prerender] dist/index.html에 <div id="root"></div> 플레이스홀더가 없어 홈 프리렌더를 건너뜀니다.');
+  }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
