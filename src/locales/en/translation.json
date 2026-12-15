@@ -1016,7 +1016,8 @@
     "trust1": "Verified by veterinary expert consultation",
     "trust2": "0% burden on liver and kidneys",
     "trust3": "18 months storage at room temperature",
-    "trustLabel": "Veterinary consultation · Clinical observation · Our pet's first aid kit's top emergency home-care gel"
+    "trustLabel": "Veterinary consultation · Clinical observation · Our pet's first aid kit's top emergency home-care gel",
+    "btnPlayApp": "Google Play App"
   },
   "kakaoBanner": {
     "addBtn": "Add KakaoTalk channel",
@@ -1109,5 +1110,20 @@
     "badge": "Real Clinical Voice of Current Animal Hospital Director",
     "subtitle": "Listen directly to the actual voice of Dr. Dongjun Kim from Hanam Love Animal Hospital, not an advertising script.",
     "title": "Palatability and Intestinal Recovery Speed Confirmed by a Veterinarian"
+  },
+  "vipApp": {
+    "eyebrow": "Official PetCare App",
+    "title": "ParvoGel PetCare VIP App — Repurchase Coupons & Feeding History in One Place",
+    "desc": "The official guardian app from Hankook Agro. Log daily gut-care feeding, check the right pump dose for your pet's weight, and earn repurchase discount coupons by verifying purchases at official stores.",
+    "f1Title": "10-slot VIP stamp · Repurchase coupon",
+    "f1Desc": "Collect stamps with daily feeding check-ins (+1) and official store purchase verification (+1), then trade them for a repurchase discount coupon.",
+    "f2Title": "AI-guided feeding dose",
+    "f2Desc": "Enter species, weight, age and condition to get the recommended 1-second pump dose and care tips.",
+    "f3Title": "PetTV shorts · Point rewards",
+    "f3Desc": "Watch and share official care shorts to collect daily pet points, convertible into stamps.",
+    "iconAlt": "ParvoGel PetCare VIP app icon",
+    "playBadgeAlt": "Get ParvoGel PetCare VIP on Google Play (opens in a new window)",
+    "webCta": "Use it on the web without installing",
+    "note": "Available on Google Play · iPhone and PC users can use the web app"
   }
 }

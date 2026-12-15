@@ -56,5 +56,10 @@ export const getStoreUrl = (store) =>
 export const getKakaoChannelUrl = () =>
     STORE_LINKS.kakao.channelChatUrl
 
+// 파보겔 펫케어 VIP 앱 (2026-12-14 Google Play 정식 출시 / kr.parvogel.vip)
+// - VIP_APP_PLAY_URL: Android 정식 앱 스토어 (다운로드 배지 링크)
+// - VIP_APP_URL: iOS·PC용 웹앱(PWA). 설치 없이 같은 기능 사용
+// ⚠️ 앱 패키지명이 바뀌면 VIP_APP_PLAY_URL의 id 값도 함께 교체할 것.
+export const VIP_APP_PLAY_URL = 'https://play.google.com/store/apps/details?id=kr.parvogel.vip'
 export const VIP_APP_URL = 'https://parvogel-petcare-vip.web.app'
 
