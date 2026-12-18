@@ -74,18 +74,96 @@ class ParvogelContentEnricher:
         "080-881-1289", "0808811289", "로타갈", "베타콜", "송아지", "자돈",
         "엠오바이오", "무료 샘플", "무료샘플", "펫샵", "브리더",
     ]
+    # 리얼 임상 스토리텔링 다큐(real_clinical_docu) 주력 포맷
+    DOCU_FORMAT = "real_clinical_docu"
+    DOCU_ARC = ["crisis", "standing", "eating", "endcard"]
+
     WEEKLY_ANGLES = [
-        "새벽 2시 응급실 가기 전 골든타임 1차 대처 관점",
-        "주사기·가루약 거부하는 예민한 아이 스트레스 제로 급여 관점",
-        "체내 흡수 0% 나노 몬모릴로나이트 장 점막 코팅 과학 원리 관점",
-        "55일령 아기 푸들 실제 진료실 회복 관찰 기록 관점",
+        "구체적 시간 + 위기 상황에서 회복 결과까지 이어지는 시간 경과 관찰 관점",
+        "쓰러진 순간부터 다시 서고 밥을 먹기까지 4비트 회복 아크 관점",
+        "진료실 현장의 시간별 변화를 그대로 따라가는 사건·경과 중심 관점",
+        "보호자가 겪은 그 밤과 다음 날 아침의 변화를 담은 관찰 기록 관점",
     ]
     WEEKLY_HOOK_PREFIXES = [
-        "[실제 진료실 기록]",
-        "[새벽 골든타임 필수]",
-        "[펫 구급함 1순위]",
-        "[수의학 팩트체크]",
+        "[새벽 응급 기록]",
+        "[48시간 관찰일지]",
+        "[진료실 회복 기록]",
+        "[보호자 관찰 노트]",
     ]
+
+    # daily_calendar.json에 docu 필드가 비어 있어도 요일별 사건·경과 훅이 비지 않게 하는 폴백
+    DOCU_FALLBACKS = {
+        "dog_emergency_2040": {
+            "hook": "밤 11시, 갑자기 쓰러져 실려온 아기 푸들의 2일 변화",
+            "badge": "밤 11시 · 갑자기 쓰러져 실려온 아기 푸들",
+            "captions": {
+                "crisis": "밤 11시, 온몸이 축 늘어져 실려왔습니다",
+                "standing": "Day 1, 네 발로 다시 서서 걸었습니다",
+                "eating": "Day 2, 밥그릇을 스스로 비웠습니다",
+                "endcard": "고정댓글에서 공식 구매처 확인",
+            },
+        },
+        "cat_stress_free_2040": {
+            "hook": "새벽 2시, 물도 못 마시고 토하던 고양이의 48시간",
+            "badge": "새벽 2시 · 물도 못 마시고 토하던 고양이",
+            "captions": {
+                "crisis": "새벽 2시, 물도 못 마시고 토해냈습니다",
+                "standing": "Day 1, 구토가 멎고 고개를 들었습니다",
+                "eating": "Day 2, 사료를 스스로 먹기 시작했습니다",
+                "endcard": "고정댓글에서 공식 구매처 확인",
+            },
+        },
+        "bird_parrot_special": {
+            "hook": "새벽 5시, 바닥이 흥건하던 앵무새 꼬미의 24시간",
+            "badge": "새벽 5시 · 바닥이 흥건하던 앵무새 꼬미",
+            "captions": {
+                "crisis": "새벽 5시, 바닥이 흥건한 물변이었습니다",
+                "standing": "12시간 뒤, 변 형태가 잡히기 시작했습니다",
+                "eating": "24시간 뒤, 정상 변과 요산이 분리됐습니다",
+                "endcard": "고정댓글에서 공식 구매처 확인",
+            },
+        },
+        "poodle_7day_miracle": {
+            "hook": "저녁 6시 50분, 안락사를 권고받던 55일령 아기 푸들의 7일",
+            "badge": "저녁 6시 50분 · 안락사를 권고받던 55일령 아기 푸들",
+            "captions": {
+                "crisis": "저녁 6시 50분, 0.6kg 아기가 발작으로 실려왔습니다",
+                "standing": "Day 3, 네 발로 꼿꼿이 일어섰습니다",
+                "eating": "Day 4, 밥그릇을 폭풍처럼 비웠습니다",
+                "endcard": "고정댓글에서 공식 구매처 확인",
+            },
+        },
+        "pump_zero_stress_2040": {
+            "hook": "밤 12시, 쓴 약에 거품 물던 아이가 입가에 1초 톡 뒤 3일",
+            "badge": "밤 12시 · 쓴 약에 거품 물던 아이",
+            "captions": {
+                "crisis": "밤 12시, 약을 물고 토해내던 아이",
+                "standing": "Day 1, 입가에 1초 톡으로 스스로 핥았습니다",
+                "eating": "Day 3, 밥그릇 앞에 먼저 달려왔습니다",
+                "endcard": "고정댓글에서 공식 구매처 확인",
+            },
+        },
+        "mukbang_recovery": {
+            "hook": "토요일 저녁 7시, 밥 냄새도 피하던 아이가 그릇을 비운 날",
+            "badge": "토요일 저녁 7시 · 밥 냄새도 피하던 아이",
+            "captions": {
+                "crisis": "토요일 저녁, 밥 냄새만 맡아도 고개를 돌렸습니다",
+                "standing": "Day 2, 스스로 일어나 걸어 나왔습니다",
+                "eating": "Day 3, 밥그릇 바닥까지 싹 비웠습니다",
+                "endcard": "고정댓글에서 공식 구매처 확인",
+            },
+        },
+        "home_first_aid_kit": {
+            "hook": "일요일 밤 10시, 병원 문 닫은 뒤 갑자기 설사가 시작됐다면",
+            "badge": "일요일 밤 10시 · 병원 문 닫은 뒤 갑자기 설사",
+            "captions": {
+                "crisis": "일요일 밤 10시, 병원은 이미 문을 닫았습니다",
+                "standing": "밤 11시, 서랍에서 꺼내 1초 톡으로 급여",
+                "eating": "다음 날 아침, 물설사가 멎고 밥을 찾았습니다",
+                "endcard": "고정댓글에서 공식 구매처 확인",
+            },
+        },
+    }
 
     def __init__(self):
         self.clinical_data = self._load_json(os.path.join(DATA_DIR, "clinical_case_store.json"))
@@ -146,6 +224,30 @@ class ParvogelContentEnricher:
                 json.dump(data, f)
         except Exception:
             pass
+
+    def _docu_fields(self, theme: Dict[str, Any]) -> Dict[str, Any]:
+        """요일 테마에서 리얼 임상 스토리텔링 다큐(4비트 회복 아크) 필드를 뽑는다."""
+        theme_id = str(theme.get("theme_id") or "dog_emergency_2040")
+        fallback = self.DOCU_FALLBACKS.get(theme_id, self.DOCU_FALLBACKS["dog_emergency_2040"])
+        captions_raw = theme.get("docu_captions") if isinstance(theme.get("docu_captions"), dict) else {}
+        captions = {
+            role: str(captions_raw.get(role) or fallback["captions"][role])
+            for role in self.DOCU_ARC
+        }
+        hook = str(theme.get("docu_hook") or fallback["hook"]).strip()
+        badge = str(theme.get("docu_badge") or fallback["badge"]).strip()
+        docu = {
+            "youtube_format": self.DOCU_FORMAT,
+            "reels_format": self.DOCU_FORMAT,
+            "docu_style": "real_clinical_story",
+            "docu_hook": hook,
+            "docu_badge": badge,
+            "docu_captions": captions,
+            "story_arc": list(self.DOCU_ARC),
+        }
+        if theme.get("docu_extra_clip"):
+            docu["docu_extra_clip"] = theme.get("docu_extra_clip")
+        return docu
 
     def _sanitize_narrative(self, d: Dict[str, Any]) -> Dict[str, Any]:
         txt = json.dumps(d, ensure_ascii=False)
@@ -232,6 +334,12 @@ class ParvogelContentEnricher:
         narrative_out["sub_keywords"] = theme.get("sub_keywords", ["강아지 설사", "파보겔", "몬모릴로나이트"])
         narrative_out["search_intent"] = theme.get("search_intent", "급성 설사 대처 및 장 점막 보호")
 
+        # 리얼 임상 스토리텔링 다큐 주력 라우팅 — 요일별 사건·경과 훅으로 제목을 고정한다
+        docu = self._docu_fields(theme)
+        narrative_out.update(docu)
+        if docu.get("docu_hook"):
+            narrative_out["headline"] = docu["docu_hook"]
+
         return self._sanitize_narrative(narrative_out)
 
     def _load_realtime_insights_feedback(self) -> str:
@@ -297,7 +405,12 @@ class ParvogelContentEnricher:
 - 핵심성분: 1-deoxinojirimycin (DNJ) + Bacillus subtilis MORI (특허 제 2011B0042620.8호) + 고순도 초미세 몬모릴로나이트
 - 주요특징: 1초 원터치 펌프 급여(주사기 거부 아이도 스트레스 제로), 체내 흡수 0% 장 점막 물리적 코팅 및 유해 독소 배출, 실온 18개월 보관
 - 실화 관찰: 하남 사랑동물병원 김동준 원장 55일령 0.6kg 토이푸들 3일 식욕 회복 & 7일 보행 퇴원 기록
-- 판매처: 카카오 쇼핑하기, 네이버 스마트스토어(펫츄리), 쿠팡 로켓배송 등 공식 8개 온라인몰
+- 판매처: 카카오톡 쇼핑하기, 쿠팡, G마켓
+
+[스토리텔링 다큐 원칙 — 제목·후킹·자막]:
+- 제품명을 앞세운 나열형 제목("상비템 파보겔", "파보겔 응급 상비겔") 금지
+- 반드시 구체적 시간 + 위기 상황 + 반전 회복 결과가 드러나는 사건·경과 중심 훅으로 쓴다
+- 자막은 4비트 회복 아크(위기 → 기립 → 식사 → 고정댓글 CTA)의 시간 경과 문장으로 쓴다
 
 [절대 금지 규칙]:
 - 금지어: "정식허가", "치료제", "상비약", "상비제", "몽모릴로나이트", "몬스멕타", "에스앤제이", "송아지", "자돈", "로타갈", "베타콜", "엠오바이오", "펫샵", "브리더", "무료 샘플"
@@ -307,19 +420,20 @@ class ParvogelContentEnricher:
 - clinical_solution에는 반드시 "1-deoxinojirimycin"과 "2011B0042620.8"을 포함할 것.
 
 [오늘의 테마 & 이번 주 변주 관점]:
-- 날짜/주차: {today_date} ({iso_week}주차 — 이전 주와 다른 새로운 헤드라인 표현 필수)
+- 날짜/주차: {today_date} ({iso_week}주차 — 이전 주와 다른 사건·경과 중심 헤드라인 표현 필수)
 - 이번 주 강조 각도: {weekly_angle}
 - 테마: {theme.get('headline_core')}
+- 오늘의 사건·경과 훅(이 문장을 기준으로 변주): {theme.get('docu_hook') or theme.get('headline_core')}
 - 포커스 씬: {theme.get('focus_scene')}
 
 반드시 아래 JSON 6개 키를 갖추어 응답하세요:
 {{
-  "headline": "유튜브 쇼츠에 바로 쓸 28자~48자 자연스러운 한국어 훅 제목 (어색한 의태어·번역투 절대 금지, 실제 보호자가 클릭할 자연스러운 문장, 매주 신선하게 변주)",
+  "headline": "구체적 시간 + 위기 상황 + 반전 회복 결과가 담긴 사건·경과 중심 한국어 훅 제목 (제품명 나열형·어색한 의태어·번역투 금지, 매주 신선하게 변주)",
   "subheadline": "보호자의 공감을 이끄는 서브카피",
   "pain_point": "보호자가 겪는 위급한 상황과 고민 묘사",
   "clinical_solution": "1-deoxinojirimycin(DNJ), 특허 제 2011B0042620.8호, 초미세 몬모릴로나이트 장 점막 코팅 원리 (*보조사료는 질병 치료를 대체하지 않습니다.)",
   "video_highlight": "실제 진료실 회복 기록 또는 반려조 꼬미 회복 장면 묘사",
-  "cta_text": "카카오 쇼핑하기·쿠팡·스마트스토어 공식 안내 유도 문구 (무료샘플 언급 금지)"
+  "cta_text": "카카오톡 쇼핑하기·쿠팡·G마켓 공식 안내 유도 문구 (무료샘플 언급 금지)"
 }}
 """
         response = self.openai_client.chat.completions.create(
@@ -338,8 +452,10 @@ class ParvogelContentEnricher:
         import requests
         prompt = (
             f"당신은 (주)한국아그로 파보겔(정식등록 보조사료, 반려동물 응급 상비겔) 카피라이터입니다. "
-            f"날짜 {today_date}({iso_week}주차), 강조 각도 '{weekly_angle}', 오늘 테마 '{theme.get('headline_core')}'에 대해 "
+            f"날짜 {today_date}({iso_week}주차), 강조 각도 '{weekly_angle}', 오늘 테마 '{theme.get('headline_core')}', "
+            f"오늘의 사건·경과 훅 '{theme.get('docu_hook') or theme.get('headline_core')}'에 대해 "
             f"JSON 6키(headline, subheadline, pain_point, clinical_solution, video_highlight, cta_text)를 작성하세요. "
+            f"headline은 제품명 나열형('상비템 파보겔')이 아닌 구체적 시간 + 위기 상황 + 반전 회복 결과의 사건·경과 중심으로 쓰세요. "
             f"clinical_solution에 1-deoxinojirimycin 및 특허 2011B0042620.8을 반드시 포함하고, "
             f"상비약/정식허가/몬스멕타/송아지/무료샘플/펫샵/브리더 단어는 절대 금지하며 응급 상비겔을 사용하세요. "
             f"완치·치료·처방·특효·기적·수액 없이·단독 급여만으로 표현도 금지하고 임상 사례는 '관찰 사례'로만 서술하세요."
@@ -364,9 +480,9 @@ class ParvogelContentEnricher:
         l1 = theme.get("headline_line1", "설사·혈변으로 밥 못 먹고 쓰러졌던 아이")
         l2 = theme.get("headline_line2", "단 3일 만에 밥그릇 싹싹 비워내고")
         l3 = theme.get("headline_line3", "다시 건강하게 네 발로 서서 꼬리 칩니다")
-        prefix = self.WEEKLY_HOOK_PREFIXES[iso_week % len(self.WEEKLY_HOOK_PREFIXES)]
         base_core = theme.get("headline_core", f"{l1}, {l2} {l3}")
-        varied_headline = f"{prefix} {base_core}"[:85]
+        docu_hook = theme.get("docu_hook") or base_core
+        varied_headline = docu_hook[:85]
 
         if theme_id == "bird_parrot_special":
             return self._sanitize_narrative({

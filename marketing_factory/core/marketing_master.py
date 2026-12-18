@@ -2,10 +2,12 @@
 """
 Marketing Master — 파보겔(Parvogel) 순수 B2C 멀티채널 마케팅 자동화 총괄 오케스트레이터
 - KST(Asia/Seoul) 기준 매일 1회 자동 실행 (GitHub Actions 단일 운영)
-- 요일별·ISO 주차별 비중복 숏폼 자동 제작:
-  · 월요일: 170회 검증 리얼 임상 28초 다큐(주차별 훅 변주) + 1초 펌프 가이드
-  · 화/목/금/토/일: 노마드크리스형 랭킹 TOP 5 (ISO 주차 구간 시프트로 매주 다른 컷) + 실사/펌프 쇼츠
-  · 수요일: 반려조 '꼬미' 실제 전·후 24시간 배변 회복 사진 실증 쇼츠 + 조류 랭킹 TOP 5
+- 요일별·ISO 주차별 비중복 숏폼 자동 제작 — 리얼 임상 스토리텔링 다큐(real_clinical_docu) 주력:
+  · 매일 구체적 시간 + 위기 상황 + 반전 회복 결과 훅 + 4비트 회복 아크
+    (crisis/seizure·lethargy → standing → eating → 마지막 3~4초 bottle_front.png 고정댓글 CTA)
+  · 수요일은 반려조 '꼬미' gomi_parrot_proof 전·후 사진 증거 비트 포함
+  · 워크플로 기본값 auto_mix에서도 story_docu 트랙이 매일 적용(리뷰 후크는 명시 시에만)
+  · 랭킹/펌프 가이드 포맷은 레거시로 내리고, 보조 트랙으로만 필요 시 생성
 - 엄격한 브랜드 분리 & 정책 가드 (타 브랜드/축산/B2B 무료샘플/상비약 원천 차단)
 - 배포 실패 시 Discord 알림 + 엄격 종료코드(False Green 차단)
 """
@@ -112,6 +114,34 @@ class ParvogelMarketingMaster:
         "Monday": 0, "Tuesday": 1, "Wednesday": 2, "Thursday": 3,
         "Friday": 4, "Saturday": 5, "Sunday": 6,
     }
+    STORY_DOCU_TRACK = "story_docu"
+
+    @staticmethod
+    def resolve_active_track(raw_track: Optional[str], active_day: str, review_days_env: str = "") -> str:
+        """트랙 라우팅 — 워크플로 기본값 auto_mix에서도 스토리텔링 다큐를 주력으로 쓴다.
+
+        - auto_mix: REVIEW_HOOK_DAYS를 명시적으로 켜지 않는 한 매일 story_docu
+        - review_hook: 요청 시에만(명시 --track review_hook 또는 REVIEW_HOOK_DAYS 해당 요일)
+        - real_clinical_docu / docu → story_docu 로 정규화
+        """
+        rt = (raw_track or "standard").strip().lower()
+        if rt == "auto_mix":
+            review_days = {d.strip().lower() for d in (review_days_env or "").split(",") if d.strip()}
+            if active_day and active_day.lower() in review_days:
+                return "review_hook"
+            return ParvogelMarketingMaster.STORY_DOCU_TRACK
+        if rt in ("story_docu", "real_clinical_docu", "docu", "docu_story"):
+            return ParvogelMarketingMaster.STORY_DOCU_TRACK
+        return rt
+
+    @staticmethod
+    def is_story_docu_track(active_track: str, narrative: Dict[str, Any]) -> bool:
+        if (active_track or "").lower() == ParvogelMarketingMaster.STORY_DOCU_TRACK:
+            return True
+        return (
+            str(narrative.get("youtube_format", "")).lower() == "real_clinical_docu"
+            or str(narrative.get("reels_format", "")).lower() == "real_clinical_docu"
+        )
 
     def __init__(self):
         self.enricher = ParvogelContentEnricher()
@@ -489,12 +519,8 @@ class ParvogelMarketingMaster:
         iso_week = start_time.isocalendar()[1]
         active_day = target_day or start_time.strftime("%A")
         raw_track = (track or os.getenv("MARKETING_TRACK", "standard")).strip().lower()
-        review_days_env = os.getenv("REVIEW_HOOK_DAYS", "Tuesday,Friday")
-        review_days = {d.strip().lower() for d in review_days_env.split(",") if d.strip()}
-        if raw_track == "auto_mix":
-            active_track = "review_hook" if active_day.lower() in review_days else "standard"
-        else:
-            active_track = raw_track
+        review_days_env = os.getenv("REVIEW_HOOK_DAYS", "")
+        active_track = self.resolve_active_track(raw_track, active_day, review_days_env)
 
         if not force and not target_day and not dry_run and self._is_duplicate_today(date_str):
             print(f"⏭️  Duplicate run blocked: {date_str} already completed successfully. Use --force to override.")
@@ -509,7 +535,7 @@ class ParvogelMarketingMaster:
         narrative = self.enricher.generate_narrative(target_day)
         print(f"✓ Theme  : {narrative.get('headline')}")
         print(f"✓ Source : {narrative.get('source')}")
-        print(f"✓ Format : YouTube={narrative.get('youtube_format', 'ranking')} | Reels={narrative.get('reels_format', 'daily_shorts')}")
+        print(f"✓ Format : YouTube={narrative.get('youtube_format', 'real_clinical_docu')} | Reels={narrative.get('reels_format', 'real_clinical_docu')}")
 
         # 2. 전 채널 포맷팅 + 브랜드/정책 가드 검증
         print("\n[STEP 2/5] Formatting content & verifying Brand/Policy Guard...")
@@ -521,20 +547,48 @@ class ParvogelMarketingMaster:
         # 3. 요일별·주차별 맞춤형 비중복 숏폼 렌더링
         print("\n[STEP 3/5] Rendering day-specific non-duplicate 9:16 Shorts...")
         target_video = narrative.get("video_file", "parvogel_real_clinical_28s_landing.mp4")
-        yt_format = narrative.get("youtube_format", "ranking")
-        reels_format = narrative.get("reels_format", "daily_shorts")
+        yt_format = narrative.get("youtube_format", "real_clinical_docu")
+        reels_format = narrative.get("reels_format", "real_clinical_docu")
+        story_docu_active = self.is_story_docu_track(active_track, narrative)
         ranking_idx = narrative.get("ranking_day_index")
         if ranking_idx is None:
             ranking_idx = self.DAY_TO_INDEX.get(active_day, start_time.weekday())
 
-        top_title = narrative.get("headline", "우리 집 펫 구급함 1순위 파보겔")[:26]
-        rendered_video = self.video_maker.generate_daily_shorts(
-            video_filename=target_video,
-            top_title=top_title,
-            bottom_sub="주사기 없이 1초 펌프 급여 | 응급 상비겔 파보겔",
-            date_tag=date_tag,
-            iso_week=iso_week,
-        )
+        # 제목·후킹은 제품명 나열이 아닌 사건·경과 중심 훅을 그대로 사용한다
+        top_title = narrative.get("docu_hook") or narrative.get("headline", "우리 집 펫 구급함 1순위 파보겔")
+        docu_captions = narrative.get("docu_captions") if isinstance(narrative.get("docu_captions"), dict) else None
+        if story_docu_active and docu_captions:
+            bottom_sub = str(docu_captions.get("endcard") or "고정댓글에서 공식 구매처 확인")
+            rendered_video = self.video_maker.generate_daily_shorts(
+                video_filename=target_video,
+                top_title=top_title,
+                bottom_sub=bottom_sub,
+                date_tag=date_tag,
+                iso_week=iso_week,
+                docu_format=True,
+                day_name=active_day,
+                docu_captions=docu_captions,
+                docu_badge=narrative.get("docu_badge"),
+            )
+        elif story_docu_active:
+            rendered_video = self.video_maker.generate_daily_shorts(
+                video_filename=target_video,
+                top_title=top_title,
+                bottom_sub="주사기 없이 1초 펌프 급여 | 응급 상비겔 파보겔",
+                date_tag=date_tag,
+                iso_week=iso_week,
+                docu_format=True,
+                day_name=active_day,
+                docu_badge=narrative.get("docu_badge"),
+            )
+        else:
+            rendered_video = self.video_maker.generate_daily_shorts(
+                video_filename=target_video,
+                top_title=top_title,
+                bottom_sub="주사기 없이 1초 펌프 급여 | 응급 상비겔 파보겔",
+                date_tag=date_tag,
+                iso_week=iso_week,
+            )
         if rendered_video:
             print(f"✓ Rendered primary/daily video : {os.path.basename(rendered_video)}")
         else:
@@ -806,6 +860,9 @@ class ParvogelMarketingMaster:
             "day": active_day,
             "iso_week": iso_week,
             "mode": "DRY_RUN" if dry_run else "LIVE",
+            "active_track": active_track,
+            "story_docu": story_docu_active,
+            "docu_hook": narrative.get("docu_hook"),
             "theme": narrative.get("headline"),
             "video_file": target_video,
             "youtube_video_used": os.path.basename(yt_selected) if yt_selected else None,
@@ -1049,7 +1106,7 @@ if __name__ == "__main__":
     parser.add_argument("--force", "-f", action="store_true", help="Override duplicate today guard")
     parser.add_argument("--dry-run", action="store_true", help="Run without live external API posts")
     parser.add_argument("--strict-youtube", action="store_true", help="Exit 1 if YouTube Shorts publish fails")
-    parser.add_argument("--track", default=None, help="Pipeline track: standard | review_hook")
+    parser.add_argument("--track", default=None, help="Pipeline track: auto_mix | story_docu | review_hook | standard (auto_mix=매일 리얼 임상 스토리텔링 다큐 주력)")
     parser.add_argument("--reviews-file", default=None, help="Reviews file path (.json/.csv/.txt) for review_hook track")
     parser.add_argument("--hook-pattern", default="auto", help="auto | empathy_question | review_metric | contrast_crisis")
     parser.add_argument("--publish-at", default=None, help="Optional ISO-8601 publishAt schedule for YouTube Shorts")
