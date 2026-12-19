@@ -422,7 +422,8 @@
     "phoneInvalidAlert": "İletişim numarası 010-1234-5678 formatında 10-11 haneli rakam (01 ile başlamalı) olarak girin.",
     "phoneTitle": "010-1234-5678 formatı",
     "qtyInvalidAlert": "Miktar 1-100 arasında bir tam sayı olarak girin.",
-    "recipientName": "Alıcının adı"
+    "recipientName": "Alıcının adı",
+    "subtitlePaused": "Kakao Shopping, Coupang Rocket Delivery veya Gmarket Official üzerinden kolayca sipariş verebilir ya da doğrudan banka havalesiyle sipariş oluşturabilirsiniz."
   },
   "footer": {
     "desc": "Tüm hayvanların neonatal ishal bakımında yeni standart. Ultra ince montmorillonit ile hayatta kalmayı koruyun.",
@@ -690,7 +691,7 @@
     "point1": "1-second stress-free oral pump without needles or syringes",
     "point2": "Physical mucosal barrier coating + pathogen adsorption & expulsion",
     "point3": "Miraculous revival of appetite in previously fasting patients",
-    "smartstore_btn": "🟢 Buy on Naver SmartStore (Petschury)",
+    "smartstore_btn": "🟢 Buy on Naver SmartStore",
     "coupang_btn": "🚀 Buy on Coupang Rocket Delivery",
     "video_badge": "Unedited Clinical Direct Footage",
     "archive_heading": "📹 7-Day Real Clinical Timeline: 6-Stage Video Archive",
@@ -750,7 +751,8 @@
     "moreMallsLink": "Toss · Gmarket · Auction · 11st resmi mağazaları görüntüle",
     "headerBuyCta": "Resmi mağazadan hemen satın al",
     "headerBuyBadge": "Kakao·Coupang·Naver",
-    "kakaoDirectCta": "Kakao Alışveriş hemen satın al"
+    "kakaoDirectCta": "Kakao Alışveriş hemen satın al",
+    "naverPausedNotice": "※ Naver Smart Store'un 15 Ocak 2027 tarihinde yeni bir adla yeniden açılması planlanıyor. O zamana kadar Coupang, Gmarket veya TalkStore (Kakao Shopping) üzerinden sipariş verebilirsiniz."
   },
   "videoSection": {
     "badge": "Hanam Sevgili Hayvan Hastanesi'nde gerçek muayene odası 28 saniye kaydı",
@@ -786,7 +788,7 @@
     "a6": "**Evet, küçük yapılı evcil hayvanlara da verilebilir.**\n\n- **Papağan/evcil kuş:** Gagalarının ucuna **1-2 damla (0.1-0.2ml)** hafifçe sürün veya mama/su ile az miktarda seyreltin\n- **Hamster/gine pig/yarasa:** Ağız kenarına **bir nohut tanesi kadar** hafif sürerek kendi kendine yemesini teşvik edin\n- **Sürüngenler gibi özel hayvanlar:** Mama veya suya az miktarda karıştırarak verin\n\nVücutta emilim oranı %0 olan fiziksel kaplama ve adsorpsiyon prensibi sayesinde küçük hayvanlar için karaciğer ve böbrek yükü düşüktür.",
     "a7": "**Ağırlığa göre günlük önerilen miktar (1 pompa = yaklaşık 1ml):**\n\n| Hedef / Ağırlık | Günlük Toplam Miktar | Verim Sıklığı | Verim İpuçları |\n|------|----------|-----------|-----|\n| 1-3kg (çok küçük) | 1-2ml | Günde 1-2 kez | Ağız kenarına veya ön ayaklarına hafifçe |\n| 3-5kg (küçük) | 2-4ml | Günde 2 kez | Sabah ve akşam 1 pompa |\n| 5-15kg (orta) | 4-8ml | Günde 2-4 kez | Ağırlık başına 5kg'da 2-4ml |\n| 15kg+ (büyük) | 8-12ml | Günde 3-4 kez | Bölerek verin |\n| Kedi (tüm yaşlar) | 1-2ml | Günde 1-2 kez | Diş etlerine veya ön ayaklarına |\n| Papağan/küçük kuş | 0.1-0.3ml | Günde 2-3 kez | Gagalarının ucuna 1-2 damla |\n\n**Yoğun bakımda:** 2-4 saat aralıklarla 1-2 pompa bölerek verin (şiddetli semptomlarda veteriner muayenesi ile birlikte)\n**Normal bağırsak bakımı:** Günde 1-2 kez 1 pompa",
     "a8": "**Etki mekanizmaları tamamen farklıdır.**\n\n| Kategori | Normal kimyasal antidiarrheal | ParvoGel (tamamlayıcı besin) |\n|------|------------------|--------|\n| **Etki şekli** | Bağırsak hareketlerini **zorla baskılar** | Bağırsak mukozasını **kaplama + zararlı maddelerin atılmasına yardımcı** |\n| **Bağırsak toksinleri** | Bağırsakta **kalma riski** | Dışkı ile birlikte **atılmasına yardımcı** |\n| **Metabolik yük** | Karaciğer ve böbrek metabolizması **yüklenebilir** | Vücutta emilim **%0 (yük düşük)** |\n| **Verim kolaylığı** | Enjeksiyonla zorla verme stresi | 1 saniye pompa, **kendi kendine yeme teşviki** |\n| **Uygulama alanı** | Genç bireyler ve yaşlılar için dikkatli olunması gerekir | **Tüm yaş evcil hayvanlar için güvenli verim** |\n\nParvoGel, bağırsak hareketlerini zorla durdurmadan bağırsak mukozasını korumaya ve zararlı maddelerin fiziksel olarak atılmasına yardımcı olan bir tamamlayıcı besindir.",
-    "a9": "**Hankook Agro resmi çevrimiçi satış noktalarından orijinal ürün satın alabilirsiniz:**\n\n1. **Kakao ile alışveriş yapın** (KakaoPay ile kolay ödeme)\n2. **Naver Smart Store** (NaverPay ile puan kazanma)\n3. **Coupang roket teslimat** (hızlı ertesi gün teslimat)\n\nDiğerleri Gmarket, Auction, 11st, Toss Shopping'de de resmi olarak bulunmaktadır.\n\n**Dikkat:** Resmi olmayan satıcılar veya ikinci el ürünler orijinallik ve saklama koşullarını garanti edemediğinden, lütfen resmi satış noktalarını kullanın.\n\nMüşteri hizmetleri telefon numarası: **02-6949-5708** (Hankook Agro · KakaoTalk resmi kanal 1:1 danışma imkanı)",
+    "a9": "**Hankook Agro resmi çevrimiçi satış noktalarından orijinal ürün satın alabilirsiniz:**\n\n1. **Kakao ile alışveriş yapın** (KakaoPay ile kolay ödeme)\n2. **Coupang roket teslimat** (hızlı ertesi gün teslimat)\n\nDiğerleri Gmarket, Auction, 11st, Toss Shopping'de de resmi olarak bulunmaktadır.\n\n\nNaver Smart Store'un 15 Ocak 2027 tarihinde yeni bir adla yeniden açılması planlanıyor. O zamana kadar Coupang, Gmarket veya TalkStore (Kakao Shopping) üzerinden sipariş verebilirsiniz.\n\n**Dikkat:** Resmi olmayan satıcılar veya ikinci el ürünler orijinallik ve saklama koşullarını garanti edemediğinden, lütfen resmi satış noktalarını kullanın.\n\nMüşteri hizmetleri telefon numarası: **02-6949-5708** (Hankook Agro · KakaoTalk resmi kanal 1:1 danışma imkanı)",
     "badges": {
       "birds": "Kuşlar/Küçük hayvanlar",
       "buy": "Satın alma bilgisi",

@@ -58,7 +58,7 @@ class ReviewShortsGenerator:
             "display_name": "파보겔 (ParvoGel)",
             "official_url": STORE_LINKS["site"],
             # 채널 링크는 channels_config.json 단일 소스에서만 온다 (하드코딩 금지)
-            "smartstore_url": STORE_LINKS["smartstore"],
+            "smartstore_url": STORE_LINKS.get("smartstore", ""),
             "coupang_url": STORE_LINKS["coupang"],
             "kakao_store_url": STORE_LINKS["kakao"],
             "gmarket_url": STORE_LINKS["gmarket"],

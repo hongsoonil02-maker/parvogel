@@ -186,7 +186,7 @@ class BlueskyAdapter(BaseMarketingAdapter):
 
         # 2. 포스트 본문 생성
         links = content_data.get("links", {})
-        smartstore = links.get("smartstore", "https://smartstore.naver.com/petschury/products/13718496355")
+        coupang = links.get("coupang", "https://www.coupang.com/vp/products/9690739565")
         if content_data.get("bluesky_text"):
             post_text = content_data["bluesky_text"][:300]
         else:
@@ -196,8 +196,8 @@ class BlueskyAdapter(BaseMarketingAdapter):
 - 1-deoxinojirimycin 특허 성분 & 장 점막 코팅
 - 3일 만에 그릇까지 싹싹 핥아먹는 기적의 식욕 회복!
 
-🛒 스마트스토어/쿠팡 정식 입점:
-{smartstore}"""[:300]
+🛒 쿠팡/G마켓 정식 입점:
+{coupang}"""[:300]
 
         now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z")
         post_record = {

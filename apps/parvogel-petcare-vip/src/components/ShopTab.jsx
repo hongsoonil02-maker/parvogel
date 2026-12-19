@@ -38,6 +38,9 @@ export default function ShopTab() {
             </div>
           </a>
         ))}
+        <p className="px-1 pt-1 text-[11px] leading-relaxed text-slate-500">
+          ※ 네이버 스마트스토어는 2027년 1월 15일 새 이름으로 재오픈 예정입니다.
+        </p>
       </section>
 
       <section className="mint-card rounded-3xl p-4 text-xs text-slate-600">

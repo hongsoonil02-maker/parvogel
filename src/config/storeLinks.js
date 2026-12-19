@@ -1,8 +1,10 @@
 // 온라인 판매 채널 링크
 // ⚠️ 상품 페이지 주소가 바뀌면 아래 productUrl만 교체하면 전체 사이트에 반영됩니다.
-// ⏸️ 네이버 스마트스토어 자동 휴지 일정 (신젠 -> 아그로웰니스 사업자 전환 약 1개월)
-//    2026-12-14 00:00 KST(월요일)부터 자동 휴지 처리됩니다.
-//    아그로웰니스 전환 완료 후 NAVER_PAUSE_START_KST = null 로 변경하고 naver.productUrl을 교체하세요.
+// ⏸️ 네이버 스마트스토어 휴지 일정
+//    기존 스토어(smartstore.naver.com/petschury)는 2026-12-14 00:00 KST에 폐쇄됐고,
+//    2027-01-15 새 이름으로 재오픈 예정입니다.
+//    새 스토어 주소가 확인되기 전까지는 링크를 비워 두고, 재오픈 주소가 확정되면
+//    naver.productUrl을 채운 뒤 NAVER_PAUSE_START_KST = null 로 변경하세요.
 export const NAVER_PAUSE_START_KST = '2026-12-14T00:00:00+09:00';
 export const isNaverStorePaused = () =>
     Boolean(NAVER_PAUSE_START_KST) && Date.now() >= Date.parse(NAVER_PAUSE_START_KST);
@@ -15,7 +17,8 @@ export const STORE_LINKS = {
     },
     naver: {
         id: 'smartstore',
-        productUrl: 'https://smartstore.naver.com/petschury/products/13718496355',
+        // 구 petschury 스토어 URL은 폐기됨 — 2027-01-15 새 스토어 재오픈 시 새 주소를 입력
+        productUrl: '',
         fallbackUrl: 'https://shopping.naver.com',
     },
     gmarket: {

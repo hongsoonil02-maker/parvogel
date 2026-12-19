@@ -354,7 +354,7 @@ class ParvogelContentGenerator:
                         "screen_text": "👉 고정댓글에서 온라인동물병원 원문 & 파보겔 확인",
                     },
                 ],
-                "pinned_comment": "🔬 하남 사랑동물병원 김동준 원장 온라인동물병원 실제 후기(#46187): https://cafe.naver.com/onlinevet/46187\n🛒 가정용 상비약 파보겔 공식 스토어: https://smartstore.naver.com/petschury/products/13718496355",
+                "pinned_comment": "🔬 하남 사랑동물병원 김동준 원장 온라인동물병원 실제 후기(#46187): https://cafe.naver.com/onlinevet/46187\n🛒 가정용 상비약 파보겔 공식 스토어: https://item.gmarket.co.kr/Item?goodscode=4876751217",
             }
 
         elif tid == "acute_diarrhea_contraindication":
@@ -392,7 +392,7 @@ class ParvogelContentGenerator:
                         "screen_text": "👉 고정댓글에서 급성 설사 응급 매뉴얼 확인",
                     },
                 ],
-                "pinned_comment": "🚨 사람 지사제 오남용 주의! 수의사가 권장하는 물리적 점막 보호제 파보겔\n공식 다큐 & 가이드: https://parvogel.kr\n스마트스토어: https://smartstore.naver.com/petschury/products/13718496355",
+                "pinned_comment": "🚨 사람 지사제 오남용 주의! 수의사가 권장하는 물리적 점막 보호제 파보겔\n공식 다큐 & 가이드: https://parvogel.kr\nG마켓 공식몰: https://item.gmarket.co.kr/Item?goodscode=4876751217",
             }
 
         elif tid == "parvo_mucosa_goldentime":
@@ -430,7 +430,7 @@ class ParvogelContentGenerator:
                         "screen_text": "🎥 고정댓글 링크에서 7일 완치 다큐 전체 보기",
                     },
                 ],
-                "pinned_comment": "🎬 [실화 다큐] 수액 바늘도 안 들어가던 55일령 푸들의 7일 파보 완치 기록!\n전체 영상 보기: https://parvogel.kr\n가정·켄넬 상비약 파보겔: https://smartstore.naver.com/petschury/products/13718496355",
+                "pinned_comment": "🎬 [실화 다큐] 수액 바늘도 안 들어가던 55일령 푸들의 7일 파보 완치 기록!\n전체 영상 보기: https://parvogel.kr\n가정·켄넬 상비약 파보겔: https://item.gmarket.co.kr/Item?goodscode=4876751217",
             }
 
         else:  # kennel_group_gut_protocol
@@ -468,7 +468,7 @@ class ParvogelContentGenerator:
                         "screen_text": "👉 고정댓글에서 켄넬·가정 장 관리 프로토콜 확인",
                     },
                 ],
-                "pinned_comment": "🏢 전국 전문 켄넬 & 동물병원이 선택한 장 점막 보호 표준 프로토콜!\n공식 홈페이지: https://parvogel.kr\n공식 스토어: https://smartstore.naver.com/petschury/products/13718496355",
+                "pinned_comment": "🏢 전국 전문 켄넬 & 동물병원이 선택한 장 점막 보호 표준 프로토콜!\n공식 홈페이지: https://parvogel.kr\nG마켓 공식몰: https://item.gmarket.co.kr/Item?goodscode=4876751217",
             }
 
     def _build_blog_article(self, topic):

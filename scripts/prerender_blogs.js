@@ -246,7 +246,7 @@ function buildHomeStaticBody(ko, posts) {
     .join('');
 
   const naverNotice = naverPaused
-    ? `<p style="margin:1rem 0; padding:0.9rem 1.1rem; background:#fff7ed; border:1px solid #fdba74; border-radius:0.75rem; color:#7c2d12; font-weight:600;">⏸️ 네이버 스마트스토어는 사업자 전환(신젠 → 아그로웰니스) 준비로 2026년 12월 14일부터 <strong>일시 휴지</strong> 중입니다. 재개 일정이 확정되면 이 페이지에서 안내드립니다. 그동안은 쿠팡 로켓배송 · G마켓 공식몰 · 톡스토어 · 토스쇼핑에서 정품을 구매하실 수 있습니다.</p>`
+    ? `<p style="margin:1rem 0; padding:0.9rem 1.1rem; background:#fff7ed; border:1px solid #fdba74; border-radius:0.75rem; color:#7c2d12; font-weight:600;">⏸️ 네이버 스마트스토어는 <strong>2027년 1월 15일 새 이름으로 재오픈 예정</strong>입니다. 현재는 쿠팡 로켓배송 · G마켓 공식몰 · 톡스토어(카카오쇼핑) · 토스쇼핑에서 정품을 구매하실 수 있습니다.</p>`
     : `<p style="margin:1rem 0; color:#334155;">네이버 스마트스토어에서도 정품을 구매하실 수 있습니다. <a href="${escapeHtml(getStoreUrl('naver'))}" target="_blank" rel="noopener noreferrer" style="color:#0284c7; font-weight:600;">네이버 스마트스토어 바로가기</a></p>`;
 
   const faqHtml = faqItems

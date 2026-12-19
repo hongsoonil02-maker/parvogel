@@ -65,7 +65,8 @@ class TestViralShortformEngine(unittest.TestCase):
         self.assertIsNotNone(res)
         self.assertEqual(res["matched_keyword"], "파보")
         self.assertIn("https://parvogel.kr/guidebook-puppy", res["dm_sent"])
-        self.assertIn("smartstore.naver.com", res["dm_sent"])
+        self.assertIn("gmarket.co.kr", res["dm_sent"])
+        self.assertNotIn("smartstore.naver.com", res["dm_sent"])
 
     def test_outsource_dispatcher(self):
         from core.outsource_dispatcher import OutsourceDispatcher

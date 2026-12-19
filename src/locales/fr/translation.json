@@ -422,7 +422,8 @@
     "phoneInvalidAlert": "Veuillez entrer un numéro de contact de 10 à 11 chiffres au format 010-1234-5678 (commençant par 01).",
     "phoneTitle": "Format 010-1234-5678",
     "qtyInvalidAlert": "Veuillez entrer une quantité entière entre 1 et 100.",
-    "recipientName": "Nom du destinataire"
+    "recipientName": "Nom du destinataire",
+    "subtitlePaused": "Commandez facilement sur Kakao Shopping, Coupang Rocket Delivery ou Gmarket Official, ou passez une commande directe par virement bancaire."
   },
   "footer": {
     "desc": "Nouvelle norme pour la prise en charge de la diarrhée néonatale de tout le bétail. Protégeant la survie avec la montmorillonite ultra-fine.",
@@ -690,7 +691,7 @@
     "point1": "1-second stress-free oral pump without needles or syringes",
     "point2": "Physical mucosal barrier coating + pathogen adsorption & expulsion",
     "point3": "Miraculous revival of appetite in previously fasting patients",
-    "smartstore_btn": "🟢 Buy on Naver SmartStore (Petschury)",
+    "smartstore_btn": "🟢 Buy on Naver SmartStore",
     "coupang_btn": "🚀 Buy on Coupang Rocket Delivery",
     "video_badge": "Unedited Clinical Direct Footage",
     "archive_heading": "📹 7-Day Real Clinical Timeline: 6-Stage Video Archive",
@@ -750,7 +751,8 @@
     "moreMallsLink": "Toss · Gmarket · Auction · 11st Voir tous les sites officiels",
     "headerBuyCta": "Achat immédiat sur le site officiel",
     "headerBuyBadge": "Kakao·Coupang·Naver",
-    "kakaoDirectCta": "Achat direct sur Kakao Shopping"
+    "kakaoDirectCta": "Achat direct sur Kakao Shopping",
+    "naverPausedNotice": "※ Naver Smart Store rouvrira le 15 janvier 2027 sous un nouveau nom. En attendant, commandez sur Coupang, Gmarket ou TalkStore (Kakao Shopping)."
   },
   "videoSection": {
     "badge": "Enregistrement de 28 secondes dans la vraie salle de consultation de la clinique vétérinaire de Hanam",
@@ -786,7 +788,7 @@
     "a6": "**Oui, il peut être administré aux animaux de petite taille.**\n\n- **Oiseaux/animaux de compagnie :** Appliquez juste **1 à 2 gouttes (0.1~0.2ml)** sur le bout du bec ou diluez dans de la nourriture ou de l'eau.\n- **Hamsters/cochons d'Inde/hérissons :** Appliquez juste **une petite quantité** sur le coin de la bouche pour inciter à la consommation.\n- **Reptiles et autres animaux spéciaux :** Mélangez une petite quantité dans la nourriture ou l'eau.\n\nAvec un taux d'absorption de 0%, le principe de revêtement et d'adsorption physique est peu contraignant pour les petits animaux.",
     "a7": "**Dose quotidienne recommandée par poids (1 pompe = environ 1ml) :**\n\n| Cible / Poids | Total quotidien | Fréquence d'administration | Conseils d'administration |\n|------|----------|-----------|-----|\n| 1~3kg (très petit) | 1~2ml | 1~2 fois par jour | Légèrement sur le coin de la bouche ou sur la patte avant |\n| 3~5kg (petit) | 2~4ml | 2 fois par jour | 1 pompe le matin et le soir |\n| 5~15kg (moyen) | 4~8ml | 2~4 fois par jour | 2~4ml pour chaque 5kg de poids |\n| 15kg+ (grand) | 8~12ml | 3~4 fois par jour | À administrer en plusieurs fois |\n| Chat (tous âges) | 1~2ml | 1~2 fois par jour | Sur les gencives ou la patte avant |\n| Oiseaux/animaux de petite taille | 0.1~0.3ml | 2~3 fois par jour | 1 à 2 gouttes sur le bout du bec |\n\n**En cas de soins intensifs :** Administrez 1 à 2 pompes toutes les 2 à 4 heures (en cas de symptômes graves, consultez un vétérinaire).\n**Soins intestinaux normaux :** 1 pompe 1 à 2 fois par jour.",
     "a8": "**Le principe d'action est complètement différent.**\n\n| Catégorie | Médicaments chimiques ordinaires | ParvoGel (complément alimentaire) |\n|------|------------------|--------|\n| **Mode d'action** | **Inhibition forcée** de la motilité intestinale | **Revêtement de la muqueuse intestinale + adsorption et élimination des substances nocives** |\n| **Toxines intestinales** | Risque de **rétention dans l'intestin** | Aide à **l'élimination avec les selles** |\n| **Charge métabolique** | Risque de **charge métabolique au foie et aux reins** | **0% d'absorption (charge faible)** |\n| **Facilité d'administration** | Stress de l'administration forcée avec une seringue | 1 seconde de pompe, **incitation à la consommation spontanée** |\n| **Champ d'application** | Attention nécessaire pour les jeunes et les animaux âgés | **Administration sécurisée pour les animaux de tous âges** |\n\nParvoGel est un complément alimentaire qui aide à protéger la muqueuse intestinale et à éliminer physiquement les substances nocives sans arrêter la motilité intestinale.",
-    "a9": "**Vous pouvez acheter des produits authentiques auprès des revendeurs en ligne officiels de Hankook Agro :**\n\n1. **Acheter sur Kakao** (paiement facile KakaoPay)\n2. **Naver Smart Store** (accumulation de points NaverPay)\n3. **Livraison rapide Coupang** (livraison le lendemain)\n\nIl est également disponible sur Gmarket, Auction, 11st, et Toss Shopping.\n\n**Attention :** Les produits des vendeurs non officiels ou d'occasion ne garantissent pas l'authenticité et l'état de conservation, donc veuillez utiliser uniquement les magasins officiels.\n\nNuméro de téléphone du service client : **02-6949-5708** (Hankook Agro · Consultation 1:1 via le canal officiel KakaoTalk possible)",
+    "a9": "**Vous pouvez acheter des produits authentiques auprès des revendeurs en ligne officiels de Hankook Agro :**\n\n1. **Acheter sur Kakao** (paiement facile KakaoPay)\n2. **Livraison rapide Coupang** (livraison le lendemain)\n\nIl est également disponible sur Gmarket, Auction, 11st, et Toss Shopping.\n\n\nNaver Smart Store rouvrira le 15 janvier 2027 sous un nouveau nom. En attendant, commandez sur Coupang, Gmarket ou TalkStore (Kakao Shopping).\n\n**Attention :** Les produits des vendeurs non officiels ou d'occasion ne garantissent pas l'authenticité et l'état de conservation, donc veuillez utiliser uniquement les magasins officiels.\n\nNuméro de téléphone du service client : **02-6949-5708** (Hankook Agro · Consultation 1:1 via le canal officiel KakaoTalk possible)",
     "badges": {
       "birds": "Oiseaux/animaux de petite taille",
       "buy": "Informations d'achat",

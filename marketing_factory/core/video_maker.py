@@ -522,7 +522,7 @@ class ParvogelVideoMaker:
                 "drawbox=x=80:y=1636:w=920:h=68:color=0x059669@0.95:t=fill,"
                 f"drawtext=fontfile='{safe_font}':text='바늘·주사기 스트레스 ZERO! 1초 펌프 급여':fontcolor=white:fontsize=31:x=(w-text_w)/2:y=1654,"
                 f"drawtext=fontfile='{safe_font}':text='{safe_bottom}':fontcolor=0xE2E8F0:fontsize=26:x=(w-text_w)/2:y=1736,"
-                f"drawtext=fontfile='{safe_font}':text='카카오쇼핑 · 쿠팡 · 스마트스토어 공식 파보겔':fontcolor=white:fontsize=24:x=(w-text_w)/2:y=1796"
+                f"drawtext=fontfile='{safe_font}':text='카카오쇼핑 · 쿠팡 · G마켓 공식 파보겔':fontcolor=white:fontsize=24:x=(w-text_w)/2:y=1796"
             )
         else:
             filter_complex = (
@@ -629,7 +629,7 @@ class ParvogelVideoMaker:
                 os.path.join(self.gomi_dir, "gomi_after_close.jpg"),
                 "우리 집 펫 구급함 1순위",
                 "강아지·고양이·반려조 응급 상비겔 파보겔",
-                "실온 18개월 보관 가능한 응급 상비겔 파보겔, 카카오쇼핑과 스마트스토어에서 확인하세요.",
+                "실온 18개월 보관 가능한 응급 상비겔 파보겔, 카카오쇼핑과 G마켓에서 확인하세요.",
             ),
         ]
         available = [s for s in slides if os.path.exists(s[0])]

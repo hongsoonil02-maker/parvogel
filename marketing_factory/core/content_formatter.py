@@ -73,7 +73,7 @@ class ParvogelContentFormatter:
 
         self.landing_base = self.config.get("site_landing_url", "https://parvogel.kr/")
         self.kakao_store_base = self.config.get("kakao_store_url", "https://store.kakao.com/agrowellness/products/800840808")
-        self.smartstore_base = self.config.get("smartstore_url", "https://smartstore.naver.com/petschury/products/13718496355")
+        self.smartstore_base = self.config.get("smartstore_url", "")
         self.coupang_base = self.config.get("coupang_url", "https://www.coupang.com/vp/products/9690739565?itemId=28983118193&vendorItemId=95912261090")
         self.gmarket_base = self.config.get("gmarket_url", "https://item.gmarket.co.kr/Item?goodscode=4876751217")
         self.auction_base = self.config.get("auction_url", "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F684977056")
@@ -159,7 +159,7 @@ class ParvogelContentFormatter:
             "elevenst": self.elevenst_base,
             "toss": self.toss_base,
         }
-        if not self.is_naver_store_paused():
+        if not self.is_naver_store_paused() and self.smartstore_base:
             links["smartstore"] = _append(self.smartstore_base)
         return links
 
@@ -647,7 +647,7 @@ if __name__ == "__main__":
         "pain_point": "급성 장염과 탈진으로 쓰러진 아기 강아지, 가루약을 억지로 먹이다 거품을 물 때 보호자의 가슴은 무너집니다.",
         "clinical_solution": "파보겔은 1-deoxinojirimycin과 특허균주(Patent No. 2011B0042620.8) 성분이 무너진 장 점막을 즉시 코팅합니다.",
         "video_highlight": "김동준 원장님 진료실 직캠 속 주사기 없이 한 손 펌핑으로 꿀꺽 삼키는 감동의 순간.",
-        "cta_text": "카카오 쇼핑하기·네이버 스마트스토어·쿠팡 로켓배송으로 바로 준비해 두세요."
+        "cta_text": "카카오 쇼핑하기·쿠팡 로켓배송·G마켓 공식몰에서 바로 준비해 두세요."
     }
     res = formatter.format_all_channels(sample_narrative)
     print("Formatted channels:", list(res.keys()))

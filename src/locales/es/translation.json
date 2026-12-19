@@ -422,7 +422,8 @@
     "phoneInvalidAlert": "Por favor, ingrese el número de contacto en formato de 10 a 11 dígitos (comenzando con 01) como 010-1234-5678.",
     "phoneTitle": "Formato 010-1234-5678",
     "qtyInvalidAlert": "Por favor, ingrese la cantidad como un número entero entre 1 y 100.",
-    "recipientName": "Nombre del destinatario"
+    "recipientName": "Nombre del destinatario",
+    "subtitlePaused": "Puede comprar fácilmente en Kakao Shopping, Coupang Rocket Delivery o Gmarket Official, o realizar un pedido directo por transferencia bancaria."
   },
   "footer": {
     "desc": "Nuevo estándar para el cuidado de la diarrea neonatal en todo el ganado. Protegiendo la supervivencia con montmorillonita ultrafina.",
@@ -690,7 +691,7 @@
     "point1": "1-second stress-free oral pump without needles or syringes",
     "point2": "Physical mucosal barrier coating + pathogen adsorption & expulsion",
     "point3": "Miraculous revival of appetite in previously fasting patients",
-    "smartstore_btn": "🟢 Buy on Naver SmartStore (Petschury)",
+    "smartstore_btn": "🟢 Buy on Naver SmartStore",
     "coupang_btn": "🚀 Buy on Coupang Rocket Delivery",
     "video_badge": "Unedited Clinical Direct Footage",
     "archive_heading": "📹 7-Day Real Clinical Timeline: 6-Stage Video Archive",
@@ -750,7 +751,8 @@
     "moreMallsLink": "Toss · Gmarket · Subasta · Ver todas las tiendas oficiales en 11st",
     "headerBuyCta": "Compra inmediata en la tienda oficial",
     "headerBuyBadge": "Kakao·Coupang·Naver",
-    "kakaoDirectCta": "Compra directa en Kakao Shopping"
+    "kakaoDirectCta": "Compra directa en Kakao Shopping",
+    "naverPausedNotice": "※ Naver Smart Store reabrirá el 15 de enero de 2027 con un nuevo nombre. Mientras tanto, puede comprar en Coupang, Gmarket o TalkStore (Kakao Shopping)."
   },
   "videoSection": {
     "badge": "Grabación de 28 segundos en el consultorio real del Hospital Veterinario de Amor",
@@ -786,7 +788,7 @@
     "a6": "**Sí, se puede administrar a mascotas de pequeño tamaño.**\n\n- **Aves/mascotas pequeñas:** Aplique **1~2 gotas (0.1~0.2ml)** en la punta del pico o diluya en papilla o agua.\n- **Hámsteres/cuyos/erizos:** Aplique un poco del tamaño de un grano de arroz en la boca para inducir la ingesta espontánea.\n- **Reptiles y otros animales especiales:** Mezcle una pequeña cantidad en papilla o agua.\n\nLa tasa de absorción del 0% y el principio de recubrimiento y adsorción física hacen que sea de bajo riesgo para animales pequeños en hígado y riñones.",
     "a7": "**Dosis recomendada diaria según el peso (1 bomba = aproximadamente 1ml):**\n\n| Tipo / Peso | Cantidad total diaria | Frecuencia de administración | Consejos de administración |\n|------|----------|-----------|-----|\n| 1~3kg (miniatura) | 1~2ml | 1~2 veces al día | Aplicar ligeramente en la boca o en la pata delantera |\n| 3~5kg (pequeño) | 2~4ml | 2 veces al día | 1 bomba por la mañana y por la noche |\n| 5~15kg (mediano) | 4~8ml | 2~4 veces al día | 2~4ml por cada 5kg de peso |\n| 15kg+ (grande) | 8~12ml | 3~4 veces al día | Administrar en partes |\n| Gato (todas las edades) | 1~2ml | 1~2 veces al día | Aplicar en encías o patas delanteras |\n| Aves pequeñas | 0.1~0.3ml | 2~3 veces al día | 1~2 gotas en la punta del pico |\n\n**Cuidado intensivo:** Administrar 1~2 bombas cada 2~4 horas (consultar al veterinario en caso de síntomas graves)\n**Cuidado intestinal habitual:** 1 bomba 1~2 veces al día",
     "a8": "**El principio de acción es completamente diferente.**\n\n| Clasificación | Antidiarreicos químicos comunes | ParvoGel (complemento alimenticio) |\n|------|------------------|--------|\n| **Modo de acción** | **Suprime forzosamente** la motilidad intestinal | **Recubre la mucosa intestinal + ayuda a la eliminación de sustancias nocivas** |\n| **Toxinas intestinales** | **Riesgo de permanencia** en el intestino | **Ayuda a la eliminación** con las heces |\n| **Carga metabólica** | **Posible carga metabólica** en hígado y riñones | **0% de absorción (bajo riesgo)** |\n| **Facilidad de administración** | Estrés por administración forzada con jeringa | 1 segundo de bomba, **induce la ingesta espontánea** |\n| **Ámbito de aplicación** | Necesidad de cuidado en individuos jóvenes y ancianos | **Administración segura para mascotas de todas las edades** |\n\nParvoGel es un complemento alimenticio que ayuda a proteger la mucosa intestinal y a eliminar físicamente las sustancias nocivas sin forzar la detención de la motilidad intestinal.",
-    "a9": "**Puede comprar productos auténticos en los siguientes puntos de venta oficiales de Hankook Agro:**\n\n1. **Comprar en Kakao** (pago fácil con KakaoPay)\n2. **Naver Smart Store** (acumulación de puntos con NaverPay)\n3. **Coupang Rocket Delivery** (entrega rápida al día siguiente)\n\nTambién está disponible en Gmarket, Auction, 11st y Toss Shopping.\n\n**Atención:** No se garantiza la autenticidad ni el estado de los productos de vendedores no oficiales o de segunda mano, así que asegúrese de utilizar solo tiendas oficiales.\n\nTeléfono de atención al cliente: **02-6949-5708** (Hankook Agro · Asesoría 1:1 disponible en el canal oficial de KakaoTalk)",
+    "a9": "**Puede comprar productos auténticos en los siguientes puntos de venta oficiales de Hankook Agro:**\n\n1. **Comprar en Kakao** (pago fácil con KakaoPay)\n2. **Coupang Rocket Delivery** (entrega rápida al día siguiente)\n\nTambién está disponible en Gmarket, Auction, 11st y Toss Shopping.\n\n\nNaver Smart Store reabrirá el 15 de enero de 2027 con un nuevo nombre. Mientras tanto, puede comprar en Coupang, Gmarket o TalkStore (Kakao Shopping).\n\n**Atención:** No se garantiza la autenticidad ni el estado de los productos de vendedores no oficiales o de segunda mano, así que asegúrese de utilizar solo tiendas oficiales.\n\nTeléfono de atención al cliente: **02-6949-5708** (Hankook Agro · Asesoría 1:1 disponible en el canal oficial de KakaoTalk)",
     "badges": {
       "birds": "Aves/mascotas pequeñas",
       "buy": "Guía de compra",

@@ -1399,7 +1399,7 @@ const Landing = () => {
                                 <span className="text-xl" aria-hidden="true">{naverPaused ? '🛒' : '🛍️'}</span>
                                 <div className="flex flex-col items-start leading-none">
                                     <span className="text-[10px] font-extrabold text-emerald-600 uppercase tracking-wider">{naverPaused ? t('stores.gmarket', 'G마켓') : t('about.naver')}</span>
-                                    <span className="text-xs font-black text-gray-800 mt-0.5">{t('about.shopping')}</span>
+                                    <span className="text-xs font-black text-gray-800 mt-0.5">{naverPaused ? t('stores.officialTag', '공식몰') : t('about.shopping')}</span>
                                 </div>
                             </a>
                         </div>
@@ -1771,7 +1771,7 @@ const Landing = () => {
                             </div>
                             {naverPaused && (
                                 <p className="text-xs text-slate-500 mb-3 break-keep">
-                                    {t('stores.naverPausedNotice', '※ 네이버 스마트스토어는 아그로웰니스 공식몰 전환 작업으로 임시 휴지 중입니다. 쿠팡·G마켓·카카오쇼핑에서 정상 주문 가능합니다.')}
+                                    {t('stores.naverPausedNotice', '※ 네이버 스마트스토어는 2027년 1월 15일 재오픈 예정입니다. 현재는 쿠팡·G마켓·톡스토어에서 구매하실 수 있습니다.')}
                                 </p>
                             )}
 
@@ -1872,7 +1872,7 @@ const Landing = () => {
                             </span>
                             <h2 className="section-title">{t('order.title', '지금 바로 주문하세요')}</h2>
                             <p className="section-subtitle">
-                                {t(naverPaused ? 'order.subtitlePaused' : 'order.subtitle', '카카오 쇼핑하기·쿠팡 로켓배송·네이버 스마트스토어 간편결제 및 무통장 직영 주문을 지원합니다.')}
+                                {t(naverPaused ? 'order.subtitlePaused' : 'order.subtitle', '카카오 쇼핑하기·쿠팡 로켓배송·G마켓 공식몰 간편결제 및 무통장 직영 주문을 지원합니다.')}
                             </p>
                         </div>
 

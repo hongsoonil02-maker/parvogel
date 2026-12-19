@@ -52,7 +52,6 @@ CAMPAIGN_STATE_PATH = os.path.join(OUTPUT_DIR, "golden_time_deploy_result.json")
 
 OFFICIAL_LINKS = {
     "landing": "https://parvogel.kr",
-    "smartstore": "https://smartstore.naver.com/petschury/products/13718496355",
     "coupang": "https://www.coupang.com/vp/products/9690739565?itemId=28983118193&vendorItemId=95912261090",
     "gmarket": "https://item.gmarket.co.kr/Item?goodscode=4876751217",
     "auction": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F684977056",
@@ -151,7 +150,6 @@ def default_golden_time_campaign() -> Dict[str, Any]:
             "3) 체내 흡수 없는 장 점막 보호·독소 흡착 1차 케어 후 수의사 진료 병행\n\n"
             "📌 영상 속 장 점막 보호 솔루션 상세 안내 (파보겔 공식)\n"
             f"▶ 공식 홈페이지 ((주)한국아그로): {OFFICIAL_LINKS['landing']}\n"
-            f"▶ 네이버 스마트스토어: {OFFICIAL_LINKS['smartstore']}\n"
             f"▶ 쿠팡 로켓배송: {OFFICIAL_LINKS['coupang']}\n"
             f"▶ G마켓 공식: {OFFICIAL_LINKS['gmarket']}\n"
             f"▶ 옥션 공식: {OFFICIAL_LINKS['auction']}\n"
@@ -169,7 +167,7 @@ def default_golden_time_campaign() -> Dict[str, Any]:
             "새벽에 갑자기 아이가 토하거나 물설사를 할 때 가장 중요한 건\n"
             "장 운동을 억지로 멈추지 않고 장 점막을 안전하게 보호하는 1차 골든타임 대처입니다.\n\n"
             f"📌 응급 대처 가이드 & 장 점막 케어 상세 안내: {OFFICIAL_LINKS['landing']}\n"
-            "🛒 스마트스토어 · 쿠팡 · G마켓 · 옥션 · 11번가 · 카카오 · 토스쇼핑에서 '파보겔' 검색\n"
+            "🛒 쿠팡 · G마켓 · 옥션 · 11번가 · 카카오 · 토스쇼핑에서 '파보겔' 검색\n"
             "문의: 02-6949-5708 | (주)한국아그로\n\n"
             "#강아지 #푸들 #강아지설사 #강아지구토 #강아지응급처치 #반려견일상 #댕댕이 #펫케어"
         ),
@@ -179,7 +177,6 @@ def default_golden_time_campaign() -> Dict[str, Any]:
             "병원 문이 닫힌 야간, 1분 1초가 급박한 순간에 체내 흡수 0% 장 점막 나노 코팅과 독소 흡착 기전으로 골든타임을 지켜주는 우리 집 펫 구급함 1순위 응급 상비겔 파보겔 실제 진료실 기록을 확인하세요.\n\n"
             f"▶ 카카오 쇼핑하기(톡딜): {OFFICIAL_LINKS['kakao_store']}\n"
             f"▶ 파보겔 공식 홈페이지 ((주)한국아그로): {OFFICIAL_LINKS['landing']}\n"
-            f"▶ 네이버 스마트스토어: {OFFICIAL_LINKS['smartstore']}\n"
             f"▶ 쿠팡 공식: {OFFICIAL_LINKS['coupang']}\n"
             f"▶ G마켓 공식: {OFFICIAL_LINKS['gmarket']}\n"
             f"▶ 옥션 공식: {OFFICIAL_LINKS['auction']}\n"
@@ -195,10 +192,9 @@ def default_golden_time_campaign() -> Dict[str, Any]:
             "장 운동을 억지로 멈추는 방식이 아니라, 체내 흡수 0%의 고순도 초미세 나노 **몬모릴로나이트**가 손상된 장 점막 융모를 감싸 보호하고 바이러스·세균 독소만 선택적으로 흡착해 몸 밖으로 배출합니다.\n\n"
             "## 02. 주사기 실랑이 없는 1초 펌핑 & 실온 18개월 보관 응급 상비겔\n\n"
             "아파서 예민해진 아이에게 강제로 주사기를 들이댈 필요 없이, 기호성 좋은 부드러운 겔 제형을 입가에 1초 톡 짜주면 아이 스스로 꿀꺽 삼킵니다.\n\n"
-            "## 03. (주)한국아그로 파보겔 공식 홈페이지 및 8개 공식 온라인 쇼핑몰 안내\n\n"
+            "## 03. (주)한국아그로 파보겔 공식 홈페이지 및 7개 공식 온라인 쇼핑몰 안내\n\n"
             f"- 카카오 쇼핑하기 (톡딜): {OFFICIAL_LINKS['kakao_store']}\n"
             f"- 공식 홈페이지: {OFFICIAL_LINKS['landing']}\n"
-            f"- 네이버 스마트스토어: {OFFICIAL_LINKS['smartstore']}\n"
             f"- 쿠팡 로켓배송: {OFFICIAL_LINKS['coupang']}\n"
             f"- G마켓 공식스토어: {OFFICIAL_LINKS['gmarket']}\n"
             f"- 옥션 공식스토어: {OFFICIAL_LINKS['auction']}\n"
@@ -419,7 +415,6 @@ def dispatch_campaign(campaign: Dict[str, Any], live: bool = False, force: bool 
             f"• **Facebook**: {live_urls.get('facebook', results.get('Facebook_Page'))}\n"
             f"• **TikTok Publish ID**: {live_urls.get('tiktok_publish_id', results.get('TikTok'))}\n"
             f"• **공식 홈페이지**: {OFFICIAL_LINKS['landing']}\n"
-            f"• **스마트스토어**: {OFFICIAL_LINKS['smartstore']}\n"
             f"• **쿠팡 로켓배송**: {OFFICIAL_LINKS['coupang']}\n"
             f"• **G마켓 공식**: {OFFICIAL_LINKS['gmarket']}\n"
             f"• **옥션 공식**: {OFFICIAL_LINKS['auction']}\n"
@@ -449,7 +444,6 @@ def dispatch_campaign(campaign: Dict[str, Any], live: bool = False, force: bool 
         )
         th_reply = (
             f"🐾 파보겔 공식 안내((주)한국아그로): {OFFICIAL_LINKS['landing']}\n"
-            f"🟢 네이버 스마트스토어: {OFFICIAL_LINKS['smartstore']}\n"
             f"🚀 쿠팡 로켓배송: {OFFICIAL_LINKS['coupang']}\n"
             f"🟡 G마켓 공식: {OFFICIAL_LINKS['gmarket']}\n"
             f"🟠 옥션 공식: {OFFICIAL_LINKS['auction']}\n"
