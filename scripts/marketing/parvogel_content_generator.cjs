@@ -4,9 +4,8 @@ const path = require('path');
 // 파보겔 공식 온라인 구매 링크 (카카오 쇼핑하기 1순위)
 const STORE_LINKS = {
   kakao: 'https://store.kakao.com/agrowellness/products/800840808',
-  naver: 'https://smartstore.naver.com/petschury/products/13718496355',
-  naver_profile: 'https://smartstore.naver.com/petschury/profile',
   coupang: 'https://www.coupang.com/vp/products/9690739565?itemId=28983118193&vendorItemId=95912261090',
+  gmarket: 'https://item.gmarket.co.kr/Item?goodscode=4876751217',
   landing: 'https://parvogel.kr'
 };
 
@@ -113,7 +112,7 @@ const ROTATING_HERO_COPIES = [
     line2: '실제 효과 본 보호자들이 지인에게 추천',
     line3: '우리 집 펫 구급함 1순위, 떨어지면 불안해요',
     title: '첫 구매 후 92%가 재구매하는 이유 — 실제 효과 본 보호자들이 지인에게 추천, 우리 집 펫 구급함 1순위 떨어지면 불안해요',
-    hook: '카카오 쇼핑하기·스마트스토어·쿠팡 리뷰 4.9/5.0 — "이거 없으면 불안해서 못 키워요" 보호자 실후기 다수',
+    hook: '카카오 쇼핑하기·G마켓·쿠팡 리뷰 4.9/5.0 — "이거 없으면 불안해서 못 키워요" 보호자 실후기 다수',
     cta: '보호자 실후기 더 보기 →',
     emotion: 'social_proof'
   }
@@ -185,11 +184,11 @@ const YOUTUBE_SHORTS_SCRIPTS = [
 음성: "30년 진료 중 가장 드라마틱한 회복, 가정 비상템으로 강력 추천"
 
 [00:30-00:35] 🛒 CTA
-화면: 카카오/쿠팡/네이버 로고 + 파보겔 100ml
+화면: 카카오/쿠팡/G마켓 로고 + 파보겔 100ml
 자막: "우리 집 펫 구급함 1순위 파보겔 100ml, 18,000원"
-음성: "쿠팡 로켓배송·네이버페이·카카오페이 지금 바로 확인하세요"
+음성: "쿠팡 로켓배송·스마일페이·카카오페이 지금 바로 확인하세요"
 
-🔗 고정 댓글: https://parvogel.kr (공식몰) | 카카오쇼핑·쿠팡·스마트스토어 입점
+🔗 고정 댓글: https://parvogel.kr (공식몰) | 카카오쇼핑·쿠팡·G마켓 입점
 #강아지파보장염 #강아지혈변 #새끼강아지설사 #응급상비겔 #파보겔 #수의사추천 #펫구급함`
   },
   {
@@ -446,7 +445,7 @@ const BLOG_POSTS = [
       '보호자/수의사 FAQ 5가지',
       'E-E-A-T 검증 네트워크 (에스앤제이동물병원/한국아그로/몬스멕타)'
     ],
-    cta: '파보겔 공식 스마트스토어/쿠팡/카카오쇼핑 구매 링크'
+    cta: '파보겔 공식 G마켓/쿠팡/카카오쇼핑 구매 링크'
   },
   {
     id: 'blog-02',
@@ -507,7 +506,7 @@ const BLOG_POSTS = [
       '2024-2025 반려동물 설사 케어 시장 데이터 (검색량/구매량/리뷰 분석)',
       '보호자 인식 변화: "억제"에서 "보호·배출"로 패러다임 시프트',
       '나노 몬모릴로나이트 기술 상용화 현황 및 파보겔 차별점',
-      '채널별 구매 경로 분석: 카카오쇼핑 > 쿠팡 > 스마트스토어',
+      '채널별 구매 경로 분석: 카카오쇼핑 > 쿠팡 > G마켓',
       '2026년 하반기 전망: 다두가구/노령견/반려조 시장 확대'
     ],
     cta: '트렌드 리포트 PDF 다운로드 + 뉴스레터 구독'
@@ -594,7 +593,8 @@ const blogReviewGuide = {
 5. [공식 구매 링크 - UTM 필수]:
    - 카카오 쇼핑하기: ${STORE_LINKS.kakao}?utm_source=blog&utm_medium=review&utm_campaign=parvogel_guardian
    - 공식 홈페이지: ${STORE_LINKS.landing}?utm_source=blog&utm_medium=review&utm_campaign=parvogel_guardian
-   - 네이버 스마트스토어: ${STORE_LINKS.naver}?utm_source=blog&utm_medium=review&utm_campaign=parvogel_guardian
+   - G마켓 공식몰: ${STORE_LINKS.gmarket}&utm_source=blog&utm_medium=review&utm_campaign=parvogel_guardian
+   - (네이버 스마트스토어는 2027년 1월 15일 새 이름으로 재오픈 예정 — 현재 링크 없음)
    - 쿠팡: ${STORE_LINKS.coupang}&utm_source=blog&utm_medium=review&utm_campaign=parvogel_guardian
 
 6. [마무리 - CTA + 내부링크]:
@@ -652,7 +652,7 @@ fs.writeFileSync(path.join(outDir, 'platform_specs.json'), JSON.stringify(PLATFO
 // 사람이 바로 복사해서 쓸 수 있는 통합 텍스트 파일
 const combinedTxt = `========================================================
   PARVOGEL 순수 B2C 반려동물 마케팅 컨텐츠 원고 v2.0
-  ((주)한국아그로 공식몰 / 카카오쇼핑 / 스마트스토어 / 쿠팡)
+  ((주)한국아그로 공식몰 / 카카오쇼핑 / G마켓 / 쿠팡)
   플랫폼별 최적화 + SEO/GEO + 콘텐츠 캘린더 포함
 ========================================================
 

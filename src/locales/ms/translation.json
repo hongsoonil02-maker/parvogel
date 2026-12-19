@@ -422,7 +422,8 @@
     "phoneInvalidAlert": "Sila masukkan nombor hubungan dalam format 10~11 digit (bermula dengan 01) seperti 010-1234-5678.",
     "phoneTitle": "Format 010-1234-5678",
     "qtyInvalidAlert": "Sila masukkan kuantiti sebagai integer antara 1~100.",
-    "recipientName": "Nama penerima"
+    "recipientName": "Nama penerima",
+    "subtitlePaused": "Anda boleh membeli dengan mudah di Kakao Shopping, Coupang Rocket Delivery atau Gmarket Official, atau membuat pesanan terus melalui pindahan bank."
   },
   "footer": {
     "desc": "Standard baharu penjagaan cirit-birit neonatal semua ternakan. Lindungi kelangsungan hidup dengan montmorillonite ultra-halus.",
@@ -690,7 +691,7 @@
     "point1": "1-second stress-free oral pump without needles or syringes",
     "point2": "Physical mucosal barrier coating + pathogen adsorption & expulsion",
     "point3": "Miraculous revival of appetite in previously fasting patients",
-    "smartstore_btn": "🟢 Buy on Naver SmartStore (Petschury)",
+    "smartstore_btn": "🟢 Buy on Naver SmartStore",
     "coupang_btn": "🚀 Buy on Coupang Rocket Delivery",
     "video_badge": "Unedited Clinical Direct Footage",
     "archive_heading": "📹 7-Day Real Clinical Timeline: 6-Stage Video Archive",
@@ -750,7 +751,8 @@
     "moreMallsLink": "Toss · Gmarket · Lelong · Lihat Semua Kedai Rasmi di 11st",
     "headerBuyCta": "Beli Segera di Kedai Rasmi",
     "headerBuyBadge": "Kakao·Coupang·Naver",
-    "kakaoDirectCta": "Beli Terus di Kakao Shopping"
+    "kakaoDirectCta": "Beli Terus di Kakao Shopping",
+    "naverPausedNotice": "※ Naver Smart Store dijadualkan dibuka semula pada 15 Januari 2027 dengan nama baharu. Buat sementara itu, beli melalui Coupang, Gmarket atau TalkStore (Kakao Shopping)."
   },
   "videoSection": {
     "badge": "Rekod 28 Saat di Klinik Haiwan Cinta Hanam",
@@ -786,7 +788,7 @@
     "a6": "**Ya, boleh diberikan kepada haiwan peliharaan yang kecil.**\n\n- **Burung beo/burung peliharaan:** Sapukan **1~2 titis (0.1~0.2ml)** di hujung paruh atau dicairkan sedikit dalam makanan atau air\n- **Hamster/guinea pig/landak:** Sapukan sedikit sebesar biji kacang di sekitar mulut untuk merangsang pengambilan secara sukarela\n- **Reptilia dan haiwan khas lain:** Campurkan sedikit dalam makanan atau air\n\nDengan prinsip penyerapan fizikal 0%, ia mempunyai beban yang rendah pada hati dan buah pinggang untuk haiwan kecil.",
     "a7": "**Jumlah yang disyorkan setiap hari mengikut berat badan (1 pam = kira-kira 1ml):**\n\n| Sasaran / Berat | Jumlah Sehari | Bilangan Pemberian | Petua Pemberian |\n|------|----------|-----------|-----|\n| 1~3kg (Sangat Kecil) | 1~2ml | 1~2 kali sehari | Sapukan sedikit di mulut atau kaki depan |\n| 3~5kg (Kecil) | 2~4ml | 2 kali sehari | 1 pam pagi dan malam |\n| 5~15kg (Sederhana) | 4~8ml | 2~4 kali sehari | 2~4ml untuk setiap 5kg berat |\n| 15kg+ (Besar) | 8~12ml | 3~4 kali sehari | Berikan secara berasingan |\n| Kucing (Semua Usia) | 1~2ml | 1~2 kali sehari | Sapukan di gusi atau kaki depan |\n| Burung beo/burung kecil | 0.1~0.3ml | 2~3 kali sehari | 1~2 titis di hujung paruh |\n\n**Untuk Penjagaan Intensif:** Berikan 1~2 pam setiap 2~4 jam (berunding dengan doktor haiwan jika gejala teruk)\n**Untuk Penjagaan Usus Harian:** 1 pam 1~2 kali sehari",
     "a8": "**Mekanisme tindakan adalah sangat berbeza.**\n\n| Kategori | Ubat Kimia Umum | ParvoGel (Makanan Tambahan) |\n|------|------------------|--------|\n| **Mekanisme Tindakan** | **Menekan** pergerakan usus secara paksa | **Melapisi mukosa usus + membantu pengeluaran bahan berbahaya** |\n| **Toksin dalam Usus** | **Risiko tinggal** dalam usus | **Membantu pengeluaran** bersama najis |\n| **Beban Metabolik** | **Boleh membebankan** hati dan buah pinggang | **0% penyerapan (beban rendah)** |\n| **Kemudahan Pemberian** | Stres dari pemberian paksa dengan picagari | 1 pam dalam 1 saat, **merangsang pengambilan sukarela** |\n| **Skop Penggunaan** | Perlu berhati-hati untuk individu muda dan tua | **Makanan tambahan yang selamat untuk semua usia haiwan peliharaan** |\n\nParvoGel adalah makanan tambahan yang membantu melindungi mukosa usus dan pengeluaran fizikal bahan berbahaya tanpa menghentikan pergerakan usus secara paksa.",
-    "a9": "**Anda boleh membeli produk asli di kedai dalam talian rasmi Hankook Agro:**\n\n1. **Beli di Kakao** (Pembayaran mudah KakaoPay)\n2. **Kedai Pintar Naver** (Pengumpulan mata NaverPay)\n3. **Penghantaran Roket Coupang** (Penghantaran cepat keesokan harinya)\n\nJuga tersedia di Gmarket, Auction, 11st, dan Toss Shopping.\n\n**Perhatian:** Produk dari penjual tidak rasmi atau transaksi terpakai tidak dapat menjamin keaslian dan keadaan penyimpanan, jadi sila gunakan kedai rasmi.\n\nNombor telefon pusat pelanggan: **02-6949-5708** (Hankook Agro · Perundingan 1:1 melalui saluran KakaoTalk rasmi)",
+    "a9": "**Anda boleh membeli produk asli di kedai dalam talian rasmi Hankook Agro:**\n\n1. **Beli di Kakao** (Pembayaran mudah KakaoPay)\n2. **Penghantaran Roket Coupang** (Penghantaran cepat keesokan harinya)\n\nJuga tersedia di Gmarket, Auction, 11st, dan Toss Shopping.\n\n\nNaver Smart Store dijadualkan dibuka semula pada 15 Januari 2027 dengan nama baharu. Buat sementara itu, beli melalui Coupang, Gmarket atau TalkStore (Kakao Shopping).\n\n**Perhatian:** Produk dari penjual tidak rasmi atau transaksi terpakai tidak dapat menjamin keaslian dan keadaan penyimpanan, jadi sila gunakan kedai rasmi.\n\nNombor telefon pusat pelanggan: **02-6949-5708** (Hankook Agro · Perundingan 1:1 melalui saluran KakaoTalk rasmi)",
     "badges": {
       "birds": "Burung/Pet Kecil",
       "buy": "Panduan Pembelian",

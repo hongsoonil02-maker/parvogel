@@ -147,7 +147,7 @@ export default function StampCardTab({
           <div>
             <h3 className="text-sm font-bold text-slate-800">파보겔 공식 구매 인증</h3>
             <p className="text-xs text-slate-500">
-              쿠팡·스마트스토어·G마켓 주문번호를 등록하면 스탬프가 적립됩니다.
+              쿠팡·G마켓·톡스토어 주문번호를 등록하면 스탬프가 적립됩니다. (네이버 스마트스토어는 2027년 1월 15일 재오픈 예정)
             </p>
           </div>
         </div>

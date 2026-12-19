@@ -3,7 +3,7 @@
 Comment Funnel Engine — 댓글 폭탄 ➔ D2C 구매 전환 트리거 엔진
 - 플랫폼(유튜브 쇼츠 / 인스타 릴스 / 틱톡) 댓글 감지 및 트리거 키워드('파보', '골든타임', '송아지') 매칭
 - 자동 DM 및 대댓글(Auto-Reply) 즉시 발행
-- 무료 리드마그넷(PDF 가이드북) 링크 전달 및 네이버 스마트스토어/쿠팡 로켓 연계
+- 무료 리드마그넷(PDF 가이드북) 링크 전달 및 G마켓/쿠팡 로켓 연계
 - 전환 장부(leads_funnel_log.json) 기록
 """
 
@@ -36,7 +36,7 @@ class CommentFunnelEngine:
             "target": "dog_empathy",
             "lead_magnet_title": "파보겔 1초 골든타임 응급 대처 가이드북",
             "guide_url": "https://parvogel.kr/guidebook-puppy",
-            "smartstore_url": "https://smartstore.naver.com/petschury/products/13718496355?utm_source=comment_dm_parvo",
+            "gmarket_url": "https://item.gmarket.co.kr/Item?goodscode=4876751217&utm_source=comment_dm_parvo",
             "coupang_url": "https://www.coupang.com/vp/products/9690739565?itemId=28983118193&vendorItemId=95912261090&utm_source=comment_dm_parvo",
             "dm_template": (
                 "안녕하세요 보호자님! 🐾\n"
@@ -44,7 +44,7 @@ class CommentFunnelEngine:
                 "👉 {guide_url}\n\n"
                 "아이에게 급성 설사나 구토 증세가 시작되면 첫 24시간이 생명을 가르는 골든타임입니다.\n"
                 "가정 상비용 파보겔은 아래 공식 직영몰에서 즉시 주문 가능합니다 (익일 도착 보장):\n"
-                "🟢 네이버 스마트스토어: {smartstore_url}\n"
+                "🛡️ G마켓 공식몰: {gmarket_url}\n"
                 "🚀 쿠팡 로켓배송: {coupang_url}\n\n"
                 "*아이가 무사히 회복하기를 진심으로 응원합니다!*"
             ),
@@ -54,7 +54,7 @@ class CommentFunnelEngine:
             "target": "dog_mechanism",
             "lead_magnet_title": "수의사 공인 장 점막 재생 & 탈수 극복 리포트",
             "guide_url": "https://parvogel.kr/report-mechanism",
-            "smartstore_url": "https://smartstore.naver.com/petschury/products/13718496355?utm_source=comment_dm_goldentime",
+            "gmarket_url": "https://item.gmarket.co.kr/Item?goodscode=4876751217&utm_source=comment_dm_goldentime",
             "coupang_url": "https://www.coupang.com/vp/products/9690739565?itemId=28983118193&vendorItemId=95912261090&utm_source=comment_dm_goldentime",
             "dm_template": (
                 "안녕하세요! 🔬\n"
@@ -62,7 +62,7 @@ class CommentFunnelEngine:
                 "👉 {guide_url}\n\n"
                 "단순 지사제의 장마비 위험성과 나노 몬모릴로나이트의 물리적 실크 코팅 메커니즘을 상세히 담았습니다.\n"
                 "정품 파보겔(정식등록 보조사료) 직영 구매처:\n"
-                "🟢 네이버 스마트스토어: {smartstore_url}\n"
+                "🛡️ G마켓 공식몰: {gmarket_url}\n"
                 "🚀 쿠팡 로켓배송: {coupang_url}"
             ),
             "reply_template": "DM으로 [수의학 장 점막 재생 리포트]를 전송해 드렸습니다! 프로필 링크에서도 열람 가능합니다 💡"
@@ -71,7 +71,7 @@ class CommentFunnelEngine:
             "target": "calf_farm",
             "lead_magnet_title": "신생 송아지 설사 폐사율 0% 우사 현장 응급 처치 매뉴얼",
             "guide_url": "https://parvogel.kr/farm-manual",
-            "smartstore_url": "https://smartstore.naver.com/petschury/products/13718496355?utm_source=comment_dm_calf",
+            "gmarket_url": "https://item.gmarket.co.kr/Item?goodscode=4876751217&utm_source=comment_dm_calf",
             "coupang_url": "https://www.coupang.com/vp/products/9690739565?itemId=28983118193&vendorItemId=95912261090&utm_source=comment_dm_calf",
             "dm_template": (
                 "한우/낙농 대표님 안녕하십니까! 🐄\n"
@@ -79,7 +79,7 @@ class CommentFunnelEngine:
                 "👉 {guide_url}\n\n"
                 "동진동물병원 정성대 원장님이 검증한 송아지 배앓이 완화 및 위내 산도 안정 비결이 수록되어 있습니다.\n"
                 "우사 비상 상비용 파보겔 온라인 주문:\n"
-                "🟢 한국아그로 공식 스마트스토어: {smartstore_url}\n"
+                "🛡️ G마켓 공식몰: {gmarket_url}\n"
                 "*대량 납품 및 대리점 공급은 전국 엠오바이오(MOBIO) 총판을 통해 지원됩니다.*"
             ),
             "reply_template": "대표님, DM으로 [송아지 설사 폐사 방지 현장 매뉴얼]을 발송해 드렸습니다! 우사 경영에 큰 도움 되시길 바랍니다 🐄"
@@ -120,7 +120,7 @@ class CommentFunnelEngine:
         # DM 및 대댓글 텍스트 생성
         dm_body = matched_rule["dm_template"].format(
             guide_url=matched_rule["guide_url"],
-            smartstore_url=matched_rule["smartstore_url"],
+            gmarket_url=matched_rule["gmarket_url"],
             coupang_url=matched_rule["coupang_url"]
         )
         reply_body = f"@{user_name} {matched_rule['reply_template']}"

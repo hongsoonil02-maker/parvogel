@@ -91,10 +91,10 @@ def process_external_shorts():
             "target_channels": ["youtube_shorts", "tiktok", "instagram_reels_parvogel"],
             "status": "QUEUED_FOR_DISPATCH",
             "caption": (
-                "🚨 파보겔 쿠팡/스마트스토어 공식 입점 특가!\n"
+                "🚨 파보겔 쿠팡/G마켓 공식 입점 특가!\n"
                 "주사기 없이 1초 원터치 펌프로 끝내는 반려동물 흡착 겔.\n"
                 "프로필 링크 또는 포털 검색창에서 '파보겔'을 검색하세요! 🐾\n"
-                "#파보겔 #강아지설사 #쿠팡로켓배송 #스마트스토어 #강아지장염"
+                "#파보겔 #강아지설사 #쿠팡로켓배송 #G마켓 #강아지장염"
             )
         }
 

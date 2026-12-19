@@ -103,7 +103,7 @@ class ParvogelMarketingMaster:
                     'video_asset': s['video'],
                     'cta_links': {
                         'kakao_store': 'https://store.kakao.com/agrowellness/products/800840808',
-                        'smartstore': append_utm('https://smartstore.naver.com/petschury/products/13718496355', f"shorts_ep{s.get('ep', 1)}"),
+                        'gmarket': append_utm('https://item.gmarket.co.kr/Item?goodscode=4876751217', f"shorts_ep{s.get('ep', 1)}"),
                         'landing': append_utm('https://parvogel.kr', f"shorts_ep{s.get('ep', 1)}")
                     }
                 })

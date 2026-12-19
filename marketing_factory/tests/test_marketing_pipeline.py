@@ -70,9 +70,11 @@ class TestParvogelMarketingPipeline(unittest.TestCase):
                 ch_data = channels[ch]
                 self.assertIn("links", ch_data, f"Links missing for channel {ch}")
                 links = ch_data["links"]
-                self.assertIn("utm_source", links["smartstore"])
+                # 스마트스토어는 2026-12-14 폐쇄·2027-01-15 재오픈 예정으로 URL을 비워 두었다
+                self.assertNotIn("smartstore", links)
                 self.assertIn("utm_source", links["coupang"])
                 self.assertIn("utm_source", links["landing"])
+                self.assertIn("gmarket", links)
                 self.assertIn("kakao_store", links)
                 blob = json.dumps(ch_data, ensure_ascii=False).lower()
                 for banned in STRICT_FORBIDDEN:
@@ -106,13 +108,15 @@ class TestParvogelMarketingPipeline(unittest.TestCase):
         from urllib.parse import urlparse
         for ch in ["Telegram", "Naver_Blog", "YouTube_Shorts"]:
             links = channels[ch]["links"]
-            for key in ["landing", "smartstore", "coupang"]:
+            self.assertNotIn("smartstore", links)
+            for key in ["landing", "coupang"]:
                 u = links[key]
                 self.assertIn("utm_source", u)
                 parsed = urlparse(u)
                 self.assertTrue(parsed.scheme.startswith("http"))
-                if key == "smartstore":
-                    self.assertIn("?", u)
+            gmarket = urlparse(links["gmarket"])
+            self.assertTrue(gmarket.scheme.startswith("http"))
+            self.assertIn("gmarket.co.kr", gmarket.netloc)
 
     def test_no_absolute_windows_path(self):
         import core.marketing_master as mm

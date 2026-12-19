@@ -467,6 +467,14 @@ class ParvogelRankingShortsGenerator:
             print(f"[RANKING_SHORTS_EXCEPTION] {e}")
             return None
 
+    def _store_announcement_lines(self) -> str:
+        """현재 살아 있는 공식 판매처 라인 (store_links 단일 소스, 스마트스토어 일시중지 자동 반영)."""
+        try:
+            from core.store_links import format_store_lines
+        except ImportError:
+            from marketing_factory.core.store_links import format_store_lines
+        return "\n".join(f"   {line}" for line in format_store_lines(include_site=True))
+
     def _save_metadata(self, meta_path: str, board_title: str):
         meta_content = f"""======================================================================
 🔥 [노마드크리스형 랭킹 쇼츠 메타데이터]
@@ -483,9 +491,7 @@ class ParvogelRankingShortsGenerator:
 특히 1위 대처법은 새벽 응급 상황에서 아이 생명을 살리는 핵심 골든타임 수칙입니다.
 
 👉 1초 만에 장 점막 물리 코팅하는 우리 집 펫 구급함 1순위 응급 상비겔(파보겔) 공식 안내:
-   https://parvogel.kr
-   카카오 쇼핑하기: https://store.kakao.com/agrowellness/products/800840808
-   네이버 스마트스토어: https://smartstore.naver.com/petschury/products/13718496355"
+{self._store_announcement_lines()}"
 ======================================================================
 """
         with open(meta_path, "w", encoding="utf-8") as f:

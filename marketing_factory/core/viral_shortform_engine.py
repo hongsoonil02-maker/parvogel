@@ -11,7 +11,7 @@ Viral Shortform Reverse-Engineering & Funnel Engine
    - 버전 C (한우 송아지 B2Farm 손실방지형): 송아지 설사 300만원 폐사 방지 & 정성대 원장 배앓이 완화
 3. 사료관리법/동물약품 법적 리스크 필터링 (compliance_rules.json 자동 치환)
 4. 하이브리드 어셈블러 연동 (Option A: FFmpeg/TTS 자동 렌더링 명세 / Option B: 외주 웹훅 지시서)
-5. 댓글 폭탄 -> D2C 스마트스토어/쿠팡 로켓 퍼널 트리거
+5. 댓글 폭탄 -> D2C 공식 판매처/쿠팡 로켓 퍼널 트리거
 """
 
 import os
@@ -44,8 +44,10 @@ class ViralShortformEngine:
         self.compliance_rules = self._load_json(os.path.join(CONFIG_DIR, "compliance_rules.json"))
         self.channels_config = self._load_json(os.path.join(CONFIG_DIR, "channels_config.json"))
 
-        self.smartstore_url = self.channels_config.get(
-            "smartstore_url", "https://smartstore.naver.com/petschury/products/13718496355"
+        # 스마트스토어는 2026-12-14 폐쇄, 2027-01-15 재오픈 예정 — 새 주소 확인 전까지 비활성
+        self.smartstore_url = self.channels_config.get("smartstore_url", "")
+        self.gmarket_url = self.channels_config.get(
+            "gmarket_url", "https://item.gmarket.co.kr/Item?goodscode=4876751217"
         )
         self.coupang_url = self.channels_config.get(
             "coupang_url", "https://www.coupang.com/vp/products/9690739565?itemId=28983118193&vendorItemId=95912261090"
@@ -176,7 +178,7 @@ class ViralShortformEngine:
             ],
             "trigger_keyword": "파보",
             "auto_reply_lead_magnet": "[파보겔 1초 골든타임 응급 대처 가이드북 PDF] 다운로드 링크: https://parvogel.kr/guidebook-puppy",
-            "pinned_comment": "🚨 55일령 아기 강아지 7일 임상 풀버전 직캠은 프로필 링크에서 확인하세요! \n🛒 쿠팡 로켓배송: https://www.coupang.com/vp/products/9690739565?itemId=28983118193&vendorItemId=95912261090&utm_source=shorts_a\n🟢 네이버 공식 스마트스토어: https://smartstore.naver.com/petschury/products/13718496355?utm_source=shorts_a\n🎁 댓글로 '파보'를 남기시면 [응급 가이드북]을 즉시 보내드립니다."
+            "pinned_comment": "🚨 55일령 아기 강아지 7일 임상 풀버전 직캠은 프로필 링크에서 확인하세요! \n🛒 쿠팡 로켓배송: https://www.coupang.com/vp/products/9690739565?itemId=28983118193&vendorItemId=95912261090&utm_source=shorts_a\n🛡️ G마켓 공식몰: https://item.gmarket.co.kr/Item?goodscode=4876751217&utm_source=shorts_a\n🎁 댓글로 '파보'를 남기시면 [응급 가이드북]을 즉시 보내드립니다."
         }
 
         # VERSION B: 반려견 [수의학 팩트/기전형]
@@ -234,7 +236,7 @@ class ViralShortformEngine:
             ],
             "trigger_keyword": "골든타임",
             "auto_reply_lead_magnet": "[수의사 공인 장 점막 재생 & 탈수 극복 리포트] 다운로드 링크: https://parvogel.kr/report-mechanism",
-            "pinned_comment": "🔬 나노 몬모릴로나이트 MOA 및 동물병원 임상 논문 요약집 무료 배포 중! \n🟢 네이버 공식 스마트스토어(정품): https://smartstore.naver.com/petschury/products/13718496355?utm_source=shorts_b\n🚀 쿠팡 당일 로켓: https://www.coupang.com/vp/products/9690739565?itemId=28983118193&vendorItemId=95912261090&utm_source=shorts_b\n💬 댓글로 '골든타임'을 남겨주시면 전문 리포트를 즉시 보내드립니다."
+            "pinned_comment": "🔬 나노 몬모릴로나이트 MOA 및 동물병원 임상 논문 요약집 무료 배포 중! \n🛡️ G마켓 공식몰(정품): https://item.gmarket.co.kr/Item?goodscode=4876751217&utm_source=shorts_b\n🚀 쿠팡 당일 로켓: https://www.coupang.com/vp/products/9690739565?itemId=28983118193&vendorItemId=95912261090&utm_source=shorts_b\n💬 댓글로 '골든타임'을 남겨주시면 전문 리포트를 즉시 보내드립니다."
         }
 
         # VERSION C: 한우/송아지 [농가 손실방지/배앓이형]
@@ -292,7 +294,7 @@ class ViralShortformEngine:
             ],
             "trigger_keyword": "송아지",
             "auto_reply_lead_magnet": "[전국 한우 번식우 농가 필수: 신생 송아지 설사 폐사율 0% 현장 매뉴얼] 무료 다운로드: https://parvogel.kr/farm-manual",
-            "pinned_comment": "🐄 전국 한우·낙농 농가 현장 검증! 송아지 배앓이 완화 & 위내 산도 안정 보조사료 [파보겔] \n🟢 한국아그로 공식 네이버 스마트스토어: https://smartstore.naver.com/petschury/products/13718496355?utm_source=shorts_calf\n🏢 산업동물 대량 납품 및 대리점 문의: 전국 엠오바이오(MOBIO) 총판 연계\n💬 댓글로 '송아지'를 남기시면 [현장 폐사 방지 매뉴얼 PDF]를 즉시 보내드립니다."
+            "pinned_comment": "🐄 전국 한우·낙농 농가 현장 검증! 송아지 배앓이 완화 & 위내 산도 안정 보조사료 [파보겔] \n🛡️ 한국아그로 공식 G마켓몰: https://item.gmarket.co.kr/Item?goodscode=4876751217&utm_source=shorts_calf\n🏢 산업동물 대량 납품 및 대리점 문의: 전국 엠오바이오(MOBIO) 총판 연계\n💬 댓글로 '송아지'를 남기시면 [현장 폐사 방지 매뉴얼 PDF]를 즉시 보내드립니다."
         }
 
         # 규정 준수 필터링 일괄 적용

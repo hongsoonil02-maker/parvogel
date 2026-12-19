@@ -269,7 +269,7 @@ export default function AiCareTab({ consults, onSaveConsult }) {
                   rel="noopener noreferrer"
                   className={`flex items-center justify-center gap-1 rounded-xl bg-gradient-to-r ${s.color} py-2.5 text-[11px] font-bold text-white shadow-xs`}
                 >
-                  {s.id === 'coupang' ? '쿠팡' : s.id === 'naver' ? '스마트스토어' : 'G마켓'}
+                  {s.id === 'coupang' ? '쿠팡' : s.id === 'gmarket' ? 'G마켓' : s.id === 'kakaoStore' ? '톡스토어' : s.name}
                   <ExternalLink className="h-3 w-3" />
                 </a>
               ))}

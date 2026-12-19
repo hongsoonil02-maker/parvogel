@@ -3,7 +3,7 @@
 Dashboard Service — 파보겔(PARVOGEL) 숏폼 시청 지속률 및 D2C 전환율 통합 대시보드
 - 렌더링된 숏폼 비디오(버전 A, B, C) 및 썸네일 카탈로그
 - 초반 3초 후킹 시청 지속률(Retention Curve) 및 댓글 발생률 모니터링
-- '파보' / '골든타임' / '송아지' 키워드별 리드 획득 및 스마트스토어/쿠팡 D2C 전환 추적
+- '파보' / '골든타임' / '송아지' 키워드별 리드 획득 및 공식 판매처/쿠팡 D2C 전환 추적
 - 외주 작업 지시서 발주 상태 통합 표시
 - 독립 실행형 반응형 HTML 대시보드(viral_funnel_dashboard.html) 자동 빌드
 """
@@ -384,7 +384,7 @@ class DashboardService:
             <div class="kpi-sub">파보: {stats['leads_by_kw']['파보']} | 골든타임: {stats['leads_by_kw']['골든타임']} | 송아지: {stats['leads_by_kw']['송아지']}</div>
         </div>
         <div class="card">
-            <div class="kpi-title">스마트스토어/쿠팡 유입 클릭</div>
+            <div class="kpi-title">공식 판매처/쿠팡 유입 클릭</div>
             <div class="kpi-value">{stats['smartstore_clicks']:,} 회</div>
             <div class="kpi-sub">고정 댓글 및 자동 DM 유입률 76%</div>
         </div>
@@ -417,15 +417,15 @@ class DashboardService:
         {video_cards_html}
     </div>
 
-    <!-- 직결 D2C 스마트스토어 및 랜딩 안내 -->
+    <!-- 직결 D2C 공식 판매처 및 랜딩 안내 -->
     <div class="section-title">🔗 실시간 전환 퍼널 직결 링크 (UTM 매핑)</div>
     <div class="card">
         <p style="margin:0 0 12px 0;font-size:14px;color:var(--text-muted);">
             숏폼 고정 댓글 및 인스타그램/유튜브 프로필 링크로 실시간 트래픽을 유입 중인 공식 채널:
         </p>
         <div class="funnel-links">
-            <a href="https://smartstore.naver.com/petschury/products/13718496355?utm_source=shorts_dashboard" target="_blank" class="link-pill">
-                🟢 네이버 스마트스토어 (펫츄리) 직영몰
+            <a href="https://item.gmarket.co.kr/Item?goodscode=4876751217&utm_source=shorts_dashboard" target="_blank" class="link-pill">
+                🛡️ G마켓 공식몰
             </a>
             <a href="https://www.coupang.com/vp/products/9690739565?itemId=28983118193&vendorItemId=95912261090&utm_source=shorts_dashboard" target="_blank" class="link-pill">
                 🚀 쿠팡 로켓배송 즉시 구매

@@ -206,10 +206,12 @@ class TestFormatterPauseWindow(unittest.TestCase):
         from core.content_enricher import ParvogelContentEnricher
         self.narrative = ParvogelContentEnricher().generate_narrative("Monday")
 
-    def test_smartstore_present_before_pause(self):
+    def test_smartstore_retired_even_before_pause(self):
         channels = ParvogelContentFormatter(now=BEFORE_PAUSE).format_all_channels(self.narrative)
-        self.assertIn("smartstore", channels["Naver_Blog"]["links"])
-        self.assertIn("smartstore.naver.com", channels["Naver_Blog"]["body"])
+        self.assertNotIn("smartstore", channels["Naver_Blog"]["links"])
+        self.assertNotIn("smartstore.naver.com", channels["Naver_Blog"]["body"])
+        self.assertIn("kakao_store", channels["Naver_Blog"]["links"])
+        self.assertIn("gmarket", channels["Naver_Blog"]["links"])
 
     def test_smartstore_absent_after_pause_in_every_channel(self):
         channels = ParvogelContentFormatter(now=AFTER_PAUSE).format_all_channels(self.narrative)

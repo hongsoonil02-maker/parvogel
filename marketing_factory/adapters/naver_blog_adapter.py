@@ -63,7 +63,7 @@ class NaverBlogBrowserAdapter(BaseMarketingAdapter):
         coupang_url = links.get("coupang", "https://www.coupang.com/vp/products/9690739565")
         landing_url = links.get("landing", "https://parvogel.kr/")
 
-        # 네이버 스마트스토어는 2026-12-14 00:00 KST부터 일시중지 — 기간 중에는 CTA 카드에서 제외
+        # 네이버 스마트스토어는 2026-12-14 폐쇄, 2027-01-15 새 이름으로 재오픈 예정 — 재오픈 전에는 CTA 카드에서 제외
         naver_paused = is_naver_store_paused()
         smartstore_url = "" if naver_paused else str(links.get("smartstore") or "").strip()
         smartstore_card = ""
@@ -71,7 +71,7 @@ class NaverBlogBrowserAdapter(BaseMarketingAdapter):
             smartstore_card = f"""
           <div style="background-color: #ffffff; border: 1.5px solid #03C75A; border-radius: 10px; padding: 16px 20px; margin-bottom: 14px;">
             <a href="{smartstore_url}" target="_blank" style="text-decoration: none; color: inherit; display: block;">
-              <div style="font-size: 17px; font-weight: 700; color: #03C75A; margin-bottom: 4px;">🟢 네이버 스마트스토어 (펫츄리 공식몰) 바로가기 &gt;</div>
+              <div style="font-size: 17px; font-weight: 700; color: #03C75A; margin-bottom: 4px;">🟢 네이버 스마트스토어 바로가기 &gt;</div>
               <div style="font-size: 13.5px; color: #475569;">네이버페이 포인트 적립 · 최우선 신속 출고 지원</div>
             </a>
           </div>
@@ -476,7 +476,7 @@ class NaverBlogBrowserAdapter(BaseMarketingAdapter):
                     tag_input = frame.locator("input[placeholder*='태그'], [class*='tag_input__'] input, .tag_input__").first
                     if tag_input.is_visible(timeout=2000):
                         tag_input.click()
-                        tags = content_data.get("tags") or ["파보겔", "강아지파보겔", "고양이설사", "파보장염", "강아지설사", "강아지혈변", "강아지장영양제", "펫츄리"]
+                        tags = content_data.get("tags") or ["파보겔", "강아지파보겔", "고양이설사", "파보장염", "강아지설사", "강아지혈변", "강아지장영양제", "톡스토어"]
                         for tag in tags:
                             tag_input.fill(tag)
                             page.keyboard.press("Enter")
@@ -566,7 +566,6 @@ if __name__ == "__main__":
         "body": "안녕하세요 파보겔 공식 블로그입니다.\n\n## 1. 급성 장염과 골든타임\n신속한 대처가 중요합니다.\n\n> 김동준 원장 단독 처방 48시간 파보겔 급여\n\n- 정식등록 보조사료\n- 1-deoxinojirimycin 특허 성분",
         "links": {
             "coupang": "https://www.coupang.com/vp/products/9690739565",
-            "smartstore": "https://smartstore.naver.com/petschury/products/13718496355",
             "landing": "https://parvogel.kr/"
         }
     }

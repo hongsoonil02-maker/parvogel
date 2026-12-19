@@ -6,10 +6,11 @@ StoreLinks — 파보겔 공식 판매처 단일 소스(Single Source of Truth) 
 생성기·가드·오케스트레이터가 각자 URL 사본을 들고 있다가 한 곳만 갱신되어
 죽은 링크가 발행되는 사고(P0-2)를 막기 위한 모듈.
 
-- 네이버 스마트스토어는 2026-12-14 00:00 KST부터 1개월 일시중지(사업자 전환)되므로,
+- 네이버 스마트스토어는 2026-12-14 00:00 KST에 폐쇄됐고 2027-01-15 새 이름으로 재오픈 예정이므로,
   기본 구매 동선은 카카오톡 쇼핑하기·쿠팡·G마켓 + 공식 홈페이지로 구성한다.
-- 죽은 상품 ID(koreaagro/11119190020, coupang/8454837497)는 LEGACY_DEAD_URL_TOKENS로
-  선언해 발행 전 가드에서 차단한다.
+  재오픈 전까지 smartstore_url은 비워 두며, 새 스토어 주소가 확정되면 채운다.
+- 죽은 상품 ID(koreaagro/11119190020, coupang/8454837497)와 폐쇄된 petschury 스토어는
+  LEGACY_DEAD_URL_TOKENS로 선언해 발행 전 가드에서 차단한다.
 """
 
 import datetime
@@ -43,6 +44,7 @@ DEFAULT_STORE_KEYS: Tuple[str, ...] = ("kakao", "coupang", "gmarket")
 LEGACY_DEAD_URL_TOKENS: Tuple[str, ...] = (
     "koreaagro/products/11119190020",
     "vp/products/8454837497",
+    "smartstore.naver.com/petschury",
 )
 
 # 일시중지 기간에 발행물에서 지워야 하는 스마트스토어 흔적(링크 키·문구·도메인)

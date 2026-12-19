@@ -1,4 +1,6 @@
 // (주)한국아그로 ParvoGel 공식 온라인 판매 채널 (브랜드 분리 준수)
+// 네이버 스마트스토어는 2026-12-14 폐쇄(구 petschury 스토어) 후 2027-01-15 새 이름으로 재오픈 예정.
+// 현재 판매 채널은 쿠팡·G마켓·톡스토어(카카오쇼핑) 외 공식 입점몰.
 export const PARVOGEL_BRAND = {
   nameKr: '파보겔',
   nameEn: 'ParvoGel',
@@ -15,13 +17,6 @@ export const OFFICIAL_STORES = [
     badge: '로켓/빠른배송',
     color: 'from-[#E42535] to-[#C81E2B]',
     url: 'https://www.coupang.com/vp/products/9690739565?itemId=28983118193&vendorItemId=95912261090',
-  },
-  {
-    id: 'naver',
-    name: '네이버 스마트스토어',
-    badge: 'N페이 적립',
-    color: 'from-[#03C75A] to-[#02A54B]',
-    url: 'https://smartstore.naver.com/petschury/products/13718496355',
   },
   {
     id: 'gmarket',
@@ -62,7 +57,6 @@ export const OFFICIAL_STORES = [
 
 export const PURCHASE_MARKET_OPTIONS = [
   { id: 'coupang', label: '쿠팡' },
-  { id: 'naver', label: '네이버 스마트스토어' },
   { id: 'gmarket', label: 'G마켓' },
   { id: 'kakaoStore', label: '카카오스토어' },
   { id: 'toss', label: '토스쇼핑' },
