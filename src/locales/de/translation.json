@@ -405,11 +405,11 @@
     "requiredFieldsAlert": "Klinikname, Ansprechpartner und Telefonnummer sind Pflichtfelder.",
     "fastTrackTitle": "Fast Next-Day Delivery & Easy Card Payment",
     "fastTrackBadge": "Official Direct Mall Dispatch",
-    "fastTrackDesc": "Neben Bestellungen ohne Konto sind sofortige und einfache Käufe über Kakao Shopping (KakaoPay), Coupang Express-Lieferung und Naver Smart Store möglich.",
+    "fastTrackDesc": "Neben Bestellungen ohne Konto sind sofortige und einfache Käufe über TalkStore (TalkStorePay), Coupang Express-Lieferung und Naver Smart Store möglich.",
     "coupangBtn": "Coupang Rocket Delivery",
     "smartstoreBtn": "Naver SmartStore (Naver Pay)",
-    "kakaoBtn": "Kakao Shopping (Talk Deal)",
-    "kakaoQr": "Kakao Shopping Bestellung",
+    "kakaoBtn": "TalkStore (Talk Deal)",
+    "kakaoQr": "TalkStore Bestellung",
     "bankAccount": "NH Bank 301-0133-0281-01",
     "bankGuideTitle": "Anleitung zur Einzahlung ohne Konto",
     "bankHolder": "Kontoinhaber: Hankook Agro Co., Ltd.",
@@ -423,7 +423,7 @@
     "phoneTitle": "Format 010-1234-5678",
     "qtyInvalidAlert": "Bitte geben Sie eine Menge als ganze Zahl zwischen 1 und 100 ein.",
     "recipientName": "Name des Empfängers",
-    "subtitlePaused": "Bestellen Sie bequem über Kakao Shopping, Coupang Rocket Delivery oder Gmarket Official oder nutzen Sie die direkte Banküberweisung."
+    "subtitlePaused": "Bestellen Sie bequem über TalkStore, Coupang Rocket Delivery oder Gmarket Official oder nutzen Sie die direkte Banküberweisung."
   },
   "footer": {
     "desc": "Neuer Standard für neonatale Durchfallpflege aller Nutztiere. Überlebensrate mit ultrafeiner Montmorillonit schützen.",
@@ -447,7 +447,7 @@
     "business": "Unternehmensinfo",
     "coupang": "Coupang",
     "naver": "Naver Shopping",
-    "kakao": "Kakao Shopping",
+    "kakao": "TalkStore",
     "emailAria": "E-Mail-Anfrage",
     "kakaoChannelLink": "KakaoTalk 1:1 Beratung / Kanal hinzufügen",
     "qrOrderGuide": "Sofortige Bestellung mit der Smartphone-Kamera"
@@ -471,7 +471,7 @@
     "buyBtn": "🚀 Kaufen auf Coupang Rocket",
     "consultBtn": "📦 Großhandel / Direktbestellung Anfrage",
     "navAria": "Schneller Kauf und Beratung im unteren Menü",
-    "kakaoShort": "Kakao",
+    "kakaoShort": "TalkStore",
     "coupangShort": "Coupang",
     "naverShort": "Naver",
     "chatShort": "Chat",
@@ -738,8 +738,8 @@
     "naverCta": "Naver Smart Store",
     "naverAria": "Zur Naver Smart Store Kaufseite wechseln (neues Fenster)",
     "kakaoSub": "KakaoPay einfache Zahlung·Talk Deal",
-    "kakaoCta": "Kakao Shopping",
-    "kakaoAria": "Zur Kakao Shopping Kaufseite wechseln (neues Fenster)",
+    "kakaoCta": "TalkStore",
+    "kakaoAria": "Zur TalkStore Kaufseite wechseln (neues Fenster)",
     "officialTag": "Offizieller Shop",
     "fastTag": "Schnelle Lieferung",
     "kakaoTag": "Talk Deal",
@@ -750,9 +750,9 @@
     "openNewWindow": "Zur Kaufseite wechseln (neues Fenster)",
     "moreMallsLink": "Toss · Gmarket · Auction · 11st Offizieller Shop Alle anzeigen",
     "headerBuyCta": "Sofortkauf im offiziellen Shop",
-    "headerBuyBadge": "Kakao·Coupang·Naver",
-    "kakaoDirectCta": "Direktkauf bei KakaoShopping",
-    "naverPausedNotice": "※ Naver Smart Store wird voraussichtlich am 15. Januar 2027 unter neuem Namen wiedereröffnet. Bis dahin können Sie über Coupang, Gmarket oder TalkStore (Kakao Shopping) bestellen."
+    "headerBuyBadge": "TalkStore·Coupang·Gmarket",
+    "kakaoDirectCta": "Direktkauf bei TalkStore",
+    "naverPausedNotice": "※ Naver Smart Store wird voraussichtlich am 15. Januar 2027 unter neuem Namen wiedereröffnet. Bis dahin können Sie über Coupang, Gmarket oder TalkStore (TalkStore) bestellen."
   },
   "videoSection": {
     "badge": "28 Sekunden Aufzeichnung aus der tatsächlichen Klinik von Hanam Love Animal Hospital",
@@ -788,7 +788,7 @@
     "a6": "**Ja, es kann auch kleinen Haustieren gefüttert werden.**\n\n- **Papageien/kleine Vögel:** Tragen Sie **1-2 Tropfen (0,1-0,2 ml)** leicht auf die Schnabelspitze auf oder verdünnen Sie es in Babybrei oder Wasser\n- **Hamster/Meerschweinchen/Igel:** Tragen Sie eine kleine Menge auf den Mund auf, um die Selbstaufnahme zu fördern\n- **Reptilien und andere spezielle Tiere:** Mischen Sie es in Babybrei oder Wasser\n\nDa es sich um ein physikalisches Beschichtungs- und Adsorptionsprinzip mit einer Absorptionsrate von 0% handelt, ist die Belastung für kleine Tiere gering.",
     "a7": "**Empfohlene Tagesdosis nach Gewicht (1 Pumpenstoß = ca. 1 ml):**\n\n| Ziel / Gewicht | Gesamtdosis pro Tag | Fütterungsfrequenz | Fütterungstipps |\n|------|----------|-----------|-----|\n| 1-3 kg (sehr klein) | 1-2 ml | 1-2 Mal täglich | Leicht auf Mund oder Vorderpfote auftragen |\n| 3-5 kg (klein) | 2-4 ml | 2 Mal täglich | Morgens und abends 1 Pumpe |\n| 5-15 kg (mittel) | 4-8 ml | 2-4 Mal täglich | 2-4 ml pro 5 kg Körpergewicht |\n| 15 kg+ (groß) | 8-12 ml | 3-4 Mal täglich | Aufteilen |\n| Katze (alle Altersgruppen) | 1-2 ml | 1-2 Mal täglich | Auf Zahnfleisch oder Vorderpfote |\n| Papagei/kleine Vögel | 0,1-0,3 ml | 2-3 Mal täglich | 1-2 Tropfen auf die Schnabelspitze |\n\n**Bei intensiver Pflege:** 1-2 Pumpen alle 2-4 Stunden in kleinen Mengen füttern (bei schweren Symptomen Tierarzt aufsuchen)\n**Für die tägliche Darmpflege:** 1 Pumpe 1-2 Mal täglich",
     "a8": "**Die Wirkmechanismen sind völlig unterschiedlich.**\n\n| Kategorie | Allgemeine chemische Antidiarrhoika | ParvoGel (Ergänzungsfuttermittel) |\n|------|------------------|--------|\n| **Wirkungsweise** | **Erzwingt die Hemmung** der Darmbewegung | **Bedeckt die Darmmukosa + hilft bei der Ausscheidung schädlicher Substanzen** |\n| **Darmtoxine** | **Risiko der Verweildauer** im Darm | Hilft bei der **Ausscheidung mit dem Stuhl** |\n| **Metabolische Belastung** | **Mögliche Belastung** für Leber und Nieren | **0% Absorption (geringe Belastung)** |\n| **Fütterungsbequemlichkeit** | Stress durch Zwangsverabreichung mit Spritze | 1 Sekunde Pumpen, **Selbstaufnahme fördern** |\n| **Anwendungsbereich** | Vorsicht bei jungen und älteren Tieren | **Sichere Fütterung für alle Altersgruppen von Haustieren** |\n\nParvoGel hilft nicht, die Darmbewegung gewaltsam zu stoppen, sondern unterstützt den Schutz der Darmmukosa und die physische Ausscheidung schädlicher Substanzen.",
-    "a9": "**Sie können das Originalprodukt bei den offiziellen Online-Verkaufsstellen von Hankook Agro kaufen:**\n\n1. **Kakao Shopping** (KakaoPay einfache Zahlung)\n2. **Coupang Rocket Delivery** (schnelle Lieferung am nächsten Tag)\n\nAußerdem ist es offiziell bei Gmarket, Auction, 11st und Toss Shopping erhältlich.\n\n\nNaver Smart Store wird voraussichtlich am 15. Januar 2027 unter neuem Namen wiedereröffnet. Bis dahin können Sie über Coupang, Gmarket oder TalkStore (Kakao Shopping) bestellen.\n\n**Hinweis:** Nicht offizielle Verkäufer oder gebrauchte Produkte können die Echtheit und Lagerbedingungen nicht garantieren, daher sollten Sie unbedingt die offiziellen Verkaufsstellen nutzen.\n\nKundenservice Hotline: **02-6949-5708** (Hankook Agro · 1:1 Beratung über den offiziellen KakaoTalk-Kanal möglich)",
+    "a9": "**Sie können das Originalprodukt bei den offiziellen Online-Verkaufsstellen von Hankook Agro kaufen:**\n\n1. **TalkStore** (KakaoPay einfache Zahlung)\n2. **Coupang Rocket Delivery** (schnelle Lieferung am nächsten Tag)\n\nAußerdem ist es offiziell bei Gmarket, Auction, 11st und Toss Shopping erhältlich.\n\n\nNaver Smart Store wird voraussichtlich am 15. Januar 2027 unter neuem Namen wiedereröffnet. Bis dahin können Sie über Coupang, Gmarket oder TalkStore (TalkStore) bestellen.\n\n**Hinweis:** Nicht offizielle Verkäufer oder gebrauchte Produkte können die Echtheit und Lagerbedingungen nicht garantieren, daher sollten Sie unbedingt die offiziellen Verkaufsstellen nutzen.\n\nKundenservice Hotline: **02-6949-5708** (Hankook Agro · 1:1 Beratung über den offiziellen KakaoTalk-Kanal möglich)",
     "badges": {
       "birds": "Vögel/Kleine Tiere",
       "buy": "Kaufhinweise",

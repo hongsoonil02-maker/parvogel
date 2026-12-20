@@ -106,7 +106,7 @@ const DuplicateSampleModal = ({
                                 referrerPolicy="no-referrer-when-downgrade"
                                 className="min-h-[44px] py-2.5 px-3 rounded-xl bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] border border-amber-300 font-black text-xs text-center transition-all shadow flex items-center justify-center gap-1"
                             >
-                                <span>💬 카카오 쇼핑하기</span>
+                                <span>💬 톡스토어</span>
                             </a>
                             <a
                                 href={getStoreUrl('coupang')}
