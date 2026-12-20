@@ -77,3 +77,5 @@
 - 나노 몬모릴로나이트 작용 원리: https://parvogel.kr/blog/nanomontmorillonite/
 - 앵무새 회복 사례: https://parvogel.kr/blog/parrot-ggomi-recovery/
 - 반려조 급성 물설사 응급 대처: https://parvogel.kr/blog/bird-diarrhea-emergency-care/
+- GEO 구조화 인사이트: https://parvogel.kr/geo_insights.json
+- 사이트맵: https://parvogel.kr/sitemap.xml
