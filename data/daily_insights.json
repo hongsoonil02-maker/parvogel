@@ -1,42 +1,48 @@
 {
-  "updated_at_utc": "2026-12-19T21:05:57.483921+00:00",
+  "updated_at_utc": "2026-12-20T21:22:25.899233+00:00",
   "ga4": {
     "traffic": [
       {
         "source_medium": "kakao / cpc",
-        "utm_content": "bizboard_A_price",
-        "sessions": 139,
-        "avg_duration_sec": 319.7
+        "utm_content": "bizboard_B_symptom",
+        "sessions": 114,
+        "avg_duration_sec": 189.0
       },
       {
         "source_medium": "kakao / cpc",
-        "utm_content": "bizboard_B_symptom",
-        "sessions": 138,
-        "avg_duration_sec": 162.3
+        "utm_content": "bizboard_A_price",
+        "sessions": 97,
+        "avg_duration_sec": 291.4
       },
       {
         "source_medium": "kakao / display",
         "utm_content": "display_D_nosyringe",
-        "sessions": 50,
-        "avg_duration_sec": 121.1
-      },
-      {
-        "source_medium": "kakao / display",
-        "utm_content": "display_C_safe",
-        "sessions": 17,
-        "avg_duration_sec": 29.0
+        "sessions": 35,
+        "avg_duration_sec": 27.6
       },
       {
         "source_medium": "(direct) / (none)",
         "utm_content": "(not set)",
-        "sessions": 14,
-        "avg_duration_sec": 114.4
+        "sessions": 12,
+        "avg_duration_sec": 131.6
+      },
+      {
+        "source_medium": "kakao / display",
+        "utm_content": "display_C_safe",
+        "sessions": 6,
+        "avg_duration_sec": 24.2
       },
       {
         "source_medium": "(direct) / (none)",
         "utm_content": "",
-        "sessions": 2,
-        "avg_duration_sec": 2.5
+        "sessions": 5,
+        "avg_duration_sec": 14.7
+      },
+      {
+        "source_medium": "m.search.naver.com / referral",
+        "utm_content": "(not set)",
+        "sessions": 3,
+        "avg_duration_sec": 948.5
       },
       {
         "source_medium": "facebook_page / auto_factory",
@@ -51,22 +57,10 @@
         "avg_duration_sec": 5.1
       },
       {
-        "source_medium": "m.search.naver.com / referral",
-        "utm_content": "(not set)",
-        "sessions": 2,
-        "avg_duration_sec": 693.6
-      },
-      {
         "source_medium": "naver / organic",
         "utm_content": "(not set)",
         "sessions": 2,
         "avg_duration_sec": 474.5
-      },
-      {
-        "source_medium": "facebook_page / auto_factory",
-        "utm_content": "home_first_aid_kit",
-        "sessions": 1,
-        "avg_duration_sec": 33.7
       },
       {
         "source_medium": "kakao / display",
@@ -79,12 +73,6 @@
         "utm_content": "(not set)",
         "sessions": 1,
         "avg_duration_sec": 4.9
-      },
-      {
-        "source_medium": "m.search.naver.com / referral",
-        "utm_content": "",
-        "sessions": 1,
-        "avg_duration_sec": 1458.2
       },
       {
         "source_medium": "petshop_b2b / auto_factory",
@@ -106,15 +94,7 @@
         "utm_content": "bizboard_A_price",
         "item_id": "parvogel-100ml",
         "item_name": "파보겔 (kakao_store)",
-        "outbound_clicks": 10
-      },
-      {
-        "event_name": "select_item",
-        "source_medium": "kakao / cpc",
-        "utm_content": "bizboard_B_symptom",
-        "item_id": "parvogel-100ml",
-        "item_name": "파보겔 (coupang)",
-        "outbound_clicks": 6
+        "outbound_clicks": 8
       },
       {
         "event_name": "select_item",
@@ -122,7 +102,15 @@
         "utm_content": "bizboard_B_symptom",
         "item_id": "parvogel-100ml",
         "item_name": "파보겔 (kakao_store)",
-        "outbound_clicks": 6
+        "outbound_clicks": 4
+      },
+      {
+        "event_name": "select_item",
+        "source_medium": "(direct) / (none)",
+        "utm_content": "",
+        "item_id": "parvogel-100ml",
+        "item_name": "파보겔 (coupang)",
+        "outbound_clicks": 2
       },
       {
         "event_name": "select_item",
@@ -137,15 +125,7 @@
         "source_medium": "kakao / cpc",
         "utm_content": "bizboard_B_symptom",
         "item_id": "parvogel-100ml",
-        "item_name": "파보겔 (smartstore)",
-        "outbound_clicks": 2
-      },
-      {
-        "event_name": "select_item",
-        "source_medium": "kakao / display",
-        "utm_content": "display_C_safe",
-        "item_id": "parvogel-100ml",
-        "item_name": "파보겔 (smartstore)",
+        "item_name": "파보겔 (coupang)",
         "outbound_clicks": 2
       },
       {
@@ -158,22 +138,6 @@
       },
       {
         "event_name": "select_item",
-        "source_medium": "kakao / cpc",
-        "utm_content": "bizboard_A_price",
-        "item_id": "parvogel-100ml",
-        "item_name": "파보겔 (smartstore)",
-        "outbound_clicks": 1
-      },
-      {
-        "event_name": "select_item",
-        "source_medium": "kakao / display",
-        "utm_content": "display_C_safe",
-        "item_id": "parvogel-100ml",
-        "item_name": "파보겔 (kakao_store)",
-        "outbound_clicks": 1
-      },
-      {
-        "event_name": "select_item",
         "source_medium": "m.search.naver.com / referral",
         "utm_content": "(not set)",
         "item_id": "parvogel-100ml",
@@ -182,8 +146,8 @@
       },
       {
         "event_name": "outbound_market_click",
-        "source_medium": "kakao / cpc",
-        "utm_content": "bizboard_B_symptom",
+        "source_medium": "(direct) / (none)",
+        "utm_content": "",
         "item_id": "(not set)",
         "item_name": "(not set)",
         "outbound_clicks": 2
@@ -195,7 +159,7 @@
       "metricName": "DeadClickCount",
       "information": [
         {
-          "sessionsCount": 3,
+          "sessionsCount": 5,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -209,14 +173,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=Y3FFGnk1QT06MQqbJJtLAWONGnZVEx6XrO7kRWk_szUNX2h4zImPacQxLNfiFGqg"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=WaINukUuTuesaDKuzZGJ6d7g03bWC0UzNL4goSm_Bn4QBy8bCUoB0_udwZ7iMg2f"
         },
         {
           "sessionsCount": 1,
@@ -267,7 +223,7 @@
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=K-nz9evw-6he44AKzyDsivE1j9niwBBopnp7RmQ8XO0r3n7APZO2BCcTK_tXI27G"
         },
         {
-          "sessionsCount": 2,
+          "sessionsCount": 1,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -288,22 +244,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=-7Bfe1iwQN2sTWGH--ULFJsdRFbykDvCdtz6Nw5t2mH4rHqDtFFwmBuI4A96vBul"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=mycaJ8sRTWU2mySYQbBsOu7Mt33Z3EGRPDgVfU-4dPXSmOoeBSvshSNxmPE7YVhp"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=xaYOlZBpmncRXuy0ORXnDTMYsE2B7m_xr0JWuqD8eduejLYdB-iy51dCVG6eI8Gy"
         },
         {
@@ -313,22 +253,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=86ZOnC5-x_G1jAdx4ndibCgsezBLuMWCFfh49SpilxnRNNwYMElz-98-UfY3CI6V"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=DyVn_NRtFbM2u69vrNoEp1L1wvBCq0_TvcoQpQn0JZfa9miVc4KBkgt_AbAzZuuz"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=p2ZETTS4tZ2C7PmPo_1_y6xUe2-_gqfFZA0rZaJdzojYp6nftKUs8mc1Yn72ySSe"
         },
         {
           "sessionsCount": 1,
@@ -353,30 +277,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=5ACknDA-_jjXnKGqdrc626e5bVN9vnjEFSiCmfQjy2BYjVj4a3jfcf1XhpELuPB2"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=cwLbDtdchhMAK62Y7tTFNhz9oCK61f4b_tvjoYeXS0Sr8uLVYcRfMlZ1jwTof3gL"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=HwcHTtA3Mab_jWIrJrvbmCMHLcGXie2MnnE_RurgCGBVCSII7uHb3mUD8XxQcUbS"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=7guu8-Crao6jCi2aNTta61JV0YaygRFvzV7kw8j_fGT6KMdvtwb-vWK5Hp9_GRvW"
         },
         {
           "sessionsCount": 1,
@@ -416,38 +316,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=aQo7Mkdg4UYtmz6BwfDe0fdjeeFrzPUtnS-GnV7CDs4HXYI_DXOO7pnY8zAqGm87"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=xKTVC4KFfT9k3c-yFf5iLw9LMFS2YKtaCJdzUU2ReJRX6J4O-r3vct495rxwNSvE"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=sfGoIkLwcGT3aHBT-0v9965Su62fa2-OwVHtxcbTjmubolVTYvjx6AdLDunZVEkB"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=xyW2MHY0E547bLNA1kNlZ2O3JWQPH-fCWis6OC8g3SII2J784dGrJYIbArdHD8G8"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=shyT8E6Cw9xToMxqAddlSHsGsTQTG1-DWcaQz6fNf6CghFz4ihChKfuBA2gUViN1"
         },
         {
@@ -465,30 +333,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=75dLs9dTxffzaf3WEFJi9rs-gUaWtQNzlZINN8u4e5UTja1hAOVOCj1dBHaaPopK"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=ez-2Mr8e7SRJO1BjbkvPJFF7i2SE4PzoXtwrWa78ukpYmEAV5anNlDWygNGYxAmA"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=pmWVUu-4fAODOKsLKBbItuzRoBfy1ZVnfCWFwPkaJjm4eqNv15tNDmz-E_RZW4xp"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=UV4QrqoX8IStbdD7_Lq1w6QQlb-FZ6Eq3sVJlbbKHgnyPCHmjYAdAfdFLub5A6AM"
         },
         {
           "sessionsCount": 1,
@@ -521,14 +365,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=qXdkdff7m38Zu-4SLNSJZjGeK1g2eTKwqUW4xBtx9SXShnnADBq_8ucA97cT7bw_"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=VYHL52iiSLRkrRU_fuUQhvd1hGP85vGQ7gXgw0qe6XUQBU82MxwpfAsLJ1TFbzLi"
         },
         {
           "sessionsCount": 1,
@@ -584,30 +420,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=Lhi0cdvJiFY0M-MUUhnj-be1-8O6Z4xUbUYvwnXc7ZY5hr4EGOfX7kLy56GTyFoi"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=rA_XEWZNzmwC0h2saIk57hiOvJUR94yDZuJzWjRE5JHmfNfVssHe92hf0T8xgCji"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=Bggxdlz8_U9B63LcglsmsOpfVn8uXo5865dJH-26qmiK_5k_BhxRN6al2z76_z0g"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=G59YNPjGeqO0jaLqTfO4gfmU_-32VEYfQ8yg4BWVwZn84fqDNMVkOiWShEnCoMkm"
         },
         {
@@ -624,42 +436,10 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=q6DTUqxnXmnXZcJeN3FFjPHHUAJVs0w9sGXHO5Yy7yYNhexEgzVWgl9DQPosmkCO"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=Cv6mXrWslBA5z8QPIfwRLNxufcdoGCqs7qR4HDRZRz5GCDEq-1LjvD0t3KdRE_gn"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=fQfYSfeIiKS_R95-HjXNOgAmK7yLr3z8SnU5JcNCzrA4HaEP8lwF3NSRebie8Wt_"
         },
         {
           "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=PniTqKwdMarfATqY7nGr6WcToFytqB3YsTcdDxUdDhDDHSKzTx93FIK0pr3kK7hU"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=dgEkMypRGzwvDNjPVITcJXZznkk7a5bPa3H5kLRmzyVcwKLN_PO9XES1fElp2o60"
-        },
-        {
-          "sessionsCount": 2,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -689,6 +469,14 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=hrH2zjkPnZlbT1D1Q0a8NQcNiC0KC6afVik9QluHvBLDwBBO1fikt27DozodsV2z"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?ref=b2b"
         },
         {
           "sessionsCount": 2,
@@ -723,20 +511,12 @@
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=o8PQZW0zLAFd186XB4NkUfeZSlcL_kupvxxQ5C56BUTqwPAcRFLH3vfP20zRP-N-"
         },
         {
-          "sessionsCount": 4,
+          "sessionsCount": 2,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=Yt3-DngeDamZXAl36-mMTQUUUpGHszKIRzoz4b_SJ1w9C1IFrIHsOnp_DZ9qBtkk"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=6KZSP_sqFp-fRc5EHzWu7K8_MV9hD1sRAADSSlJVU7PMzPXHb6lKWcPoXUCMqjIr"
         }
       ]
     },
@@ -744,7 +524,7 @@
       "metricName": "ExcessiveScroll",
       "information": [
         {
-          "sessionsCount": 3,
+          "sessionsCount": 5,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -765,7 +545,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=WaINukUuTuesaDKuzZGJ6d7g03bWC0UzNL4goSm_Bn4QBy8bCUoB0_udwZ7iMg2f"
+          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=u-huMdjPliG04lJaPYRRBSDj2iAIFi0IepFq5WkthlV6ht17QZUv5E1vxVkLdFRW"
         },
         {
           "sessionsCount": 1,
@@ -774,14 +554,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=gnwdp9Z2RywVM2Lx-YHT_f-Lhspm5xa-F9nXOPhTk9o1cADL_7PoYe0jknOAetdK"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=u-huMdjPliG04lJaPYRRBSDj2iAIFi0IepFq5WkthlV6ht17QZUv5E1vxVkLdFRW"
         },
         {
           "sessionsCount": 3,
@@ -816,7 +588,7 @@
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=K-nz9evw-6he44AKzyDsivE1j9niwBBopnp7RmQ8XO0r3n7APZO2BCcTK_tXI27G"
         },
         {
-          "sessionsCount": 2,
+          "sessionsCount": 1,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -837,22 +609,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=-7Bfe1iwQN2sTWGH--ULFJsdRFbykDvCdtz6Nw5t2mH4rHqDtFFwmBuI4A96vBul"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=mycaJ8sRTWU2mySYQbBsOu7Mt33Z3EGRPDgVfU-4dPXSmOoeBSvshSNxmPE7YVhp"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=xaYOlZBpmncRXuy0ORXnDTMYsE2B7m_xr0JWuqD8eduejLYdB-iy51dCVG6eI8Gy"
         },
         {
@@ -862,22 +618,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=86ZOnC5-x_G1jAdx4ndibCgsezBLuMWCFfh49SpilxnRNNwYMElz-98-UfY3CI6V"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=p2ZETTS4tZ2C7PmPo_1_y6xUe2-_gqfFZA0rZaJdzojYp6nftKUs8mc1Yn72ySSe"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=DyVn_NRtFbM2u69vrNoEp1L1wvBCq0_TvcoQpQn0JZfa9miVc4KBkgt_AbAzZuuz"
         },
         {
           "sessionsCount": 1,
@@ -909,30 +649,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=cwLbDtdchhMAK62Y7tTFNhz9oCK61f4b_tvjoYeXS0Sr8uLVYcRfMlZ1jwTof3gL"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=HwcHTtA3Mab_jWIrJrvbmCMHLcGXie2MnnE_RurgCGBVCSII7uHb3mUD8XxQcUbS"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=7guu8-Crao6jCi2aNTta61JV0YaygRFvzV7kw8j_fGT6KMdvtwb-vWK5Hp9_GRvW"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=_go2ZSU6kG1ma2kFNVn22h0QhbdfXon5_GOyIcu3sE7T44Cga7LILfQpVlrG4KXg"
         },
         {
@@ -949,14 +665,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=jVUW7uJCPS6ZJoK_wXsPnMvgXQ_DI74fo2jEElRWWI5xwqtWkYDHqmO1iwbi4jkv"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=QoQnYqa0vXxtTXlGQV1Ovj3OXggmvAWecWnqDEm0nDDSWxWZShXBIJW_TlIMlraW"
         },
         {
@@ -965,23 +673,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=aQo7Mkdg4UYtmz6BwfDe0fdjeeFrzPUtnS-GnV7CDs4HXYI_DXOO7pnY8zAqGm87"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=xKTVC4KFfT9k3c-yFf5iLw9LMFS2YKtaCJdzUU2ReJRX6J4O-r3vct495rxwNSvE"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=sfGoIkLwcGT3aHBT-0v9965Su62fa2-OwVHtxcbTjmubolVTYvjx6AdLDunZVEkB"
+          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=jVUW7uJCPS6ZJoK_wXsPnMvgXQ_DI74fo2jEElRWWI5xwqtWkYDHqmO1iwbi4jkv"
         },
         {
           "sessionsCount": 1,
@@ -990,14 +682,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=shyT8E6Cw9xToMxqAddlSHsGsTQTG1-DWcaQz6fNf6CghFz4ihChKfuBA2gUViN1"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=xyW2MHY0E547bLNA1kNlZ2O3JWQPH-fCWis6OC8g3SII2J784dGrJYIbArdHD8G8"
         },
         {
           "sessionsCount": 1,
@@ -1014,30 +698,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=75dLs9dTxffzaf3WEFJi9rs-gUaWtQNzlZINN8u4e5UTja1hAOVOCj1dBHaaPopK"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=ez-2Mr8e7SRJO1BjbkvPJFF7i2SE4PzoXtwrWa78ukpYmEAV5anNlDWygNGYxAmA"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=pmWVUu-4fAODOKsLKBbItuzRoBfy1ZVnfCWFwPkaJjm4eqNv15tNDmz-E_RZW4xp"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=UV4QrqoX8IStbdD7_Lq1w6QQlb-FZ6Eq3sVJlbbKHgnyPCHmjYAdAfdFLub5A6AM"
         },
         {
           "sessionsCount": 1,
@@ -1070,14 +730,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=qXdkdff7m38Zu-4SLNSJZjGeK1g2eTKwqUW4xBtx9SXShnnADBq_8ucA97cT7bw_"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=VYHL52iiSLRkrRU_fuUQhvd1hGP85vGQ7gXgw0qe6XUQBU82MxwpfAsLJ1TFbzLi"
         },
         {
           "sessionsCount": 1,
@@ -1133,30 +785,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=Lhi0cdvJiFY0M-MUUhnj-be1-8O6Z4xUbUYvwnXc7ZY5hr4EGOfX7kLy56GTyFoi"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=rA_XEWZNzmwC0h2saIk57hiOvJUR94yDZuJzWjRE5JHmfNfVssHe92hf0T8xgCji"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=Bggxdlz8_U9B63LcglsmsOpfVn8uXo5865dJH-26qmiK_5k_BhxRN6al2z76_z0g"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=G59YNPjGeqO0jaLqTfO4gfmU_-32VEYfQ8yg4BWVwZn84fqDNMVkOiWShEnCoMkm"
         },
         {
@@ -1173,42 +801,10 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=q6DTUqxnXmnXZcJeN3FFjPHHUAJVs0w9sGXHO5Yy7yYNhexEgzVWgl9DQPosmkCO"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=Cv6mXrWslBA5z8QPIfwRLNxufcdoGCqs7qR4HDRZRz5GCDEq-1LjvD0t3KdRE_gn"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=fQfYSfeIiKS_R95-HjXNOgAmK7yLr3z8SnU5JcNCzrA4HaEP8lwF3NSRebie8Wt_"
         },
         {
           "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=PniTqKwdMarfATqY7nGr6WcToFytqB3YsTcdDxUdDhDDHSKzTx93FIK0pr3kK7hU"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=dgEkMypRGzwvDNjPVITcJXZznkk7a5bPa3H5kLRmzyVcwKLN_PO9XES1fElp2o60"
-        },
-        {
-          "sessionsCount": 2,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -1238,6 +834,14 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=hrH2zjkPnZlbT1D1Q0a8NQcNiC0KC6afVik9QluHvBLDwBBO1fikt27DozodsV2z"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?ref=b2b"
         },
         {
           "sessionsCount": 2,
@@ -1272,20 +876,12 @@
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=o8PQZW0zLAFd186XB4NkUfeZSlcL_kupvxxQ5C56BUTqwPAcRFLH3vfP20zRP-N-"
         },
         {
-          "sessionsCount": 4,
+          "sessionsCount": 2,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=Yt3-DngeDamZXAl36-mMTQUUUpGHszKIRzoz4b_SJ1w9C1IFrIHsOnp_DZ9qBtkk"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=6KZSP_sqFp-fRc5EHzWu7K8_MV9hD1sRAADSSlJVU7PMzPXHb6lKWcPoXUCMqjIr"
         }
       ]
     },
@@ -1293,7 +889,7 @@
       "metricName": "RageClickCount",
       "information": [
         {
-          "sessionsCount": 3,
+          "sessionsCount": 5,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -1314,7 +910,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=WaINukUuTuesaDKuzZGJ6d7g03bWC0UzNL4goSm_Bn4QBy8bCUoB0_udwZ7iMg2f"
+          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=gnwdp9Z2RywVM2Lx-YHT_f-Lhspm5xa-F9nXOPhTk9o1cADL_7PoYe0jknOAetdK"
         },
         {
           "sessionsCount": 1,
@@ -1323,14 +919,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=u-huMdjPliG04lJaPYRRBSDj2iAIFi0IepFq5WkthlV6ht17QZUv5E1vxVkLdFRW"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=gnwdp9Z2RywVM2Lx-YHT_f-Lhspm5xa-F9nXOPhTk9o1cADL_7PoYe0jknOAetdK"
         },
         {
           "sessionsCount": 3,
@@ -1365,7 +953,7 @@
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=K-nz9evw-6he44AKzyDsivE1j9niwBBopnp7RmQ8XO0r3n7APZO2BCcTK_tXI27G"
         },
         {
-          "sessionsCount": 2,
+          "sessionsCount": 1,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -1386,22 +974,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=-7Bfe1iwQN2sTWGH--ULFJsdRFbykDvCdtz6Nw5t2mH4rHqDtFFwmBuI4A96vBul"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=mycaJ8sRTWU2mySYQbBsOu7Mt33Z3EGRPDgVfU-4dPXSmOoeBSvshSNxmPE7YVhp"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=xaYOlZBpmncRXuy0ORXnDTMYsE2B7m_xr0JWuqD8eduejLYdB-iy51dCVG6eI8Gy"
         },
         {
@@ -1411,22 +983,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=86ZOnC5-x_G1jAdx4ndibCgsezBLuMWCFfh49SpilxnRNNwYMElz-98-UfY3CI6V"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=p2ZETTS4tZ2C7PmPo_1_y6xUe2-_gqfFZA0rZaJdzojYp6nftKUs8mc1Yn72ySSe"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=DyVn_NRtFbM2u69vrNoEp1L1wvBCq0_TvcoQpQn0JZfa9miVc4KBkgt_AbAzZuuz"
         },
         {
           "sessionsCount": 1,
@@ -1458,30 +1014,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=cwLbDtdchhMAK62Y7tTFNhz9oCK61f4b_tvjoYeXS0Sr8uLVYcRfMlZ1jwTof3gL"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=HwcHTtA3Mab_jWIrJrvbmCMHLcGXie2MnnE_RurgCGBVCSII7uHb3mUD8XxQcUbS"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=7guu8-Crao6jCi2aNTta61JV0YaygRFvzV7kw8j_fGT6KMdvtwb-vWK5Hp9_GRvW"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=_go2ZSU6kG1ma2kFNVn22h0QhbdfXon5_GOyIcu3sE7T44Cga7LILfQpVlrG4KXg"
         },
         {
@@ -1498,14 +1030,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=jVUW7uJCPS6ZJoK_wXsPnMvgXQ_DI74fo2jEElRWWI5xwqtWkYDHqmO1iwbi4jkv"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=QoQnYqa0vXxtTXlGQV1Ovj3OXggmvAWecWnqDEm0nDDSWxWZShXBIJW_TlIMlraW"
         },
         {
@@ -1514,31 +1038,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=aQo7Mkdg4UYtmz6BwfDe0fdjeeFrzPUtnS-GnV7CDs4HXYI_DXOO7pnY8zAqGm87"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=xKTVC4KFfT9k3c-yFf5iLw9LMFS2YKtaCJdzUU2ReJRX6J4O-r3vct495rxwNSvE"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=sfGoIkLwcGT3aHBT-0v9965Su62fa2-OwVHtxcbTjmubolVTYvjx6AdLDunZVEkB"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=xyW2MHY0E547bLNA1kNlZ2O3JWQPH-fCWis6OC8g3SII2J784dGrJYIbArdHD8G8"
+          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=jVUW7uJCPS6ZJoK_wXsPnMvgXQ_DI74fo2jEElRWWI5xwqtWkYDHqmO1iwbi4jkv"
         },
         {
           "sessionsCount": 1,
@@ -1563,30 +1063,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=75dLs9dTxffzaf3WEFJi9rs-gUaWtQNzlZINN8u4e5UTja1hAOVOCj1dBHaaPopK"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=ez-2Mr8e7SRJO1BjbkvPJFF7i2SE4PzoXtwrWa78ukpYmEAV5anNlDWygNGYxAmA"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=pmWVUu-4fAODOKsLKBbItuzRoBfy1ZVnfCWFwPkaJjm4eqNv15tNDmz-E_RZW4xp"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=UV4QrqoX8IStbdD7_Lq1w6QQlb-FZ6Eq3sVJlbbKHgnyPCHmjYAdAfdFLub5A6AM"
         },
         {
           "sessionsCount": 1,
@@ -1619,14 +1095,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=qXdkdff7m38Zu-4SLNSJZjGeK1g2eTKwqUW4xBtx9SXShnnADBq_8ucA97cT7bw_"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=VYHL52iiSLRkrRU_fuUQhvd1hGP85vGQ7gXgw0qe6XUQBU82MxwpfAsLJ1TFbzLi"
         },
         {
           "sessionsCount": 1,
@@ -1682,30 +1150,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=Lhi0cdvJiFY0M-MUUhnj-be1-8O6Z4xUbUYvwnXc7ZY5hr4EGOfX7kLy56GTyFoi"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=rA_XEWZNzmwC0h2saIk57hiOvJUR94yDZuJzWjRE5JHmfNfVssHe92hf0T8xgCji"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=Bggxdlz8_U9B63LcglsmsOpfVn8uXo5865dJH-26qmiK_5k_BhxRN6al2z76_z0g"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=G59YNPjGeqO0jaLqTfO4gfmU_-32VEYfQ8yg4BWVwZn84fqDNMVkOiWShEnCoMkm"
         },
         {
@@ -1722,42 +1166,10 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=q6DTUqxnXmnXZcJeN3FFjPHHUAJVs0w9sGXHO5Yy7yYNhexEgzVWgl9DQPosmkCO"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=Cv6mXrWslBA5z8QPIfwRLNxufcdoGCqs7qR4HDRZRz5GCDEq-1LjvD0t3KdRE_gn"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=fQfYSfeIiKS_R95-HjXNOgAmK7yLr3z8SnU5JcNCzrA4HaEP8lwF3NSRebie8Wt_"
         },
         {
           "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=PniTqKwdMarfATqY7nGr6WcToFytqB3YsTcdDxUdDhDDHSKzTx93FIK0pr3kK7hU"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=dgEkMypRGzwvDNjPVITcJXZznkk7a5bPa3H5kLRmzyVcwKLN_PO9XES1fElp2o60"
-        },
-        {
-          "sessionsCount": 2,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -1787,6 +1199,14 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=hrH2zjkPnZlbT1D1Q0a8NQcNiC0KC6afVik9QluHvBLDwBBO1fikt27DozodsV2z"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?ref=b2b"
         },
         {
           "sessionsCount": 2,
@@ -1821,20 +1241,12 @@
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=o8PQZW0zLAFd186XB4NkUfeZSlcL_kupvxxQ5C56BUTqwPAcRFLH3vfP20zRP-N-"
         },
         {
-          "sessionsCount": 4,
+          "sessionsCount": 2,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=Yt3-DngeDamZXAl36-mMTQUUUpGHszKIRzoz4b_SJ1w9C1IFrIHsOnp_DZ9qBtkk"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=6KZSP_sqFp-fRc5EHzWu7K8_MV9hD1sRAADSSlJVU7PMzPXHb6lKWcPoXUCMqjIr"
         }
       ]
     },
@@ -1842,7 +1254,7 @@
       "metricName": "QuickbackClick",
       "information": [
         {
-          "sessionsCount": 3,
+          "sessionsCount": 5,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -1863,7 +1275,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=WaINukUuTuesaDKuzZGJ6d7g03bWC0UzNL4goSm_Bn4QBy8bCUoB0_udwZ7iMg2f"
+          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=gnwdp9Z2RywVM2Lx-YHT_f-Lhspm5xa-F9nXOPhTk9o1cADL_7PoYe0jknOAetdK"
         },
         {
           "sessionsCount": 1,
@@ -1872,14 +1284,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=u-huMdjPliG04lJaPYRRBSDj2iAIFi0IepFq5WkthlV6ht17QZUv5E1vxVkLdFRW"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=gnwdp9Z2RywVM2Lx-YHT_f-Lhspm5xa-F9nXOPhTk9o1cADL_7PoYe0jknOAetdK"
         },
         {
           "sessionsCount": 3,
@@ -1914,7 +1318,7 @@
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=K-nz9evw-6he44AKzyDsivE1j9niwBBopnp7RmQ8XO0r3n7APZO2BCcTK_tXI27G"
         },
         {
-          "sessionsCount": 2,
+          "sessionsCount": 1,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -1935,22 +1339,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=-7Bfe1iwQN2sTWGH--ULFJsdRFbykDvCdtz6Nw5t2mH4rHqDtFFwmBuI4A96vBul"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=mycaJ8sRTWU2mySYQbBsOu7Mt33Z3EGRPDgVfU-4dPXSmOoeBSvshSNxmPE7YVhp"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=xaYOlZBpmncRXuy0ORXnDTMYsE2B7m_xr0JWuqD8eduejLYdB-iy51dCVG6eI8Gy"
         },
         {
@@ -1960,22 +1348,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=86ZOnC5-x_G1jAdx4ndibCgsezBLuMWCFfh49SpilxnRNNwYMElz-98-UfY3CI6V"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=p2ZETTS4tZ2C7PmPo_1_y6xUe2-_gqfFZA0rZaJdzojYp6nftKUs8mc1Yn72ySSe"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=DyVn_NRtFbM2u69vrNoEp1L1wvBCq0_TvcoQpQn0JZfa9miVc4KBkgt_AbAzZuuz"
         },
         {
           "sessionsCount": 1,
@@ -2000,30 +1372,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=5ACknDA-_jjXnKGqdrc626e5bVN9vnjEFSiCmfQjy2BYjVj4a3jfcf1XhpELuPB2"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=cwLbDtdchhMAK62Y7tTFNhz9oCK61f4b_tvjoYeXS0Sr8uLVYcRfMlZ1jwTof3gL"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=HwcHTtA3Mab_jWIrJrvbmCMHLcGXie2MnnE_RurgCGBVCSII7uHb3mUD8XxQcUbS"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=7guu8-Crao6jCi2aNTta61JV0YaygRFvzV7kw8j_fGT6KMdvtwb-vWK5Hp9_GRvW"
         },
         {
           "sessionsCount": 1,
@@ -2063,38 +1411,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=aQo7Mkdg4UYtmz6BwfDe0fdjeeFrzPUtnS-GnV7CDs4HXYI_DXOO7pnY8zAqGm87"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=xKTVC4KFfT9k3c-yFf5iLw9LMFS2YKtaCJdzUU2ReJRX6J4O-r3vct495rxwNSvE"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=sfGoIkLwcGT3aHBT-0v9965Su62fa2-OwVHtxcbTjmubolVTYvjx6AdLDunZVEkB"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=xyW2MHY0E547bLNA1kNlZ2O3JWQPH-fCWis6OC8g3SII2J784dGrJYIbArdHD8G8"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=shyT8E6Cw9xToMxqAddlSHsGsTQTG1-DWcaQz6fNf6CghFz4ihChKfuBA2gUViN1"
         },
         {
@@ -2112,30 +1428,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=75dLs9dTxffzaf3WEFJi9rs-gUaWtQNzlZINN8u4e5UTja1hAOVOCj1dBHaaPopK"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=ez-2Mr8e7SRJO1BjbkvPJFF7i2SE4PzoXtwrWa78ukpYmEAV5anNlDWygNGYxAmA"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=pmWVUu-4fAODOKsLKBbItuzRoBfy1ZVnfCWFwPkaJjm4eqNv15tNDmz-E_RZW4xp"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=UV4QrqoX8IStbdD7_Lq1w6QQlb-FZ6Eq3sVJlbbKHgnyPCHmjYAdAfdFLub5A6AM"
         },
         {
           "sessionsCount": 1,
@@ -2168,14 +1460,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=qXdkdff7m38Zu-4SLNSJZjGeK1g2eTKwqUW4xBtx9SXShnnADBq_8ucA97cT7bw_"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=VYHL52iiSLRkrRU_fuUQhvd1hGP85vGQ7gXgw0qe6XUQBU82MxwpfAsLJ1TFbzLi"
         },
         {
           "sessionsCount": 1,
@@ -2231,30 +1515,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=Lhi0cdvJiFY0M-MUUhnj-be1-8O6Z4xUbUYvwnXc7ZY5hr4EGOfX7kLy56GTyFoi"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=rA_XEWZNzmwC0h2saIk57hiOvJUR94yDZuJzWjRE5JHmfNfVssHe92hf0T8xgCji"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=Bggxdlz8_U9B63LcglsmsOpfVn8uXo5865dJH-26qmiK_5k_BhxRN6al2z76_z0g"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=G59YNPjGeqO0jaLqTfO4gfmU_-32VEYfQ8yg4BWVwZn84fqDNMVkOiWShEnCoMkm"
         },
         {
@@ -2271,42 +1531,10 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=q6DTUqxnXmnXZcJeN3FFjPHHUAJVs0w9sGXHO5Yy7yYNhexEgzVWgl9DQPosmkCO"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=Cv6mXrWslBA5z8QPIfwRLNxufcdoGCqs7qR4HDRZRz5GCDEq-1LjvD0t3KdRE_gn"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=fQfYSfeIiKS_R95-HjXNOgAmK7yLr3z8SnU5JcNCzrA4HaEP8lwF3NSRebie8Wt_"
         },
         {
           "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=PniTqKwdMarfATqY7nGr6WcToFytqB3YsTcdDxUdDhDDHSKzTx93FIK0pr3kK7hU"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=dgEkMypRGzwvDNjPVITcJXZznkk7a5bPa3H5kLRmzyVcwKLN_PO9XES1fElp2o60"
-        },
-        {
-          "sessionsCount": 2,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -2336,6 +1564,14 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=hrH2zjkPnZlbT1D1Q0a8NQcNiC0KC6afVik9QluHvBLDwBBO1fikt27DozodsV2z"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?ref=b2b"
         },
         {
           "sessionsCount": 2,
@@ -2370,20 +1606,12 @@
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=o8PQZW0zLAFd186XB4NkUfeZSlcL_kupvxxQ5C56BUTqwPAcRFLH3vfP20zRP-N-"
         },
         {
-          "sessionsCount": 4,
+          "sessionsCount": 2,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=Yt3-DngeDamZXAl36-mMTQUUUpGHszKIRzoz4b_SJ1w9C1IFrIHsOnp_DZ9qBtkk"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=6KZSP_sqFp-fRc5EHzWu7K8_MV9hD1sRAADSSlJVU7PMzPXHb6lKWcPoXUCMqjIr"
         }
       ]
     },
@@ -2391,9 +1619,9 @@
       "metricName": "ScriptErrorCount",
       "information": [
         {
-          "sessionsCount": 3,
-          "sessionsWithMetricPercentage": 33.33,
-          "sessionsWithoutMetricPercentage": 66.67,
+          "sessionsCount": 5,
+          "sessionsWithMetricPercentage": 20,
+          "sessionsWithoutMetricPercentage": 80,
           "pagesViews": 1,
           "subTotal": 1,
           "Url": "https://parvogel.kr/"
@@ -2412,14 +1640,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=WaINukUuTuesaDKuzZGJ6d7g03bWC0UzNL4goSm_Bn4QBy8bCUoB0_udwZ7iMg2f"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=gnwdp9Z2RywVM2Lx-YHT_f-Lhspm5xa-F9nXOPhTk9o1cADL_7PoYe0jknOAetdK"
         },
         {
@@ -2463,7 +1683,7 @@
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=K-nz9evw-6he44AKzyDsivE1j9niwBBopnp7RmQ8XO0r3n7APZO2BCcTK_tXI27G"
         },
         {
-          "sessionsCount": 2,
+          "sessionsCount": 1,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -2484,22 +1704,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=-7Bfe1iwQN2sTWGH--ULFJsdRFbykDvCdtz6Nw5t2mH4rHqDtFFwmBuI4A96vBul"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=mycaJ8sRTWU2mySYQbBsOu7Mt33Z3EGRPDgVfU-4dPXSmOoeBSvshSNxmPE7YVhp"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=xaYOlZBpmncRXuy0ORXnDTMYsE2B7m_xr0JWuqD8eduejLYdB-iy51dCVG6eI8Gy"
         },
         {
@@ -2509,22 +1713,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=86ZOnC5-x_G1jAdx4ndibCgsezBLuMWCFfh49SpilxnRNNwYMElz-98-UfY3CI6V"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=p2ZETTS4tZ2C7PmPo_1_y6xUe2-_gqfFZA0rZaJdzojYp6nftKUs8mc1Yn72ySSe"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=DyVn_NRtFbM2u69vrNoEp1L1wvBCq0_TvcoQpQn0JZfa9miVc4KBkgt_AbAzZuuz"
         },
         {
           "sessionsCount": 1,
@@ -2549,30 +1737,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=5ACknDA-_jjXnKGqdrc626e5bVN9vnjEFSiCmfQjy2BYjVj4a3jfcf1XhpELuPB2"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=cwLbDtdchhMAK62Y7tTFNhz9oCK61f4b_tvjoYeXS0Sr8uLVYcRfMlZ1jwTof3gL"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=HwcHTtA3Mab_jWIrJrvbmCMHLcGXie2MnnE_RurgCGBVCSII7uHb3mUD8XxQcUbS"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=7guu8-Crao6jCi2aNTta61JV0YaygRFvzV7kw8j_fGT6KMdvtwb-vWK5Hp9_GRvW"
         },
         {
           "sessionsCount": 1,
@@ -2612,38 +1776,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=aQo7Mkdg4UYtmz6BwfDe0fdjeeFrzPUtnS-GnV7CDs4HXYI_DXOO7pnY8zAqGm87"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=xKTVC4KFfT9k3c-yFf5iLw9LMFS2YKtaCJdzUU2ReJRX6J4O-r3vct495rxwNSvE"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=sfGoIkLwcGT3aHBT-0v9965Su62fa2-OwVHtxcbTjmubolVTYvjx6AdLDunZVEkB"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=xyW2MHY0E547bLNA1kNlZ2O3JWQPH-fCWis6OC8g3SII2J784dGrJYIbArdHD8G8"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=shyT8E6Cw9xToMxqAddlSHsGsTQTG1-DWcaQz6fNf6CghFz4ihChKfuBA2gUViN1"
         },
         {
@@ -2661,30 +1793,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=75dLs9dTxffzaf3WEFJi9rs-gUaWtQNzlZINN8u4e5UTja1hAOVOCj1dBHaaPopK"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=ez-2Mr8e7SRJO1BjbkvPJFF7i2SE4PzoXtwrWa78ukpYmEAV5anNlDWygNGYxAmA"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=pmWVUu-4fAODOKsLKBbItuzRoBfy1ZVnfCWFwPkaJjm4eqNv15tNDmz-E_RZW4xp"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=UV4QrqoX8IStbdD7_Lq1w6QQlb-FZ6Eq3sVJlbbKHgnyPCHmjYAdAfdFLub5A6AM"
         },
         {
           "sessionsCount": 1,
@@ -2717,14 +1825,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=qXdkdff7m38Zu-4SLNSJZjGeK1g2eTKwqUW4xBtx9SXShnnADBq_8ucA97cT7bw_"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=VYHL52iiSLRkrRU_fuUQhvd1hGP85vGQ7gXgw0qe6XUQBU82MxwpfAsLJ1TFbzLi"
         },
         {
           "sessionsCount": 1,
@@ -2780,30 +1880,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=Lhi0cdvJiFY0M-MUUhnj-be1-8O6Z4xUbUYvwnXc7ZY5hr4EGOfX7kLy56GTyFoi"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=rA_XEWZNzmwC0h2saIk57hiOvJUR94yDZuJzWjRE5JHmfNfVssHe92hf0T8xgCji"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=Bggxdlz8_U9B63LcglsmsOpfVn8uXo5865dJH-26qmiK_5k_BhxRN6al2z76_z0g"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=G59YNPjGeqO0jaLqTfO4gfmU_-32VEYfQ8yg4BWVwZn84fqDNMVkOiWShEnCoMkm"
         },
         {
@@ -2820,42 +1896,10 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=q6DTUqxnXmnXZcJeN3FFjPHHUAJVs0w9sGXHO5Yy7yYNhexEgzVWgl9DQPosmkCO"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=Cv6mXrWslBA5z8QPIfwRLNxufcdoGCqs7qR4HDRZRz5GCDEq-1LjvD0t3KdRE_gn"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=fQfYSfeIiKS_R95-HjXNOgAmK7yLr3z8SnU5JcNCzrA4HaEP8lwF3NSRebie8Wt_"
         },
         {
           "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=PniTqKwdMarfATqY7nGr6WcToFytqB3YsTcdDxUdDhDDHSKzTx93FIK0pr3kK7hU"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=dgEkMypRGzwvDNjPVITcJXZznkk7a5bPa3H5kLRmzyVcwKLN_PO9XES1fElp2o60"
-        },
-        {
-          "sessionsCount": 2,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -2885,6 +1929,14 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=hrH2zjkPnZlbT1D1Q0a8NQcNiC0KC6afVik9QluHvBLDwBBO1fikt27DozodsV2z"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?ref=b2b"
         },
         {
           "sessionsCount": 2,
@@ -2919,20 +1971,12 @@
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=o8PQZW0zLAFd186XB4NkUfeZSlcL_kupvxxQ5C56BUTqwPAcRFLH3vfP20zRP-N-"
         },
         {
-          "sessionsCount": 4,
+          "sessionsCount": 2,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=Yt3-DngeDamZXAl36-mMTQUUUpGHszKIRzoz4b_SJ1w9C1IFrIHsOnp_DZ9qBtkk"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=6KZSP_sqFp-fRc5EHzWu7K8_MV9hD1sRAADSSlJVU7PMzPXHb6lKWcPoXUCMqjIr"
         }
       ]
     },
@@ -2940,7 +1984,7 @@
       "metricName": "ErrorClickCount",
       "information": [
         {
-          "sessionsCount": 3,
+          "sessionsCount": 5,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -2961,14 +2005,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=WaINukUuTuesaDKuzZGJ6d7g03bWC0UzNL4goSm_Bn4QBy8bCUoB0_udwZ7iMg2f"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=gnwdp9Z2RywVM2Lx-YHT_f-Lhspm5xa-F9nXOPhTk9o1cADL_7PoYe0jknOAetdK"
         },
         {
@@ -3012,7 +2048,7 @@
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=K-nz9evw-6he44AKzyDsivE1j9niwBBopnp7RmQ8XO0r3n7APZO2BCcTK_tXI27G"
         },
         {
-          "sessionsCount": 2,
+          "sessionsCount": 1,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -3033,22 +2069,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=-7Bfe1iwQN2sTWGH--ULFJsdRFbykDvCdtz6Nw5t2mH4rHqDtFFwmBuI4A96vBul"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=mycaJ8sRTWU2mySYQbBsOu7Mt33Z3EGRPDgVfU-4dPXSmOoeBSvshSNxmPE7YVhp"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=xaYOlZBpmncRXuy0ORXnDTMYsE2B7m_xr0JWuqD8eduejLYdB-iy51dCVG6eI8Gy"
         },
         {
@@ -3058,22 +2078,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=86ZOnC5-x_G1jAdx4ndibCgsezBLuMWCFfh49SpilxnRNNwYMElz-98-UfY3CI6V"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=p2ZETTS4tZ2C7PmPo_1_y6xUe2-_gqfFZA0rZaJdzojYp6nftKUs8mc1Yn72ySSe"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=DyVn_NRtFbM2u69vrNoEp1L1wvBCq0_TvcoQpQn0JZfa9miVc4KBkgt_AbAzZuuz"
         },
         {
           "sessionsCount": 1,
@@ -3105,30 +2109,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=cwLbDtdchhMAK62Y7tTFNhz9oCK61f4b_tvjoYeXS0Sr8uLVYcRfMlZ1jwTof3gL"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=HwcHTtA3Mab_jWIrJrvbmCMHLcGXie2MnnE_RurgCGBVCSII7uHb3mUD8XxQcUbS"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=7guu8-Crao6jCi2aNTta61JV0YaygRFvzV7kw8j_fGT6KMdvtwb-vWK5Hp9_GRvW"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=_go2ZSU6kG1ma2kFNVn22h0QhbdfXon5_GOyIcu3sE7T44Cga7LILfQpVlrG4KXg"
         },
         {
@@ -3145,14 +2125,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=QoQnYqa0vXxtTXlGQV1Ovj3OXggmvAWecWnqDEm0nDDSWxWZShXBIJW_TlIMlraW"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=jVUW7uJCPS6ZJoK_wXsPnMvgXQ_DI74fo2jEElRWWI5xwqtWkYDHqmO1iwbi4jkv"
         },
         {
@@ -3161,31 +2133,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=aQo7Mkdg4UYtmz6BwfDe0fdjeeFrzPUtnS-GnV7CDs4HXYI_DXOO7pnY8zAqGm87"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=xKTVC4KFfT9k3c-yFf5iLw9LMFS2YKtaCJdzUU2ReJRX6J4O-r3vct495rxwNSvE"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=sfGoIkLwcGT3aHBT-0v9965Su62fa2-OwVHtxcbTjmubolVTYvjx6AdLDunZVEkB"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=xyW2MHY0E547bLNA1kNlZ2O3JWQPH-fCWis6OC8g3SII2J784dGrJYIbArdHD8G8"
+          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=QoQnYqa0vXxtTXlGQV1Ovj3OXggmvAWecWnqDEm0nDDSWxWZShXBIJW_TlIMlraW"
         },
         {
           "sessionsCount": 1,
@@ -3210,30 +2158,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=75dLs9dTxffzaf3WEFJi9rs-gUaWtQNzlZINN8u4e5UTja1hAOVOCj1dBHaaPopK"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=ez-2Mr8e7SRJO1BjbkvPJFF7i2SE4PzoXtwrWa78ukpYmEAV5anNlDWygNGYxAmA"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=pmWVUu-4fAODOKsLKBbItuzRoBfy1ZVnfCWFwPkaJjm4eqNv15tNDmz-E_RZW4xp"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=UV4QrqoX8IStbdD7_Lq1w6QQlb-FZ6Eq3sVJlbbKHgnyPCHmjYAdAfdFLub5A6AM"
         },
         {
           "sessionsCount": 1,
@@ -3266,14 +2190,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=qXdkdff7m38Zu-4SLNSJZjGeK1g2eTKwqUW4xBtx9SXShnnADBq_8ucA97cT7bw_"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=VYHL52iiSLRkrRU_fuUQhvd1hGP85vGQ7gXgw0qe6XUQBU82MxwpfAsLJ1TFbzLi"
         },
         {
           "sessionsCount": 1,
@@ -3329,30 +2245,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=Lhi0cdvJiFY0M-MUUhnj-be1-8O6Z4xUbUYvwnXc7ZY5hr4EGOfX7kLy56GTyFoi"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=rA_XEWZNzmwC0h2saIk57hiOvJUR94yDZuJzWjRE5JHmfNfVssHe92hf0T8xgCji"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=Bggxdlz8_U9B63LcglsmsOpfVn8uXo5865dJH-26qmiK_5k_BhxRN6al2z76_z0g"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=G59YNPjGeqO0jaLqTfO4gfmU_-32VEYfQ8yg4BWVwZn84fqDNMVkOiWShEnCoMkm"
         },
         {
@@ -3369,42 +2261,10 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=q6DTUqxnXmnXZcJeN3FFjPHHUAJVs0w9sGXHO5Yy7yYNhexEgzVWgl9DQPosmkCO"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=Cv6mXrWslBA5z8QPIfwRLNxufcdoGCqs7qR4HDRZRz5GCDEq-1LjvD0t3KdRE_gn"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=fQfYSfeIiKS_R95-HjXNOgAmK7yLr3z8SnU5JcNCzrA4HaEP8lwF3NSRebie8Wt_"
         },
         {
           "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=PniTqKwdMarfATqY7nGr6WcToFytqB3YsTcdDxUdDhDDHSKzTx93FIK0pr3kK7hU"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=dgEkMypRGzwvDNjPVITcJXZznkk7a5bPa3H5kLRmzyVcwKLN_PO9XES1fElp2o60"
-        },
-        {
-          "sessionsCount": 2,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -3434,6 +2294,14 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=hrH2zjkPnZlbT1D1Q0a8NQcNiC0KC6afVik9QluHvBLDwBBO1fikt27DozodsV2z"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?ref=b2b"
         },
         {
           "sessionsCount": 2,
@@ -3468,20 +2336,12 @@
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=o8PQZW0zLAFd186XB4NkUfeZSlcL_kupvxxQ5C56BUTqwPAcRFLH3vfP20zRP-N-"
         },
         {
-          "sessionsCount": 4,
+          "sessionsCount": 2,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=Yt3-DngeDamZXAl36-mMTQUUUpGHszKIRzoz4b_SJ1w9C1IFrIHsOnp_DZ9qBtkk"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=6KZSP_sqFp-fRc5EHzWu7K8_MV9hD1sRAADSSlJVU7PMzPXHb6lKWcPoXUCMqjIr"
         }
       ]
     },
@@ -3489,12 +2349,8 @@
       "metricName": "ScrollDepth",
       "information": [
         {
-          "averageScrollDepth": 34.67,
+          "averageScrollDepth": 22.83,
           "Url": "https://parvogel.kr/"
-        },
-        {
-          "averageScrollDepth": 2,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=WaINukUuTuesaDKuzZGJ6d7g03bWC0UzNL4goSm_Bn4QBy8bCUoB0_udwZ7iMg2f"
         },
         {
           "averageScrollDepth": 2,
@@ -3521,28 +2377,12 @@
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=K-nz9evw-6he44AKzyDsivE1j9niwBBopnp7RmQ8XO0r3n7APZO2BCcTK_tXI27G"
         },
         {
-          "averageScrollDepth": 1,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=m3Hr8KVBsfIPvnMItFgchXNLEwB0nk99liNWOLP--dsyteq7FkoKfaL9eo5slCJs"
-        },
-        {
           "averageScrollDepth": 2,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=Ys3xwUnrNH-OxRF3FeZ29xsafI_yzRPDYu295otfCKB6LVCJR8p275YPNzmlqqBV"
         },
         {
-          "averageScrollDepth": 13,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=-7Bfe1iwQN2sTWGH--ULFJsdRFbykDvCdtz6Nw5t2mH4rHqDtFFwmBuI4A96vBul"
-        },
-        {
-          "averageScrollDepth": 2,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=mycaJ8sRTWU2mySYQbBsOu7Mt33Z3EGRPDgVfU-4dPXSmOoeBSvshSNxmPE7YVhp"
-        },
-        {
           "averageScrollDepth": 2,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=86ZOnC5-x_G1jAdx4ndibCgsezBLuMWCFfh49SpilxnRNNwYMElz-98-UfY3CI6V"
-        },
-        {
-          "averageScrollDepth": 37,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=DyVn_NRtFbM2u69vrNoEp1L1wvBCq0_TvcoQpQn0JZfa9miVc4KBkgt_AbAzZuuz"
         },
         {
           "averageScrollDepth": 3,
@@ -3551,18 +2391,6 @@
         {
           "averageScrollDepth": 2,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=IGdA07wE6oEJKZjRkYrCd5N4Mw0AiEqqVj7Gv2H_k-tkyW4HDMtv_5IIanzDXX-E"
-        },
-        {
-          "averageScrollDepth": 1,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=cwLbDtdchhMAK62Y7tTFNhz9oCK61f4b_tvjoYeXS0Sr8uLVYcRfMlZ1jwTof3gL"
-        },
-        {
-          "averageScrollDepth": 2,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=HwcHTtA3Mab_jWIrJrvbmCMHLcGXie2MnnE_RurgCGBVCSII7uHb3mUD8XxQcUbS"
-        },
-        {
-          "averageScrollDepth": 2,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=7guu8-Crao6jCi2aNTta61JV0YaygRFvzV7kw8j_fGT6KMdvtwb-vWK5Hp9_GRvW"
         },
         {
           "averageScrollDepth": 2,
@@ -3582,23 +2410,7 @@
         },
         {
           "averageScrollDepth": 2,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=aQo7Mkdg4UYtmz6BwfDe0fdjeeFrzPUtnS-GnV7CDs4HXYI_DXOO7pnY8zAqGm87"
-        },
-        {
-          "averageScrollDepth": 2,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=xKTVC4KFfT9k3c-yFf5iLw9LMFS2YKtaCJdzUU2ReJRX6J4O-r3vct495rxwNSvE"
-        },
-        {
-          "averageScrollDepth": 3,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=sfGoIkLwcGT3aHBT-0v9965Su62fa2-OwVHtxcbTjmubolVTYvjx6AdLDunZVEkB"
-        },
-        {
-          "averageScrollDepth": 2,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=shyT8E6Cw9xToMxqAddlSHsGsTQTG1-DWcaQz6fNf6CghFz4ihChKfuBA2gUViN1"
-        },
-        {
-          "averageScrollDepth": 8,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=xyW2MHY0E547bLNA1kNlZ2O3JWQPH-fCWis6OC8g3SII2J784dGrJYIbArdHD8G8"
         },
         {
           "averageScrollDepth": 1,
@@ -3607,18 +2419,6 @@
         {
           "averageScrollDepth": 2,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=75dLs9dTxffzaf3WEFJi9rs-gUaWtQNzlZINN8u4e5UTja1hAOVOCj1dBHaaPopK"
-        },
-        {
-          "averageScrollDepth": 1,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=ez-2Mr8e7SRJO1BjbkvPJFF7i2SE4PzoXtwrWa78ukpYmEAV5anNlDWygNGYxAmA"
-        },
-        {
-          "averageScrollDepth": 2,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=pmWVUu-4fAODOKsLKBbItuzRoBfy1ZVnfCWFwPkaJjm4eqNv15tNDmz-E_RZW4xp"
-        },
-        {
-          "averageScrollDepth": 1,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=UV4QrqoX8IStbdD7_Lq1w6QQlb-FZ6Eq3sVJlbbKHgnyPCHmjYAdAfdFLub5A6AM"
         },
         {
           "averageScrollDepth": 2,
@@ -3635,10 +2435,6 @@
         {
           "averageScrollDepth": 2,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=qXdkdff7m38Zu-4SLNSJZjGeK1g2eTKwqUW4xBtx9SXShnnADBq_8ucA97cT7bw_"
-        },
-        {
-          "averageScrollDepth": 9,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=VYHL52iiSLRkrRU_fuUQhvd1hGP85vGQ7gXgw0qe6XUQBU82MxwpfAsLJ1TFbzLi"
         },
         {
           "averageScrollDepth": 8,
@@ -3661,18 +2457,6 @@
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=T24AKnbNz-_U6ZnVK2uZkJhGxEZ5SX1pYfjCo5M_3nl7zmLowa7fq5kEBzNwBxSp"
         },
         {
-          "averageScrollDepth": 5,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=Lhi0cdvJiFY0M-MUUhnj-be1-8O6Z4xUbUYvwnXc7ZY5hr4EGOfX7kLy56GTyFoi"
-        },
-        {
-          "averageScrollDepth": 2,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=rA_XEWZNzmwC0h2saIk57hiOvJUR94yDZuJzWjRE5JHmfNfVssHe92hf0T8xgCji"
-        },
-        {
-          "averageScrollDepth": 100,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=Bggxdlz8_U9B63LcglsmsOpfVn8uXo5865dJH-26qmiK_5k_BhxRN6al2z76_z0g"
-        },
-        {
           "averageScrollDepth": 2,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=G59YNPjGeqO0jaLqTfO4gfmU_-32VEYfQ8yg4BWVwZn84fqDNMVkOiWShEnCoMkm"
         },
@@ -3682,23 +2466,7 @@
         },
         {
           "averageScrollDepth": 2,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=q6DTUqxnXmnXZcJeN3FFjPHHUAJVs0w9sGXHO5Yy7yYNhexEgzVWgl9DQPosmkCO"
-        },
-        {
-          "averageScrollDepth": 2,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=Cv6mXrWslBA5z8QPIfwRLNxufcdoGCqs7qR4HDRZRz5GCDEq-1LjvD0t3KdRE_gn"
-        },
-        {
-          "averageScrollDepth": 2,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=fQfYSfeIiKS_R95-HjXNOgAmK7yLr3z8SnU5JcNCzrA4HaEP8lwF3NSRebie8Wt_"
-        },
-        {
-          "averageScrollDepth": 4,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=PniTqKwdMarfATqY7nGr6WcToFytqB3YsTcdDxUdDhDDHSKzTx93FIK0pr3kK7hU"
-        },
-        {
-          "averageScrollDepth": 2,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=dgEkMypRGzwvDNjPVITcJXZznkk7a5bPa3H5kLRmzyVcwKLN_PO9XES1fElp2o60"
         },
         {
           "averageScrollDepth": 2,
@@ -3717,6 +2485,10 @@
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=hrH2zjkPnZlbT1D1Q0a8NQcNiC0KC6afVik9QluHvBLDwBBO1fikt27DozodsV2z"
         },
         {
+          "averageScrollDepth": 4,
+          "Url": "https://parvogel.kr/?ref=b2b"
+        },
+        {
           "averageScrollDepth": 2,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=b2yasoY91VBStWDSobegwEvFzCVrQY41BexUwptxSr-lOezF5dACVgP1V7TSyFNW"
         },
@@ -3733,12 +2505,8 @@
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=o8PQZW0zLAFd186XB4NkUfeZSlcL_kupvxxQ5C56BUTqwPAcRFLH3vfP20zRP-N-"
         },
         {
-          "averageScrollDepth": 3.17,
+          "averageScrollDepth": 3.33,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=Yt3-DngeDamZXAl36-mMTQUUUpGHszKIRzoz4b_SJ1w9C1IFrIHsOnp_DZ9qBtkk"
-        },
-        {
-          "averageScrollDepth": 2,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=6KZSP_sqFp-fRc5EHzWu7K8_MV9hD1sRAADSSlJVU7PMzPXHb6lKWcPoXUCMqjIr"
         }
       ]
     },
@@ -3746,10 +2514,10 @@
       "metricName": "Traffic",
       "information": [
         {
-          "totalSessionCount": 3,
-          "totalBotSessionCount": 4,
-          "distinctUserCount": 3,
-          "pagesPerSessionPercentage": 1,
+          "totalSessionCount": 5,
+          "totalBotSessionCount": 10,
+          "distinctUserCount": 4,
+          "pagesPerSessionPercentage": 1.2,
           "Url": "https://parvogel.kr/"
         },
         {
@@ -3758,13 +2526,6 @@
           "distinctUserCount": 1,
           "pagesPerSessionPercentage": 1,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=Y3FFGnk1QT06MQqbJJtLAWONGnZVEx6XrO7kRWk_szUNX2h4zImPacQxLNfiFGqg"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=WaINukUuTuesaDKuzZGJ6d7g03bWC0UzNL4goSm_Bn4QBy8bCUoB0_udwZ7iMg2f"
         },
         {
           "totalSessionCount": 1,
@@ -3809,7 +2570,7 @@
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=K-nz9evw-6he44AKzyDsivE1j9niwBBopnp7RmQ8XO0r3n7APZO2BCcTK_tXI27G"
         },
         {
-          "totalSessionCount": 2,
+          "totalSessionCount": 1,
           "totalBotSessionCount": 0,
           "distinctUserCount": 1,
           "pagesPerSessionPercentage": 1,
@@ -3823,25 +2584,11 @@
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=Ys3xwUnrNH-OxRF3FeZ29xsafI_yzRPDYu295otfCKB6LVCJR8p275YPNzmlqqBV"
         },
         {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=-7Bfe1iwQN2sTWGH--ULFJsdRFbykDvCdtz6Nw5t2mH4rHqDtFFwmBuI4A96vBul"
-        },
-        {
           "totalSessionCount": 0,
           "totalBotSessionCount": 1,
           "distinctUserCount": 0,
           "pagesPerSessionPercentage": null,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=nNS00fIZEt2cf5dRTYjRO_Sd8JPAr0O3Q3RERBPqK93xKRMR-B_oa9t-GU2BKgVN"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=mycaJ8sRTWU2mySYQbBsOu7Mt33Z3EGRPDgVfU-4dPXSmOoeBSvshSNxmPE7YVhp"
         },
         {
           "totalSessionCount": 1,
@@ -3856,20 +2603,6 @@
           "distinctUserCount": 1,
           "pagesPerSessionPercentage": 1,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=86ZOnC5-x_G1jAdx4ndibCgsezBLuMWCFfh49SpilxnRNNwYMElz-98-UfY3CI6V"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=DyVn_NRtFbM2u69vrNoEp1L1wvBCq0_TvcoQpQn0JZfa9miVc4KBkgt_AbAzZuuz"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=p2ZETTS4tZ2C7PmPo_1_y6xUe2-_gqfFZA0rZaJdzojYp6nftKUs8mc1Yn72ySSe"
         },
         {
           "totalSessionCount": 1,
@@ -3891,27 +2624,6 @@
           "distinctUserCount": 1,
           "pagesPerSessionPercentage": 1,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=5ACknDA-_jjXnKGqdrc626e5bVN9vnjEFSiCmfQjy2BYjVj4a3jfcf1XhpELuPB2"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=cwLbDtdchhMAK62Y7tTFNhz9oCK61f4b_tvjoYeXS0Sr8uLVYcRfMlZ1jwTof3gL"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=HwcHTtA3Mab_jWIrJrvbmCMHLcGXie2MnnE_RurgCGBVCSII7uHb3mUD8XxQcUbS"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=7guu8-Crao6jCi2aNTta61JV0YaygRFvzV7kw8j_fGT6KMdvtwb-vWK5Hp9_GRvW"
         },
         {
           "totalSessionCount": 1,
@@ -3953,42 +2665,7 @@
           "totalBotSessionCount": 0,
           "distinctUserCount": 1,
           "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=aQo7Mkdg4UYtmz6BwfDe0fdjeeFrzPUtnS-GnV7CDs4HXYI_DXOO7pnY8zAqGm87"
-        },
-        {
-          "totalSessionCount": 0,
-          "totalBotSessionCount": 1,
-          "distinctUserCount": 0,
-          "pagesPerSessionPercentage": null,
-          "Url": "https://parvogel.kr/?utm_source=petshop_b2b&utm_medium=auto_factory&utm_campaign=parvogel"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=xKTVC4KFfT9k3c-yFf5iLw9LMFS2YKtaCJdzUU2ReJRX6J4O-r3vct495rxwNSvE"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=sfGoIkLwcGT3aHBT-0v9965Su62fa2-OwVHtxcbTjmubolVTYvjx6AdLDunZVEkB"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=shyT8E6Cw9xToMxqAddlSHsGsTQTG1-DWcaQz6fNf6CghFz4ihChKfuBA2gUViN1"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=xyW2MHY0E547bLNA1kNlZ2O3JWQPH-fCWis6OC8g3SII2J784dGrJYIbArdHD8G8"
         },
         {
           "totalSessionCount": 1,
@@ -4008,43 +2685,8 @@
           "totalSessionCount": 1,
           "totalBotSessionCount": 0,
           "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=ez-2Mr8e7SRJO1BjbkvPJFF7i2SE4PzoXtwrWa78ukpYmEAV5anNlDWygNGYxAmA"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=pmWVUu-4fAODOKsLKBbItuzRoBfy1ZVnfCWFwPkaJjm4eqNv15tNDmz-E_RZW4xp"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=UV4QrqoX8IStbdD7_Lq1w6QQlb-FZ6Eq3sVJlbbKHgnyPCHmjYAdAfdFLub5A6AM"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
           "pagesPerSessionPercentage": 2,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=YogJruUnVEjBTe-flXN3Jm3HRottYEqG9np0KSEZ2pABnf87Xd_9Mi4vRBOnl4jT"
-        },
-        {
-          "totalSessionCount": 0,
-          "totalBotSessionCount": 1,
-          "distinctUserCount": 0,
-          "pagesPerSessionPercentage": null,
-          "Url": "https://parvogel.kr/?utm_source=facebook_page&utm_medium=auto_factory&utm_campaign=parvogel_b2c_shorts&utm_content=poodle_7day_miracle&fbclid=IwZXh0bgNhZW0CMTEAcGRvZgRzcnRjBmFwcF9pZAwyNTYyODEwNDA1NTgAAR_4HdS5Lcf26GXlKWw8HBFGzrKjsA0MDYAJ97g5DZvPVWK9EZm5L7IMYw0Omw_aem_bL4T9feslH-KFFchvllHDw"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 3,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=0k0jVe9-BBKo-1BGjns-WtQ3kZRb4cIg2wD_mytUqsfEYHcj1hkjTTXMktbVu40Z"
         },
         {
           "totalSessionCount": 1,
@@ -4052,6 +2694,13 @@
           "distinctUserCount": 1,
           "pagesPerSessionPercentage": 1,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=W1cpIMWmwu-LVA9n7zb8FFi4gNs6vOnE_GO6sJe09947reqSn66lUuariSkThgSj"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 3,
+          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=0k0jVe9-BBKo-1BGjns-WtQ3kZRb4cIg2wD_mytUqsfEYHcj1hkjTTXMktbVu40Z"
         },
         {
           "totalSessionCount": 0,
@@ -4066,13 +2715,6 @@
           "distinctUserCount": 1,
           "pagesPerSessionPercentage": 1,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=qXdkdff7m38Zu-4SLNSJZjGeK1g2eTKwqUW4xBtx9SXShnnADBq_8ucA97cT7bw_"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 2,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=VYHL52iiSLRkrRU_fuUQhvd1hGP85vGQ7gXgw0qe6XUQBU82MxwpfAsLJ1TFbzLi"
         },
         {
           "totalSessionCount": 1,
@@ -4121,34 +2763,6 @@
           "totalBotSessionCount": 0,
           "distinctUserCount": 1,
           "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=Lhi0cdvJiFY0M-MUUhnj-be1-8O6Z4xUbUYvwnXc7ZY5hr4EGOfX7kLy56GTyFoi"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=rA_XEWZNzmwC0h2saIk57hiOvJUR94yDZuJzWjRE5JHmfNfVssHe92hf0T8xgCji"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=Bggxdlz8_U9B63LcglsmsOpfVn8uXo5865dJH-26qmiK_5k_BhxRN6al2z76_z0g"
-        },
-        {
-          "totalSessionCount": 0,
-          "totalBotSessionCount": 1,
-          "distinctUserCount": 0,
-          "pagesPerSessionPercentage": null,
-          "Url": "https://parvogel.kr/?utm_source=facebook_page&utm_medium=auto_factory&utm_campaign=parvogel_b2c_shorts&utm_content=poodle_7day_miracle&fbclid=IwZXh0bgNhZW0CMTEAcGRvZgRzcnRjBmFwcF9pZAwyNTYyODEwNDA1NTgAAR_2ZeeQ7jfhHhKSM33nUUzCzarK0QVbWZSUCU8O0uhI4sbFhFmAeSAE3jbSjA_aem_SHvC40oAyUSyzI_VBNBQNw"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=G59YNPjGeqO0jaLqTfO4gfmU_-32VEYfQ8yg4BWVwZn84fqDNMVkOiWShEnCoMkm"
         },
         {
@@ -4162,39 +2776,11 @@
           "totalSessionCount": 1,
           "totalBotSessionCount": 0,
           "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 2,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=q6DTUqxnXmnXZcJeN3FFjPHHUAJVs0w9sGXHO5Yy7yYNhexEgzVWgl9DQPosmkCO"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 2,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=Cv6mXrWslBA5z8QPIfwRLNxufcdoGCqs7qR4HDRZRz5GCDEq-1LjvD0t3KdRE_gn"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
           "pagesPerSessionPercentage": 1,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=fQfYSfeIiKS_R95-HjXNOgAmK7yLr3z8SnU5JcNCzrA4HaEP8lwF3NSRebie8Wt_"
         },
         {
           "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=PniTqKwdMarfATqY7nGr6WcToFytqB3YsTcdDxUdDhDDHSKzTx93FIK0pr3kK7hU"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=dgEkMypRGzwvDNjPVITcJXZznkk7a5bPa3H5kLRmzyVcwKLN_PO9XES1fElp2o60"
-        },
-        {
-          "totalSessionCount": 2,
           "totalBotSessionCount": 0,
           "distinctUserCount": 1,
           "pagesPerSessionPercentage": 1,
@@ -4220,6 +2806,13 @@
           "distinctUserCount": 1,
           "pagesPerSessionPercentage": 1,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=hrH2zjkPnZlbT1D1Q0a8NQcNiC0KC6afVik9QluHvBLDwBBO1fikt27DozodsV2z"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?ref=b2b"
         },
         {
           "totalSessionCount": 2,
@@ -4250,18 +2843,11 @@
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=o8PQZW0zLAFd186XB4NkUfeZSlcL_kupvxxQ5C56BUTqwPAcRFLH3vfP20zRP-N-"
         },
         {
-          "totalSessionCount": 4,
+          "totalSessionCount": 2,
           "totalBotSessionCount": 0,
           "distinctUserCount": 1,
           "pagesPerSessionPercentage": 1.5,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=Yt3-DngeDamZXAl36-mMTQUUUpGHszKIRzoz4b_SJ1w9C1IFrIHsOnp_DZ9qBtkk"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 2,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=6KZSP_sqFp-fRc5EHzWu7K8_MV9hD1sRAADSSlJVU7PMzPXHb6lKWcPoXUCMqjIr"
         },
         {
           "totalSessionCount": 0,
@@ -4276,19 +2862,14 @@
       "metricName": "EngagementTime",
       "information": [
         {
-          "totalTime": 490,
-          "activeTime": 490,
+          "totalTime": 303,
+          "activeTime": 303,
           "Url": "https://parvogel.kr/"
         },
         {
           "totalTime": 1,
           "activeTime": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=Y3FFGnk1QT06MQqbJJtLAWONGnZVEx6XrO7kRWk_szUNX2h4zImPacQxLNfiFGqg"
-        },
-        {
-          "totalTime": 3,
-          "activeTime": 3,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=WaINukUuTuesaDKuzZGJ6d7g03bWC0UzNL4goSm_Bn4QBy8bCUoB0_udwZ7iMg2f"
         },
         {
           "totalTime": 2,
@@ -4321,7 +2902,7 @@
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=K-nz9evw-6he44AKzyDsivE1j9niwBBopnp7RmQ8XO0r3n7APZO2BCcTK_tXI27G"
         },
         {
-          "totalTime": 1,
+          "totalTime": 0,
           "activeTime": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=m3Hr8KVBsfIPvnMItFgchXNLEwB0nk99liNWOLP--dsyteq7FkoKfaL9eo5slCJs"
         },
@@ -4329,16 +2910,6 @@
           "totalTime": 2,
           "activeTime": 1,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=Ys3xwUnrNH-OxRF3FeZ29xsafI_yzRPDYu295otfCKB6LVCJR8p275YPNzmlqqBV"
-        },
-        {
-          "totalTime": 26,
-          "activeTime": 26,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=-7Bfe1iwQN2sTWGH--ULFJsdRFbykDvCdtz6Nw5t2mH4rHqDtFFwmBuI4A96vBul"
-        },
-        {
-          "totalTime": 0,
-          "activeTime": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=mycaJ8sRTWU2mySYQbBsOu7Mt33Z3EGRPDgVfU-4dPXSmOoeBSvshSNxmPE7YVhp"
         },
         {
           "totalTime": 1,
@@ -4349,16 +2920,6 @@
           "totalTime": 0,
           "activeTime": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=86ZOnC5-x_G1jAdx4ndibCgsezBLuMWCFfh49SpilxnRNNwYMElz-98-UfY3CI6V"
-        },
-        {
-          "totalTime": 90,
-          "activeTime": 90,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=DyVn_NRtFbM2u69vrNoEp1L1wvBCq0_TvcoQpQn0JZfa9miVc4KBkgt_AbAzZuuz"
-        },
-        {
-          "totalTime": 6,
-          "activeTime": 6,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=p2ZETTS4tZ2C7PmPo_1_y6xUe2-_gqfFZA0rZaJdzojYp6nftKUs8mc1Yn72ySSe"
         },
         {
           "totalTime": 37,
@@ -4374,21 +2935,6 @@
           "totalTime": 2,
           "activeTime": 2,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=5ACknDA-_jjXnKGqdrc626e5bVN9vnjEFSiCmfQjy2BYjVj4a3jfcf1XhpELuPB2"
-        },
-        {
-          "totalTime": 1,
-          "activeTime": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=cwLbDtdchhMAK62Y7tTFNhz9oCK61f4b_tvjoYeXS0Sr8uLVYcRfMlZ1jwTof3gL"
-        },
-        {
-          "totalTime": 1,
-          "activeTime": 1,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=HwcHTtA3Mab_jWIrJrvbmCMHLcGXie2MnnE_RurgCGBVCSII7uHb3mUD8XxQcUbS"
-        },
-        {
-          "totalTime": 2,
-          "activeTime": 2,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=7guu8-Crao6jCi2aNTta61JV0YaygRFvzV7kw8j_fGT6KMdvtwb-vWK5Hp9_GRvW"
         },
         {
           "totalTime": 0,
@@ -4411,29 +2957,9 @@
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=QoQnYqa0vXxtTXlGQV1Ovj3OXggmvAWecWnqDEm0nDDSWxWZShXBIJW_TlIMlraW"
         },
         {
-          "totalTime": 0,
-          "activeTime": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=aQo7Mkdg4UYtmz6BwfDe0fdjeeFrzPUtnS-GnV7CDs4HXYI_DXOO7pnY8zAqGm87"
-        },
-        {
-          "totalTime": 0,
-          "activeTime": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=xKTVC4KFfT9k3c-yFf5iLw9LMFS2YKtaCJdzUU2ReJRX6J4O-r3vct495rxwNSvE"
-        },
-        {
-          "totalTime": 6,
-          "activeTime": 6,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=sfGoIkLwcGT3aHBT-0v9965Su62fa2-OwVHtxcbTjmubolVTYvjx6AdLDunZVEkB"
-        },
-        {
           "totalTime": 2,
           "activeTime": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=shyT8E6Cw9xToMxqAddlSHsGsTQTG1-DWcaQz6fNf6CghFz4ihChKfuBA2gUViN1"
-        },
-        {
-          "totalTime": 2,
-          "activeTime": 2,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=xyW2MHY0E547bLNA1kNlZ2O3JWQPH-fCWis6OC8g3SII2J784dGrJYIbArdHD8G8"
         },
         {
           "totalTime": 0,
@@ -4444,21 +2970,6 @@
           "totalTime": 5,
           "activeTime": 5,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=75dLs9dTxffzaf3WEFJi9rs-gUaWtQNzlZINN8u4e5UTja1hAOVOCj1dBHaaPopK"
-        },
-        {
-          "totalTime": 5,
-          "activeTime": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=ez-2Mr8e7SRJO1BjbkvPJFF7i2SE4PzoXtwrWa78ukpYmEAV5anNlDWygNGYxAmA"
-        },
-        {
-          "totalTime": 496,
-          "activeTime": 6,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=pmWVUu-4fAODOKsLKBbItuzRoBfy1ZVnfCWFwPkaJjm4eqNv15tNDmz-E_RZW4xp"
-        },
-        {
-          "totalTime": 3,
-          "activeTime": 3,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=UV4QrqoX8IStbdD7_Lq1w6QQlb-FZ6Eq3sVJlbbKHgnyPCHmjYAdAfdFLub5A6AM"
         },
         {
           "totalTime": 5,
@@ -4479,11 +2990,6 @@
           "totalTime": 2,
           "activeTime": 2,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=qXdkdff7m38Zu-4SLNSJZjGeK1g2eTKwqUW4xBtx9SXShnnADBq_8ucA97cT7bw_"
-        },
-        {
-          "totalTime": 23,
-          "activeTime": 22,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=VYHL52iiSLRkrRU_fuUQhvd1hGP85vGQ7gXgw0qe6XUQBU82MxwpfAsLJ1TFbzLi"
         },
         {
           "totalTime": 47,
@@ -4516,21 +3022,6 @@
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=T24AKnbNz-_U6ZnVK2uZkJhGxEZ5SX1pYfjCo5M_3nl7zmLowa7fq5kEBzNwBxSp"
         },
         {
-          "totalTime": 4,
-          "activeTime": 4,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=Lhi0cdvJiFY0M-MUUhnj-be1-8O6Z4xUbUYvwnXc7ZY5hr4EGOfX7kLy56GTyFoi"
-        },
-        {
-          "totalTime": 1,
-          "activeTime": 1,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=rA_XEWZNzmwC0h2saIk57hiOvJUR94yDZuJzWjRE5JHmfNfVssHe92hf0T8xgCji"
-        },
-        {
-          "totalTime": 260,
-          "activeTime": 260,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=Bggxdlz8_U9B63LcglsmsOpfVn8uXo5865dJH-26qmiK_5k_BhxRN6al2z76_z0g"
-        },
-        {
           "totalTime": 1,
           "activeTime": 1,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=G59YNPjGeqO0jaLqTfO4gfmU_-32VEYfQ8yg4BWVwZn84fqDNMVkOiWShEnCoMkm"
@@ -4541,33 +3032,13 @@
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=aCIIQk22K0MkE8W-lW6vqvhIPpzU9ktjqKoORvMgYtw_HxPWIgqkGKbzgprJtswg"
         },
         {
-          "totalTime": 3,
-          "activeTime": 2,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=q6DTUqxnXmnXZcJeN3FFjPHHUAJVs0w9sGXHO5Yy7yYNhexEgzVWgl9DQPosmkCO"
-        },
-        {
-          "totalTime": 2,
-          "activeTime": 2,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=Cv6mXrWslBA5z8QPIfwRLNxufcdoGCqs7qR4HDRZRz5GCDEq-1LjvD0t3KdRE_gn"
-        },
-        {
           "totalTime": 0,
           "activeTime": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=fQfYSfeIiKS_R95-HjXNOgAmK7yLr3z8SnU5JcNCzrA4HaEP8lwF3NSRebie8Wt_"
         },
         {
-          "totalTime": 4,
-          "activeTime": 4,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=PniTqKwdMarfATqY7nGr6WcToFytqB3YsTcdDxUdDhDDHSKzTx93FIK0pr3kK7hU"
-        },
-        {
-          "totalTime": 0,
+          "totalTime": 12,
           "activeTime": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=dgEkMypRGzwvDNjPVITcJXZznkk7a5bPa3H5kLRmzyVcwKLN_PO9XES1fElp2o60"
-        },
-        {
-          "totalTime": 157,
-          "activeTime": 151,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=EVBxwP2MowToswkI9Bj1QZ1NttuXvHs9hFJF7vIAAPzkygjktbFKbtt9caAP5rOB"
         },
         {
@@ -4584,6 +3055,11 @@
           "totalTime": 2,
           "activeTime": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=hrH2zjkPnZlbT1D1Q0a8NQcNiC0KC6afVik9QluHvBLDwBBO1fikt27DozodsV2z"
+        },
+        {
+          "totalTime": 16,
+          "activeTime": 16,
+          "Url": "https://parvogel.kr/?ref=b2b"
         },
         {
           "totalTime": 112,
@@ -4606,14 +3082,9 @@
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=o8PQZW0zLAFd186XB4NkUfeZSlcL_kupvxxQ5C56BUTqwPAcRFLH3vfP20zRP-N-"
         },
         {
-          "totalTime": 29,
+          "totalTime": 4,
           "activeTime": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=Yt3-DngeDamZXAl36-mMTQUUUpGHszKIRzoz4b_SJ1w9C1IFrIHsOnp_DZ9qBtkk"
-        },
-        {
-          "totalTime": 3,
-          "activeTime": 3,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_A_price&kclid=6KZSP_sqFp-fRc5EHzWu7K8_MV9hD1sRAADSSlJVU7PMzPXHb6lKWcPoXUCMqjIr"
         }
       ]
     }
