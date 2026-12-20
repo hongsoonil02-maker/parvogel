@@ -51,7 +51,7 @@ const CertifiedBusinessNoticeModal = ({
                                     소중한 반려견의 급성 장염·설사 빠른 회복이 필요하신가요?
                                 </p>
                                 <p className="text-slate-700">
-                                    1~2병 단위의 즉시 가정용 상비 구매는 <strong>카카오 쇼핑하기</strong>, <strong>쿠팡 로켓배송</strong> 및 <strong>G마켓 공식몰</strong>을 통해 가장 빠르고 안전하게 당일 출고로 받아보실 수 있습니다. 네이버 스마트스토어는 2027년 1월 15일 재오픈 예정입니다.
+                                    1~2병 단위의 즉시 가정용 상비 구매는 <strong>톡스토어</strong>, <strong>쿠팡 로켓배송</strong> 및 <strong>G마켓 공식몰</strong>을 통해 가장 빠르고 안전하게 당일 출고로 받아보실 수 있습니다. 네이버 스마트스토어는 2027년 1월 15일 재오픈 예정입니다.
                                 </p>
                             </div>
                         </div>
@@ -64,7 +64,7 @@ const CertifiedBusinessNoticeModal = ({
                                 referrerPolicy="no-referrer-when-downgrade"
                                 className="min-h-[44px] py-2.5 px-3 rounded-xl bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] border border-amber-300 font-black text-xs sm:text-sm text-center transition-all shadow flex items-center justify-center gap-1"
                             >
-                                <span>💬 카카오 쇼핑</span>
+                                <span>💬 톡스토어</span>
                             </a>
                             <a
                                 href={getStoreUrl('coupang')}

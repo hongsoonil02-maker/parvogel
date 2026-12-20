@@ -93,7 +93,11 @@ function getGTM() {
 function pushGTM(eventName, parameters = {}) {
     const gtm = getGTM();
     if (gtm) {
-        gtm.push({ event: eventName, ...parameters });
+        try {
+            gtm.push({ event: eventName, ...parameters });
+        } catch {
+            /* dataLayer를 사용할 수 없는 환경에서도 클릭 이동은 막지 않는다 */
+        }
     }
 }
 
@@ -137,40 +141,74 @@ export function trackKakaoViewContent(contentId = 'parvogel_golden_time') {
  * 이 사이트에는 장바구니가 없고 마켓 결제는 카카오 픽셀이 볼 수 없으므로,
  * px.addToCart / px.participation / px.purchase 같은 카카오 픽셀 전환 신호는
  * 이 함수에서 일절 발화하지 않는다(가짜 전환이 캠페인 학습·상품 카탈로그를 오염시킴).
- * 남기는 계측: GA4 select_item, GTM dataLayer, Clarity 클릭 이벤트.
+ * 남기는 계측: GA4 select_item + outbound_market_click, GTM dataLayer outbound_market_click, Clarity 클릭 이벤트.
+ * 모든 호출은 try/catch로 감싸 추적 스크립트 미로드·차단 환경에서도 마켓 이동을 막지 않는다.
  */
 export function trackKakaoMallClick(mallKey, productId = 'parvogel-100ml', placement = 'unknown', platform = 'unknown') {
-    const ga4 = getGA4();
     const unitPrice = getUnitPrice(productId);
 
-    // GA4 select_item with enhanced ecommerce (상품 ID는 마켓별로 쪼개지 않고 단일 상품 ID 유지)
-    if (ga4) {
-        ga4('event', 'select_item', {
-            item_list_id: 'official_stores',
-            item_list_name: '공식 입점 쇼핑몰',
-            items: [{
-                item_id: productId,
-                item_name: `파보겔 (${mallKey})`,
-                item_category: '반려동물 보조사료',
-                item_variant: mallKey,
-                price: unitPrice,
-                quantity: 1,
-                index: 0,
-            }]
-        });
+    let utm = {};
+    try {
+        utm = getCurrentUtmParams() || {};
+    } catch {
+        utm = {};
     }
-    pushGTM('outbound_market_click', { market_name: mallKey, product_id: productId, button_location: placement, platform });
+
+    // GA4: select_item(향상된 전자상거래) + outbound_market_click(마켓 이탈 핵심 지표)
+    // 상품 ID는 마켓별로 쪼개지 않고 단일 상품 ID 유지
+    const ga4 = getGA4();
+    if (ga4) {
+        try {
+            ga4('event', 'select_item', {
+                item_list_id: 'official_stores',
+                item_list_name: '공식 입점 쇼핑몰',
+                items: [{
+                    item_id: productId,
+                    item_name: `파보겔 (${mallKey})`,
+                    item_category: '반려동물 보조사료',
+                    item_variant: mallKey,
+                    price: unitPrice,
+                    quantity: 1,
+                    index: 0,
+                }]
+            });
+            ga4('event', 'outbound_market_click', {
+                market_name: mallKey,
+                product_id: productId,
+                button_location: placement,
+                platform,
+                value: unitPrice,
+                currency: 'KRW',
+                ...utm,
+            });
+        } catch {
+            /* ignore */
+        }
+    }
+    pushGTM('outbound_market_click', {
+        market_name: mallKey,
+        product_id: productId,
+        button_location: placement,
+        platform,
+        value: unitPrice,
+        currency: 'KRW',
+        ...utm,
+    });
 
     // Clarity with enhanced context
-    const pillar = detectContentPillar();
-    const version = detectVersion();
-    clarityEvent(`mall_click_${mallKey}`, {
-        placement,
-        productId,
-        platform,
-        pillar,
-        version
-    });
+    try {
+        const pillar = detectContentPillar();
+        const version = detectVersion();
+        clarityEvent(`mall_click_${mallKey}`, {
+            placement,
+            productId,
+            platform,
+            pillar,
+            version
+        });
+    } catch {
+        /* ignore */
+    }
 }
 
 export function trackKakaoChannelChat() {
@@ -430,10 +468,17 @@ export function installGlobalKakaoLinkTracker() {
 
         const matchResult = matchMall(href);
         if (matchResult) {
+            // 같은 클릭 이벤트가 중복 발화되지 않도록 이벤트 단위 가드
+            if (e.__pvOutboundTracked) return;
+            e.__pvOutboundTracked = true;
             const { key: mallKey, platform } = matchResult;
             const productId = anchor.getAttribute('data-product-id') || 'parvogel-100ml';
             const placement = getPlacement(anchor);
-            trackKakaoMallClick(mallKey, productId, placement, platform);
+            try {
+                trackKakaoMallClick(mallKey, productId, placement, platform);
+            } catch {
+                /* 추적 실패가 마켓 이동을 막지 않게 한다 */
+            }
             return;
         }
         

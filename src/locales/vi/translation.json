@@ -405,11 +405,11 @@
     "requiredFieldsAlert": "Tên bệnh viện, người liên hệ và số điện thoại là các trường bắt buộc.",
     "fastTrackTitle": "Fast Next-Day Delivery & Easy Card Payment",
     "fastTrackBadge": "Official Direct Mall Dispatch",
-    "fastTrackDesc": "Ngoài đặt hàng chuyển khoản không cần tài khoản, bạn có thể mua ngay lập tức qua Kakao Shopping (KakaoPay) · Giao hàng nhanh Coupang · Cửa hàng thông minh Naver.",
+    "fastTrackDesc": "Ngoài đặt hàng chuyển khoản không cần tài khoản, bạn có thể mua ngay lập tức qua TalkStore (TalkStorePay) · Giao hàng nhanh Coupang · Cửa hàng thông minh Naver.",
     "coupangBtn": "Coupang Rocket Delivery",
     "smartstoreBtn": "Naver SmartStore (Naver Pay)",
-    "kakaoBtn": "Mua sắm qua Kakao (Deal Talk)",
-    "kakaoQr": "Đặt hàng qua Kakao Shopping",
+    "kakaoBtn": "Mua sắm qua TalkStore (Deal Talk)",
+    "kakaoQr": "Đặt hàng qua TalkStore",
     "bankAccount": "Nonghyup 301-0133-0281-01",
     "bankGuideTitle": "Hướng dẫn chuyển khoản không cần tài khoản",
     "bankHolder": "Chủ tài khoản: Công ty Hankook Agro",
@@ -423,7 +423,7 @@
     "phoneTitle": "Định dạng 010-1234-5678",
     "qtyInvalidAlert": "Vui lòng nhập số lượng là số nguyên từ 1~100.",
     "recipientName": "Tên người nhận",
-    "subtitlePaused": "Bạn có thể đặt hàng dễ dàng trên Kakao Shopping, Coupang Rocket Delivery hoặc Gmarket Official, hoặc đặt hàng trực tiếp bằng chuyển khoản ngân hàng."
+    "subtitlePaused": "Bạn có thể đặt hàng dễ dàng trên TalkStore, Coupang Rocket Delivery hoặc Gmarket Official, hoặc đặt hàng trực tiếp bằng chuyển khoản ngân hàng."
   },
   "footer": {
     "desc": "Tiêu chuẩn mới chăm sóc tiêu chảy sơ sinh mọi gia súc. Bảo vệ tỷ lệ sống sót bằng montmorillonite siêu mịn.",
@@ -447,7 +447,7 @@
     "business": "Thông tin doanh nghiệp",
     "coupang": "Coupang",
     "naver": "Naver Shopping",
-    "kakao": "Mua sắm trên Kakao",
+    "kakao": "Mua sắm trên TalkStore",
     "emailAria": "Liên hệ qua email",
     "kakaoChannelLink": "Tư vấn 1:1 qua KakaoTalk / Thêm kênh",
     "qrOrderGuide": "Đặt hàng ngay bằng camera smartphone"
@@ -471,7 +471,7 @@
     "buyBtn": "🚀 Mua Trên Coupang Rocket",
     "consultBtn": "📦 Tư Vấn Đặt Hàng Sỉ / Trực Tiếp",
     "navAria": "Menu dưới cho mua sắm nhanh và tư vấn",
-    "kakaoShort": "Kakao",
+    "kakaoShort": "TalkStore",
     "coupangShort": "Coupang",
     "naverShort": "Naver",
     "chatShort": "Chat",
@@ -738,8 +738,8 @@
     "naverCta": "Naver Smart Store",
     "naverAria": "Chuyển đến trang mua hàng Naver Smart Store (cửa sổ mới)",
     "kakaoSub": "Thanh toán dễ dàng qua KakaoPay·Tock Deal",
-    "kakaoCta": "Mua sắm Kakao",
-    "kakaoAria": "Chuyển đến trang mua hàng Kakao Shopping (cửa sổ mới)",
+    "kakaoCta": "TalkStore",
+    "kakaoAria": "Chuyển đến trang mua hàng TalkStore (cửa sổ mới)",
     "officialTag": "Cửa hàng chính thức",
     "fastTag": "Giao hàng nhanh",
     "kakaoTag": "Tock Deal",
@@ -750,9 +750,9 @@
     "openNewWindow": "Chuyển đến trang mua hàng (cửa sổ mới)",
     "moreMallsLink": "Toss · Gmarket · Auction · Xem tất cả cửa hàng chính thức 11st",
     "headerBuyCta": "Mua ngay tại cửa hàng chính thức",
-    "headerBuyBadge": "Kakao·Coupang·Naver",
-    "kakaoDirectCta": "Mua ngay Kakao Shopping",
-    "naverPausedNotice": "※ Naver Smart Store dự kiến mở lại vào ngày 15 tháng 1 năm 2027 với tên mới. Trong thời gian này, hãy mua qua Coupang, Gmarket hoặc TalkStore (Kakao Shopping)."
+    "headerBuyBadge": "TalkStore·Coupang·Gmarket",
+    "kakaoDirectCta": "Mua ngay TalkStore",
+    "naverPausedNotice": "※ Naver Smart Store dự kiến mở lại vào ngày 15 tháng 1 năm 2027 với tên mới. Trong thời gian này, hãy mua qua Coupang, Gmarket hoặc TalkStore (TalkStore)."
   },
   "videoSection": {
     "badge": "Ghi lại 28 giây thực tế tại Bệnh viện Thú y Sarang",
@@ -788,7 +788,7 @@
     "a6": "**Có, có thể cho ăn cho thú cưng nhỏ.**\n\n- **Chim vẹt/thú cưng nhỏ:** chỉ cần thoa nhẹ **1~2 giọt (0.1~0.2ml)** vào đầu mỏ hoặc pha loãng với thức ăn dặm hoặc nước\n- **Chuột hamster/nhím:** thoa nhẹ **một hạt đậu** vào mép để khuyến khích tự ăn\n- **Động vật đặc biệt như bò sát:** pha loãng với thức ăn dặm hoặc nước để cho ăn\n\nVới nguyên lý bao bọc và hấp thụ vật lý có tỷ lệ hấp thụ 0%, ít gây gánh nặng cho gan và thận của động vật nhỏ.",
     "a7": "**Liều lượng khuyến nghị hàng ngày theo trọng lượng (1 lần bơm = khoảng 1ml):**\n\n| Đối tượng / Trọng lượng | Tổng lượng hàng ngày | Số lần cho ăn | Mẹo cho ăn |\n|------|----------|-----------|-----|\n| 1~3kg (siêu nhỏ) | 1~2ml | 1~2 lần/ngày | Thoa nhẹ vào mép hoặc chân trước |\n| 3~5kg (nhỏ) | 2~4ml | 2 lần/ngày | 1 bơm vào buổi sáng và tối |\n| 5~15kg (vừa) | 4~8ml | 2~4 lần/ngày | 2~4ml cho mỗi 5kg trọng lượng |\n| 15kg+ (lớn) | 8~12ml | 3~4 lần/ngày | Chia nhỏ để cho ăn |\n| Mèo (mọi độ tuổi) | 1~2ml | 1~2 lần/ngày | Thoa vào nướu hoặc chân trước |\n| Chim vẹt/chim nhỏ | 0.1~0.3ml | 2~3 lần/ngày | 1~2 giọt vào đầu mỏ |\n\n**Chăm sóc tập trung:** cho ăn 1~2 bơm mỗi 2~4 giờ (kết hợp với khám thú y nếu có triệu chứng nghiêm trọng)\n**Chăm sóc ruột hàng ngày:** 1 bơm 1~2 lần/ngày",
     "a8": "**Cơ chế tác động hoàn toàn khác nhau.**\n\n| Phân loại | Thuốc chống tiêu chảy hóa học thông thường | ParvoGel (bổ sung thức ăn) |\n|------|------------------|--------|\n| **Cách tác động** | **Cưỡng chế ức chế** nhu động ruột | **Bao bọc niêm mạc ruột + Hỗ trợ thải độc** |\n| **Độc tố trong ruột** | **Có nguy cơ lưu lại** trong ruột | **Hỗ trợ thải ra** cùng với phân |\n| **Gánh nặng chuyển hóa** | Có thể gây **gánh nặng chuyển hóa** ở gan và thận | **0% hấp thụ (ít gánh nặng)** |\n| **Tiện lợi khi cho ăn** | Stress do tiêm thuốc bằng ống tiêm | Bơm 1 giây, **khuyến khích tự ăn** |\n| **Phạm vi áp dụng** | Cần chú ý cho cá thể trẻ và già | **Cho ăn an toàn cho thú cưng mọi độ tuổi** |\n\nParvoGel là bổ sung thức ăn giúp bảo vệ niêm mạc ruột và hỗ trợ thải độc mà không cưỡng chế ngừng nhu động ruột.",
-    "a9": "**Bạn có thể mua hàng chính hãng tại các cửa hàng trực tuyến chính thức của Hankook Agro:**\n\n1. **Mua sắm trên Kakao** (Thanh toán dễ dàng qua KakaoPay)\n2. **Giao hàng nhanh Coupang** (Giao hàng nhanh trong ngày hôm sau)\n\nNgoài ra, cũng có mặt trên Gmarket, Auction, 11st, và Toss Shopping.\n\n\nNaver Smart Store dự kiến mở lại vào ngày 15 tháng 1 năm 2027 với tên mới. Trong thời gian này, hãy mua qua Coupang, Gmarket hoặc TalkStore (Kakao Shopping).\n\n**Lưu ý:** Các sản phẩm từ người bán không chính thức hoặc giao dịch hàng đã qua sử dụng không thể đảm bảo chất lượng và tình trạng bảo quản, vì vậy hãy sử dụng các cửa hàng chính thức.\n\nSố điện thoại trung tâm dịch vụ khách hàng: **02-6949-5708** (Hankook Agro · Có thể tư vấn 1:1 qua kênh KakaoTalk chính thức)",
+    "a9": "**Bạn có thể mua hàng chính hãng tại các cửa hàng trực tuyến chính thức của Hankook Agro:**\n\n1. **Mua sắm trên Kakao** (Thanh toán dễ dàng qua KakaoPay)\n2. **Giao hàng nhanh Coupang** (Giao hàng nhanh trong ngày hôm sau)\n\nNgoài ra, cũng có mặt trên Gmarket, Auction, 11st, và Toss Shopping.\n\n\nNaver Smart Store dự kiến mở lại vào ngày 15 tháng 1 năm 2027 với tên mới. Trong thời gian này, hãy mua qua Coupang, Gmarket hoặc TalkStore (TalkStore).\n\n**Lưu ý:** Các sản phẩm từ người bán không chính thức hoặc giao dịch hàng đã qua sử dụng không thể đảm bảo chất lượng và tình trạng bảo quản, vì vậy hãy sử dụng các cửa hàng chính thức.\n\nSố điện thoại trung tâm dịch vụ khách hàng: **02-6949-5708** (Hankook Agro · Có thể tư vấn 1:1 qua kênh KakaoTalk chính thức)",
     "badges": {
       "birds": "Chim/Động vật nhỏ",
       "buy": "Hướng dẫn mua hàng",

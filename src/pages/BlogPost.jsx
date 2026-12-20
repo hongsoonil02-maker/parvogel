@@ -214,7 +214,7 @@ export default function BlogPost() {
               🛒 G마켓 공식몰 ➔
             </a>
             <a href={getStoreUrl('kakaoStore')} target="_blank" rel="noopener noreferrer" data-product-id="parvogel-100ml" className="inline-block px-6 py-3.5 bg-[#FEE500] text-[#191919] font-bold rounded-xl shadow-lg hover:bg-[#FDD800] border border-amber-300 transition-colors">
-              💬 카카오쇼핑 ➔
+              💬 톡스토어 ➔
             </a>
           </div>
         </div>

@@ -218,11 +218,11 @@ export default function ParvogelClinicalDocumentary() {
                   rel="noopener noreferrer"
                   referrerPolicy="no-referrer-when-downgrade"
                   data-product-id="parvogel-100ml"
-                  aria-label={t('stores.kakaoAria', '카카오 쇼핑하기 구매 페이지로 이동 (새 창)')}
-                  onClick={() => trackCTAClick('video_kakao_store', '카카오 쇼핑하기', 'clinical_video_cta', 'kakao_store')}
+                  aria-label={t('stores.kakaoAria', '톡스토어 구매 페이지로 이동 (새 창)')}
+                  onClick={() => trackCTAClick('video_kakao_store', '톡스토어', 'clinical_video_cta', 'kakao_store')}
                   className="min-h-[48px] px-4 py-3 rounded-2xl bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] border border-amber-300 font-extrabold text-sm shadow-md transition-all flex items-center justify-center text-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
                 >
-                  {t('stores.kakaoCta', '카카오 쇼핑하기')}
+                  {t('stores.kakaoCta', '톡스토어')}
                 </a>
               </div>
               <div className="text-center md:text-start">

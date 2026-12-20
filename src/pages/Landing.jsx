@@ -638,34 +638,34 @@ const Landing = () => {
                                 <span>{t('nav.kakaoChat', '카톡 1:1 상담')}</span>
                             </a>
 
-                            {/* 공식몰 즉시구매 메인 버튼 (카카오 쇼핑하기 최우선 연계) */}
+                            {/* 공식몰 즉시구매 메인 버튼 (톡스토어 최우선 연계) */}
                             <a
                                 href={getStoreUrl('kakaoStore')}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 referrerPolicy="no-referrer-when-downgrade"
                                 data-product-id="parvogel-100ml"
-                                aria-label={t('stores.kakaoAria', '카카오 쇼핑하기 구매 페이지로 이동 (새 창)')}
+                                aria-label={t('stores.kakaoAria', '톡스토어 구매 페이지로 이동 (새 창)')}
                                 className="inline-flex items-center gap-2 px-3.5 lg:px-5 py-2.5 rounded-full text-xs lg:text-sm font-extrabold bg-primary-900 hover:bg-primary-950 text-white shadow-md hover:shadow-primary-900/30 hover:scale-105 active:scale-95 transition-all border border-primary-700 whitespace-nowrap shrink-0"
                             >
                                 <span className="text-base" aria-hidden="true">🛒</span>
                                 <span>{t('stores.headerBuyCta', '공식몰 즉시구매')}</span>
-                                <span className="hidden xl:inline-block text-xs bg-[#FEE500] text-[#191919] px-2 py-0.5 rounded-full font-black">{t('stores.headerBuyBadge', '카카오·쿠팡·네이버')}</span>
+                                <span className="hidden xl:inline-block text-xs bg-[#FEE500] text-[#191919] px-2 py-0.5 rounded-full font-black">{t('stores.headerBuyBadge', '톡스토어·쿠팡·G마켓')}</span>
                             </a>
                         </div>
 
-                        {/* Mobile Header Right: Kakao Shopping + Chat + Menu Hamburger (15개국어 전 언어 320px~360px 햄버거 버튼 100% 고정 노출) */}
+                        {/* Mobile Header Right: TalkStore + Chat + Menu Hamburger (15개국어 전 언어 320px~360px 햄버거 버튼 100% 고정 노출) */}
                         <div className="flex md:hidden items-center gap-1 sm:gap-1.5 min-w-0 shrink">
                             <a
                                 href={getStoreUrl('kakaoStore')}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 referrerPolicy="no-referrer-when-downgrade"
-                                aria-label={t('stores.kakaoAria', '카카오 쇼핑하기 구매 페이지로 이동 (새 창)')}
+                                aria-label={t('stores.kakaoAria', '톡스토어 구매 페이지로 이동 (새 창)')}
                                 className="inline-flex items-center justify-center gap-1 min-w-0 max-w-[104px] min-h-[36px] px-2 sm:px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-black bg-[#FEE500] text-[#191919] shadow-sm active:scale-95 transition-all border border-amber-300 overflow-hidden"
                             >
                                 <span className="shrink-0" aria-hidden="true">🛒</span>
-                                <span className="truncate">{t('stickyCta.kakaoShort', '카카오쇼핑')}</span>
+                                <span className="truncate">{t('stickyCta.kakaoShort', '톡스토어')}</span>
                             </a>
 
                             <a
@@ -701,7 +701,7 @@ const Landing = () => {
                     {isMobileMenuOpen && (
                         <div className="md:hidden py-4 border-t border-gray-100 animate-slide-down bg-white/95 backdrop-blur-md rounded-b-2xl px-2 shadow-xl">
                             <div className="flex flex-col gap-2">
-                                {/* 모바일 드롭다운 메뉴 최상단: 카카오 쇼핑하기 최우선 */}
+                                {/* 모바일 드롭다운 메뉴 최상단: 톡스토어 최우선 */}
                                 <a
                                     href={getStoreUrl('kakaoStore')}
                                     target="_blank"
@@ -712,7 +712,7 @@ const Landing = () => {
                                 >
                                     <span className="flex items-center gap-2">
                                         <span className="text-base" aria-hidden="true">💬</span>
-                                        <span>{t('stores.kakaoCta', '카카오 쇼핑하기')}</span>
+                                        <span>{t('stores.kakaoCta', '톡스토어')}</span>
                                     </span>
                                     <span className="text-[11px] text-[#191919] bg-white/70 px-2.5 py-0.5 rounded-full font-black">
                                         {t('stores.kakaoTag', '톡딜')}
@@ -909,77 +909,87 @@ const Landing = () => {
                                 </span>
                             </div>
 
-                            {/* 메인 구매 CTA 버튼 — 국내 주요 공식몰 공정·균형 배치 (쿠팡·네이버·G마켓·카카오쇼핑 동등 가중치, 12/14 네이버 자동 휴지 대응) */}
-                            <div className={`grid ${naverPaused ? 'grid-cols-3' : 'grid-cols-2 sm:grid-cols-4'} gap-2 sm:gap-2.5 mb-3 w-full max-w-2xl mx-auto lg:mx-0`}>
-                                <a
-                                    href={getStoreUrl('coupang')}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    referrerPolicy="no-referrer-when-downgrade"
-                                    data-product-id="parvogel-100ml"
-                                    aria-label={t('stores.coupangAria', '쿠팡 로켓배송 구매 페이지로 이동 (새 창)')}
-                                    onClick={() => trackCTAClick('hero_coupang', '쿠팡 로켓배송', 'hero_main_cta', 'coupang')}
-                                    className="w-full min-h-[52px] sm:min-h-[56px] bg-slate-900 hover:bg-slate-800 text-white rounded-2xl font-black px-2.5 py-2 flex items-center justify-center gap-1.5 shadow-md hover:shadow-slate-900/20 transition-all transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
-                                >
-                                    <span className="text-base sm:text-lg shrink-0" aria-hidden="true">🚀</span>
-                                    <div className="text-start leading-tight min-w-0">
-                                        <div className="text-[10px] text-amber-300 font-extrabold tracking-tight truncate">{t('stores.coupangSub', '내일 아침 도착')}</div>
-                                        <div className="text-xs sm:text-sm font-black leading-tight truncate">{t('stores.coupangCta', '쿠팡 로켓배송')}</div>
-                                    </div>
-                                </a>
-
-                                {!naverPaused && (
+                            {/* 메인 구매 CTA 버튼 — 쿠팡·G마켓·톡스토어 3대 공식 판매처 바로구매 */}
+                            <div className="mb-3 w-full max-w-2xl mx-auto lg:mx-0">
+                                <p className="flex items-center justify-center lg:justify-start gap-1.5 text-[11px] sm:text-xs font-black text-slate-700 mb-1.5">
+                                    <span aria-hidden="true">🛒</span>
+                                    <span>{t('heroV3.buyLabel', '공식 판매처 바로구매')}</span>
+                                </p>
+                                <div data-placement="hero_main_cta" className={`grid ${naverPaused ? 'grid-cols-3' : 'grid-cols-2 sm:grid-cols-4'} gap-2 sm:gap-2.5 w-full`}>
                                     <a
-                                        href={getStoreUrl('naver')}
+                                        href={getStoreUrl('coupang')}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         referrerPolicy="no-referrer-when-downgrade"
                                         data-product-id="parvogel-100ml"
-                                        aria-label={t('stores.naverAria', '네이버 스마트스토어 구매 페이지로 이동 (새 창)')}
-                                        onClick={() => trackCTAClick('hero_naver_store', '네이버 스마트스토어', 'hero_main_cta', 'naver_store')}
-                                        className="w-full min-h-[52px] sm:min-h-[56px] bg-[#028A3D] hover:bg-[#027734] text-white rounded-2xl font-black px-2.5 py-2 flex items-center justify-center gap-1.5 shadow-md hover:shadow-emerald-700/20 transition-all transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
+                                        aria-label={t('stores.coupangAria', '쿠팡 로켓배송 구매 페이지로 이동 (새 창)')}
+                                        onClick={() => trackCTAClick('hero_coupang', '쿠팡', 'hero_main_cta', 'coupang')}
+                                        className="w-full min-h-[48px] sm:min-h-[56px] bg-slate-900 hover:bg-slate-800 text-white rounded-2xl font-black px-2 sm:px-2.5 py-2 flex items-center justify-center gap-1.5 shadow-md hover:shadow-slate-900/20 transition-all transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
                                     >
-                                        <span className="text-base sm:text-lg shrink-0" aria-hidden="true">🛍️</span>
+                                        <span className="text-base sm:text-lg shrink-0" aria-hidden="true">🚀</span>
                                         <div className="text-start leading-tight min-w-0">
-                                            <div className="text-[10px] text-emerald-100 font-extrabold tracking-tight truncate">{t('stores.naverSub', '네이버페이 적립')}</div>
-                                            <div className="text-xs sm:text-sm font-black leading-tight truncate">{t('stores.naverCta', '네이버 스마트스토어')}</div>
+                                            <div className="sm:hidden text-[13px] font-black leading-tight whitespace-nowrap">{t('stickyCta.coupangShort', '쿠팡')}</div>
+                                            <div className="hidden sm:block text-[10px] text-amber-300 font-extrabold tracking-tight whitespace-nowrap">{t('stores.coupangSub', '내일 아침 문 앞 도착')}</div>
+                                            <div className="hidden sm:block text-xs sm:text-sm font-black leading-tight whitespace-nowrap">{t('stores.coupangCta', '쿠팡 로켓배송')}</div>
                                         </div>
                                     </a>
-                                )}
 
-                                <a
-                                    href={getStoreUrl('gmarket')}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    referrerPolicy="no-referrer-when-downgrade"
-                                    data-product-id="parvogel-100ml"
-                                    aria-label={t('stores.gmarketAria', 'G마켓 공식몰 구매 페이지로 이동 (새 창)')}
-                                    onClick={() => trackCTAClick('hero_gmarket', 'G마켓 공식몰', 'hero_main_cta', 'gmarket')}
-                                    className="w-full min-h-[52px] sm:min-h-[56px] bg-[#00A859] hover:bg-[#008F4C] text-white rounded-2xl font-black px-2.5 py-2 flex items-center justify-center gap-1.5 shadow-md hover:shadow-emerald-600/20 transition-all transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
-                                >
-                                    <span className="text-base sm:text-lg shrink-0" aria-hidden="true">🛒</span>
-                                    <div className="text-start leading-tight min-w-0">
-                                        <div className="text-[10px] text-emerald-100 font-extrabold tracking-tight truncate">{t('stores.gmarketSub', '스마일페이 · 쿠폰')}</div>
-                                        <div className="text-xs sm:text-sm font-black leading-tight truncate">{t('stores.gmarketCta', 'G마켓 공식몰')}</div>
-                                    </div>
-                                </a>
+                                    {!naverPaused && (
+                                        <a
+                                            href={getStoreUrl('naver')}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            referrerPolicy="no-referrer-when-downgrade"
+                                            data-product-id="parvogel-100ml"
+                                            aria-label={t('stores.naverAria', '네이버 스마트스토어 구매 페이지로 이동 (새 창)')}
+                                            onClick={() => trackCTAClick('hero_naver_store', '네이버 스마트스토어', 'hero_main_cta', 'naver_store')}
+                                            className="w-full min-h-[48px] sm:min-h-[56px] bg-[#028A3D] hover:bg-[#027734] text-white rounded-2xl font-black px-2 sm:px-2.5 py-2 flex items-center justify-center gap-1.5 shadow-md hover:shadow-emerald-700/20 transition-all transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
+                                        >
+                                            <span className="text-base sm:text-lg shrink-0" aria-hidden="true">🛍️</span>
+                                            <div className="text-start leading-tight min-w-0">
+                                                <div className="sm:hidden text-[13px] font-black leading-tight whitespace-nowrap">{t('stickyCta.naverShort', '네이버')}</div>
+                                                <div className="hidden sm:block text-[10px] text-emerald-100 font-extrabold tracking-tight whitespace-nowrap">{t('stores.naverSub', '네이버페이 적립')}</div>
+                                                <div className="hidden sm:block text-xs sm:text-sm font-black leading-tight whitespace-nowrap">{t('stores.naverCta', '네이버 스마트스토어')}</div>
+                                            </div>
+                                        </a>
+                                    )}
 
-                                <a
-                                    href={getStoreUrl('kakaoStore')}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    referrerPolicy="no-referrer-when-downgrade"
-                                    data-product-id="parvogel-100ml"
-                                    aria-label={t('stores.kakaoAria', '카카오쇼핑 바로구매 페이지로 이동 (새 창)')}
-                                    onClick={() => trackCTAClick('hero_kakao_store', '카카오쇼핑 바로구매', 'hero_main_cta', 'kakao_store')}
-                                    className="w-full min-h-[52px] sm:min-h-[56px] bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] border border-amber-300 rounded-2xl font-black px-2.5 py-2 flex items-center justify-center gap-1.5 shadow-md hover:shadow-amber-400/25 transition-all transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
-                                >
-                                    <span className="text-base sm:text-lg shrink-0" aria-hidden="true">💬</span>
-                                    <div className="text-start leading-tight min-w-0">
-                                        <div className="text-[10px] text-amber-950 font-extrabold tracking-tight truncate">{t('stores.kakaoSub', '카카오페이 · 톡딜')}</div>
-                                        <div className="text-xs sm:text-sm font-black leading-tight truncate">{t('stickyCta.kakaoShort', '카카오쇼핑')}</div>
-                                    </div>
-                                </a>
+                                    <a
+                                        href={getStoreUrl('gmarket')}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        referrerPolicy="no-referrer-when-downgrade"
+                                        data-product-id="parvogel-100ml"
+                                        aria-label={t('stores.gmarketAria', 'G마켓 공식몰 구매 페이지로 이동 (새 창)')}
+                                        onClick={() => trackCTAClick('hero_gmarket', 'G마켓', 'hero_main_cta', 'gmarket')}
+                                        className="w-full min-h-[48px] sm:min-h-[56px] bg-[#00A859] hover:bg-[#008F4C] text-white rounded-2xl font-black px-2 sm:px-2.5 py-2 flex items-center justify-center gap-1.5 shadow-md hover:shadow-emerald-600/20 transition-all transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+                                    >
+                                        <span className="text-base sm:text-lg shrink-0" aria-hidden="true">🛒</span>
+                                        <div className="text-start leading-tight min-w-0">
+                                            <div className="sm:hidden text-[13px] font-black leading-tight whitespace-nowrap">{t('stickyCta.gmarketShort', 'G마켓')}</div>
+                                            <div className="hidden sm:block text-[10px] text-emerald-100 font-extrabold tracking-tight whitespace-nowrap">{t('stores.gmarketSub', '스마일페이 · 쿠폰')}</div>
+                                            <div className="hidden sm:block text-xs sm:text-sm font-black leading-tight whitespace-nowrap">{t('stores.gmarketCta', 'G마켓 공식몰')}</div>
+                                        </div>
+                                    </a>
+
+                                    <a
+                                        href={getStoreUrl('kakaoStore')}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        referrerPolicy="no-referrer-when-downgrade"
+                                        data-product-id="parvogel-100ml"
+                                        aria-label={t('stores.kakaoAria', '톡스토어 구매 페이지로 이동 (새 창)')}
+                                        onClick={() => trackCTAClick('hero_kakao_store', '톡스토어', 'hero_main_cta', 'kakao_store')}
+                                        className="w-full min-h-[48px] sm:min-h-[56px] bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] border border-amber-300 rounded-2xl font-black px-2 sm:px-2.5 py-2 flex items-center justify-center gap-1.5 shadow-md hover:shadow-amber-400/25 transition-all transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
+                                    >
+                                        <span className="text-base sm:text-lg shrink-0" aria-hidden="true">💬</span>
+                                        <div className="text-start leading-tight min-w-0">
+                                            <div className="sm:hidden text-[13px] font-black leading-tight whitespace-nowrap">{t('stickyCta.kakaoShort', '톡스토어')}</div>
+                                            <div className="hidden sm:block text-[10px] text-amber-950 font-extrabold tracking-tight whitespace-nowrap">{t('stores.kakaoSub', '카카오페이 · 톡딜')}</div>
+                                            <div className="hidden sm:block text-xs sm:text-sm font-black leading-tight whitespace-nowrap">{t('stores.kakaoCta', '톡스토어')}</div>
+                                        </div>
+                                    </a>
+                                </div>
                             </div>
 
                             {/* 카톡 1:1 급여 상담 + AI 케어 앱 바로가기 + 설득 스토리 버튼 */}
@@ -1113,7 +1123,7 @@ const Landing = () => {
             </Suspense>
 
             {/* 🛒 파보겔 100ml 빠른 공식몰 구매 CTA 배너 */}
-            <section className="py-12 sm:py-16 bg-slate-50 border-y border-slate-200">
+            <section data-placement="mid_page_cta" className="py-12 sm:py-16 bg-slate-50 border-y border-slate-200">
                 <div className="section-container max-w-4xl mx-auto text-center">
                     <div className="mb-8">
                         <h3 className="text-xl sm:text-2xl font-black text-slate-900 break-keep leading-tight mb-3">
@@ -1171,12 +1181,12 @@ const Landing = () => {
                             rel="noopener noreferrer"
                             referrerPolicy="no-referrer-when-downgrade"
                             data-product-id="parvogel-100ml-mid-cta"
-                            aria-label={t('stores.kakaoAria', '카카오 쇼핑하기 구매 페이지로 이동 (새 창)')}
-                            onClick={() => trackCTAClick('mid_cta_kakao_store', '카카오쇼핑', 'mid_page_cta', 'kakao_store')}
+                            aria-label={t('stores.kakaoAria', '톡스토어 구매 페이지로 이동 (새 창)')}
+                            onClick={() => trackCTAClick('mid_cta_kakao_store', '톡스토어', 'mid_page_cta', 'kakao_store')}
                             className="flex items-center justify-center gap-2 min-h-[54px] px-5 py-4 bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] border border-amber-300 rounded-2xl font-black text-base shadow-md hover:shadow-lg hover:scale-[1.02] transition-all"
                         >
                             <span className="text-xl" aria-hidden="true">💬</span>
-                            <span>{t('stores.kakaoCta', '카카오 쇼핑하기')}</span>
+                            <span>{t('stores.kakaoCta', '톡스토어')}</span>
                         </a>
                     </div>
                 </div>
@@ -1636,11 +1646,11 @@ const Landing = () => {
                                             rel="noopener noreferrer"
                                             referrerPolicy="no-referrer-when-downgrade"
                                             data-product-id={product.id}
-                                            aria-label={t('stores.kakaoAria', '카카오 쇼핑하기 구매 페이지로 이동 (새 창)')}
+                                            aria-label={t('stores.kakaoAria', '톡스토어 구매 페이지로 이동 (새 창)')}
                                             className="w-full min-h-[46px] px-3 py-2.5 rounded-xl bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] font-black text-sm border border-amber-300 shadow-xs flex items-center justify-center gap-1.5 transition-all"
                                         >
                                             <span aria-hidden="true">💬</span>
-                                            <span>{t('stores.kakaoCta', '카카오 쇼핑하기')}</span>
+                                            <span>{t('stores.kakaoCta', '톡스토어')}</span>
                                         </a>
                                         <div className="grid grid-cols-2 gap-2">
                                             <a
@@ -1687,7 +1697,7 @@ const Landing = () => {
 
                     {/* 가격·배송 고지 — "무료배송" 단정 문구 대신 판매처별 조건 차이를 명시 */}
                     <p className="max-w-3xl mx-auto mt-4 mb-2 text-center text-xs text-slate-600 leading-relaxed break-keep">
-                        {t('products.priceNote', '※ 표시 가격은 부가세 포함 직영 기준이며, 판매처(쿠팡·G마켓·카카오쇼핑·네이버 등)별 판매가·할인·배송비는 다를 수 있습니다.')}
+                        {t('products.priceNote', '※ 표시 가격은 부가세 포함 직영 기준이며, 판매처(쿠팡·G마켓·톡스토어·네이버 등)별 판매가·할인·배송비는 다를 수 있습니다.')}
                     </p>
 
                     {/* Online Store Links — 공식 입점 쇼핑몰 7곳 통합 안내 (용량 선택 바로 아래 배치) */}
@@ -1703,7 +1713,7 @@ const Landing = () => {
                                 {t('stores.sectionSub', '자주 이용하시는 쇼핑몰을 선택해 정품 파보겔을 빠르게 받아보실 수 있습니다.')}
                             </p>
 
-                            {/* 1단: 대표 공식몰 (쿠팡 · 네이버/G마켓 · 카카오쇼핑 균형 배치) */}
+                            {/* 1단: 대표 공식몰 (쿠팡 · 네이버/G마켓 · 톡스토어 균형 배치) */}
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto mb-3">
                                 <a
                                     href={getStoreUrl('coupang')}
@@ -1759,12 +1769,12 @@ const Landing = () => {
                                     rel="noopener noreferrer"
                                     referrerPolicy="no-referrer-when-downgrade"
                                     data-product-id="parvogel-100ml"
-                                    aria-label={t('stores.kakaoAria', '카카오 쇼핑하기 구매 페이지로 이동 (새 창)')}
+                                    aria-label={t('stores.kakaoAria', '톡스토어 구매 페이지로 이동 (새 창)')}
                                     className="min-h-[54px] flex items-center justify-between px-4 py-3 rounded-2xl bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] border border-amber-300 transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
                                 >
                                     <span className="flex items-center gap-2">
                                         <span className="w-2.5 h-2.5 rounded-full bg-[#191919] shrink-0" aria-hidden="true" />
-                                        <span className="font-extrabold text-sm sm:text-base">{t('stores.kakaoCta', '카카오 쇼핑하기')}</span>
+                                        <span className="font-extrabold text-sm sm:text-base">{t('stores.kakaoCta', '톡스토어')}</span>
                                     </span>
                                     <span className="text-xs font-bold shrink-0" aria-hidden="true">{t('stores.kakaoTag', '톡딜')} ➔</span>
                                 </a>
@@ -1803,7 +1813,7 @@ const Landing = () => {
                                 <Suspense fallback={<div className="w-[130px] h-[130px]" />}>
                                     <QrCode value={getStoreUrl('coupang')} size={130} label={t('order.coupangQr')} />
                                     <QrCode value={getStoreUrl(naverPaused ? 'gmarket' : 'naver')} size={130} label={naverPaused ? t('order.gmarketQr', 'G마켓 공식몰 주문') : t('order.naverQr')} />
-                                    <QrCode value={getStoreUrl('kakaoStore')} size={130} label={t('order.kakaoQr', '카카오 쇼핑하기 주문')} />
+                                    <QrCode value={getStoreUrl('kakaoStore')} size={130} label={t('order.kakaoQr', '톡스토어 주문')} />
                                 </Suspense>
                             </div>
                         </div>
@@ -1872,7 +1882,7 @@ const Landing = () => {
                             </span>
                             <h2 className="section-title">{t('order.title', '지금 바로 주문하세요')}</h2>
                             <p className="section-subtitle">
-                                {t(naverPaused ? 'order.subtitlePaused' : 'order.subtitle', '카카오 쇼핑하기·쿠팡 로켓배송·G마켓 공식몰 간편결제 및 무통장 직영 주문을 지원합니다.')}
+                                {t(naverPaused ? 'order.subtitlePaused' : 'order.subtitle', '톡스토어·쿠팡 로켓배송·G마켓 공식몰 간편결제 및 무통장 직영 주문을 지원합니다.')}
                             </p>
                         </div>
 
@@ -1915,7 +1925,7 @@ const Landing = () => {
                                 {t('footer.desc')}
                             </p>
                             <div className="flex gap-4">
-                                <a href={getStoreUrl('kakaoStore')} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer-when-downgrade" aria-label={t('stores.kakaoAria', '카카오 쇼핑하기 구매 페이지로 이동 (새 창)')} className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-slate-500 hover:text-amber-600 transition-colors">
+                                <a href={getStoreUrl('kakaoStore')} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer-when-downgrade" aria-label={t('stores.kakaoAria', '톡스토어 구매 페이지로 이동 (새 창)')} className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-slate-500 hover:text-amber-600 transition-colors">
                                     <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.68 6.75l-.95 3.55c-.08.3.26.54.52.37l4.23-2.82c.5.06 1.01.1 1.52.1 5.52 0 10-3.58 10-8s-4.48-8-10-8z" /></svg>
                                 </a>
                                 <a href={getStoreUrl('coupang')} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer-when-downgrade" aria-label={t('stores.coupangAria', '쿠팡 로켓배송 구매 페이지로 이동 (새 창)')} className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-slate-500 hover:text-blue-600 transition-colors">
@@ -1936,7 +1946,7 @@ const Landing = () => {
                                     <Suspense fallback={<div className="w-[100px] h-[100px]" />}>
                                         <QrCode value={getStoreUrl('coupang')} size={100} label={t('footer.coupang')} />
                                         <QrCode value={getStoreUrl(naverPaused ? 'gmarket' : 'naver')} size={100} label={naverPaused ? t('footer.gmarket', 'G마켓 공식몰') : t('footer.naver')} />
-                                        <QrCode value={getStoreUrl('kakaoStore')} size={100} label={t('footer.kakao', '카카오 쇼핑')} />
+                                        <QrCode value={getStoreUrl('kakaoStore')} size={100} label={t('footer.kakao', '톡스토어')} />
                                     </Suspense>
                                 </div>
                             </div>
