@@ -21,6 +21,13 @@ CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 FACTORY_DIR = os.path.dirname(CURRENT_DIR)
 DEFAULT_COMPLIANCE_PATH = os.path.join(FACTORY_DIR, "config", "compliance_rules.json")
 
+# 소셜 캡션(유튜브 쇼츠·인스타 릴스·페이스북 페이지·스레드 초안) 하단에 공통으로 넣는
+# 사료관리법 준법 고지문. 문장을 채널마다 따로 두지 않고 여기 한 곳에서 관리한다.
+SOCIAL_DISCLAIMER = (
+    "*보조사료는 질병 치료를 대체하지 않으며, "
+    "혈변·구토·무기력이 동반되면 동물병원 진료를 권장합니다."
+)
+
 # 규칙 파일에 없더라도 항상 적용되는 최소 안전망 (패턴 → 순화어)
 FALLBACK_PATTERN_REPLACEMENTS: Dict[str, str] = {
     "수액 한 방울 없이": "주사기 부담 없이",

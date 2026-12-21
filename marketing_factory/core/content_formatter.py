@@ -40,6 +40,11 @@ try:
 except (ImportError, ValueError):
     from core import store_links as store_links_module
 
+try:
+    from .content_compliance import SOCIAL_DISCLAIMER
+except (ImportError, ValueError):
+    from core.content_compliance import SOCIAL_DISCLAIMER
+
 
 class ParvogelContentFormatter:
     """멀티채널별 맞춤형 포맷팅 및 트래픽 유도 링크 주입기 (순수 B2C 반려동물 전용)"""
@@ -213,6 +218,8 @@ class ParvogelContentFormatter:
 {store_lines}
 ☎ 고객센터: 02-6949-5708 ((주)한국아그로)
 
+{SOCIAL_DISCLAIMER}
+
 {tags}"""
         return {
             "title": n.get('headline', '파보겔 1초 펌프 응급 상비겔'),
@@ -249,6 +256,9 @@ class ParvogelContentFormatter:
             gen = ThreadsContentGenerator(now=self._now)
             thread_data = gen.generate_single_thread()
             if thread_data:
+                main_post = str(thread_data.get("main_post") or "").rstrip()
+                if SOCIAL_DISCLAIMER not in main_post:
+                    thread_data["main_post"] = f"{main_post}\n\n{SOCIAL_DISCLAIMER}".strip()
                 thread_data["links"] = links
                 return thread_data
         except Exception:
@@ -299,9 +309,13 @@ Day 1: 혈변 빈도 감소 / Day 3: 사료 자발 섭취 / Day 7: 정상 변·�
 
 자세한 건 프로필 링크에서 👉 https://parvogel.kr"""
 
+        main_post = main_post.strip()
+        if SOCIAL_DISCLAIMER not in main_post:
+            main_post = f"{main_post}\n\n{SOCIAL_DISCLAIMER}"
+
         return {
             "content_id": f"thread_{datetime.now().strftime('%Y%m%d_%H%M%S')}",
-            "main_post": main_post.strip(),
+            "main_post": main_post,
             "first_comment": first_comment.strip(),
             "delay_seconds": 90,
             "links": links
@@ -541,7 +555,7 @@ Day 1: 혈변 빈도 감소 / Day 3: 사료 자발 섭취 / Day 7: 정상 변·�
 {chr(10).join(self._store_lines(links))}
 ☎ 고객센터: 02-6949-5708 ((주)한국아그로)
 
-*보조사료는 질병 치료를 대체하지 않으며, 중증 증상 시 반드시 수의사 진료를 병행하세요.
+{SOCIAL_DISCLAIMER}
 {tags_str}"""
         return {
             "title": title,
@@ -581,6 +595,8 @@ Day 1: 혈변 빈도 감소 / Day 3: 사료 자발 섭취 / Day 7: 정상 변·�
 구매처 안내 (공식 온라인 쇼핑몰 입점):
 {self._store_names(links)}에서 '파보겔' 검색!
 문의: 02-6949-5708 | (주)한국아그로
+
+{SOCIAL_DISCLAIMER}
 
 .
 .
