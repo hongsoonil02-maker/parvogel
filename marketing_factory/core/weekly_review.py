@@ -18,10 +18,13 @@ load_dotenv(os.path.join(FACTORY_DIR, ".env"))
 import sys
 import json
 import sqlite3
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Any, Optional
 from dataclasses import dataclass, asdict
 import statistics
+
+# 주간 리포트 기준 시간대 — GitHub Actions 러너가 UTC여도 항상 KST로 주차를 판단한다.
+KST = timezone(timedelta(hours=9))
 
 # Configuration
 REPORTS_DIR = os.getenv("REPORTS_DIR", os.path.join(FACTORY_DIR, "reports"))
@@ -100,11 +103,15 @@ class ABTestResult:
 class WeeklyReview:
     """Weekly Review Automation Class"""
 
-    def __init__(self, last_week: bool = False):
+    def __init__(self, last_week: bool = False, now: Optional[datetime] = None):
         self.reports_dir = REPORTS_DIR
         self.db_path = DB_PATH
         self.ledger_path = LEDGER_PATH
         self.last_week = last_week
+        # 테스트/시점 보정용 기준 시각 (None이면 현재 KST)
+        self._now = now
+        # --last-week가 자동으로 켜진 이유 ("monday_run" / "current_week_empty")
+        self.auto_last_week_reason = ""
         self._init_db()
 
     def _init_db(self):
@@ -168,9 +175,17 @@ class WeeklyReview:
             """)
             conn.commit()
 
+    def _now_kst(self) -> datetime:
+        """기준 시각을 KST aware datetime으로 돌려준다."""
+        if self._now is not None:
+            if self._now.tzinfo is None:
+                return self._now.replace(tzinfo=KST)
+            return self._now.astimezone(KST)
+        return datetime.now(KST)
+
     def _get_week_period(self) -> Dict[str, str]:
         """Get current (or previous) week period (Mon~Sun)"""
-        now = datetime.now()
+        now = self._now_kst()
         if self.last_week:
             now = now - timedelta(days=7)
         start_of_week = now - timedelta(days=now.weekday())
@@ -183,6 +198,35 @@ class WeeklyReview:
             "week_number": start_of_week.isocalendar()[1],
             "year": start_of_week.isocalendar()[0]
         }
+
+    def _count_posts_in_period(self, period: Dict[str, str]) -> int:
+        """해당 기간(월~일)에 집계된 발행 기록 수."""
+        with sqlite3.connect(self.db_path) as conn:
+            row = conn.execute(
+                "SELECT COUNT(*) FROM publishing_log WHERE published_at >= ? AND published_at <= ?",
+                (period["start"], period["end"]),
+            ).fetchone()
+        return int(row[0] or 0) if row else 0
+
+    def _resolve_auto_last_week(self) -> None:
+        """--last-week 미지정 시 직전 완료 주로 자동 전환.
+
+        GitHub Actions 스케줄은 일요일 공칭 실행이 러너 지연으로 월요일 새벽(KST)에 돌 수 있어
+        그대로 두면 시작한 지 얼마 안 된 새 주차(0건)를 집계한다. 그래서
+          1) 실행 시점이 월요일(KST)이면 직전 주(월~일)를 집계하고,
+          2) 다른 요일이라도 지금 주차에 발행 기록이 0건이면 직전 완료 주를 집계한다.
+        """
+        if self.last_week:
+            return
+        now = self._now_kst()
+        if now.weekday() == 0:
+            self.last_week = True
+            self.auto_last_week_reason = "monday_run"
+            return
+        current = self._get_week_period()
+        if self._count_posts_in_period(current) == 0:
+            self.last_week = True
+            self.auto_last_week_reason = "current_week_empty"
 
     def _sync_from_ledger(self) -> int:
         """Import published_ledger.json SUCCESS records into SQLite (idempotent)."""
@@ -566,6 +610,7 @@ class WeeklyReview:
     def generate_weekly_report(self) -> Dict:
         """Generate weekly report"""
         self._sync_from_ledger()
+        self._resolve_auto_last_week()
         period = self._get_week_period()
         
         publishing = self.collect_publishing_metrics()
@@ -688,6 +733,9 @@ def main():
     if not no_notify:
         discord_ok = review.send_discord_notification(report)
         slack_ok = review.send_slack_notification(report)
+
+    if review.auto_last_week_reason:
+        print(f"Weekly report period auto-selected previous completed week (reason={review.auto_last_week_reason})")
 
     print(
         "Weekly report generated: W{week} ({start} ~ {end}) | discord={d} | slack={s}".format(

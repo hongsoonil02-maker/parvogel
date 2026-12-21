@@ -52,10 +52,22 @@ if FACTORY_DIR not in sys.path:
     sys.path.insert(0, FACTORY_DIR)
 
 try:
-    from .content_compliance import find_rule_violations, load_compliance_rules, required_disclaimer, sanitize_with_rules
+    from .content_compliance import (
+        SOCIAL_DISCLAIMER,
+        find_rule_violations,
+        load_compliance_rules,
+        required_disclaimer,
+        sanitize_with_rules,
+    )
     from . import store_links as store_links_module
 except (ImportError, ValueError):  # `core.*` 경로로 임포트되는 경우
-    from content_compliance import find_rule_violations, load_compliance_rules, required_disclaimer, sanitize_with_rules
+    from content_compliance import (
+        SOCIAL_DISCLAIMER,
+        find_rule_violations,
+        load_compliance_rules,
+        required_disclaimer,
+        sanitize_with_rules,
+    )
     from core import store_links as store_links_module
 
 KST = datetime.timezone(datetime.timedelta(hours=9))
@@ -418,7 +430,7 @@ class ParvogelStaticPostFactory:
             else "사진 한 장에 핵심만 담았습니다."
         )
         tags = " ".join(self.pick_hashtags(plan))
-        blocks = [f"🐾 {headline}", sub, pain, angle, guide, CTA_LINE, "구매처 링크는 첫 댓글에 정리해 두었습니다.", tags]
+        blocks = [f"🐾 {headline}", sub, pain, angle, guide, CTA_LINE, "구매처 링크는 첫 댓글에 정리해 두었습니다.", SOCIAL_DISCLAIMER, tags]
         caption = "\n\n".join(block for block in blocks if block.strip())
         return self._ensure_compliant(caption, context="caption")
 
