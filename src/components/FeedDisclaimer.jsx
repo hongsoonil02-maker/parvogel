@@ -6,7 +6,7 @@ export default function FeedDisclaimer({ variant = 'banner' }) {
 
   if (variant === 'inline') {
     return (
-      <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed break-keep">
+      <p className="text-xs sm:text-sm text-slate-700 leading-relaxed break-keep">
         {t(
           'disclaimer.inline',
           '* 파보겔은 사료관리법상 보조사료이며 질병의 진단·치료·예방을 대체하지 않습니다. 급여 전 수의사 상담을 권장합니다.'
@@ -18,7 +18,7 @@ export default function FeedDisclaimer({ variant = 'banner' }) {
     <div
       role="note"
       aria-label={t('disclaimer.aria', '보조사료 법적 고지')}
-      className="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs leading-relaxed break-keep flex items-start gap-2 text-start"
+      className="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-[13px] sm:text-sm leading-relaxed break-keep flex items-start gap-2 text-start"
     >
       <span className="shrink-0 mt-0.5" aria-hidden="true">⚠️</span>
       <p>

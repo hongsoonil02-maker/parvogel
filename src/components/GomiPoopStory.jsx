@@ -99,7 +99,7 @@ export default function GomiPoopStory() {
                 className="w-full h-full border-0"
               />
             </div>
-            <div className="mt-3 flex items-center justify-between px-1 text-[11px] text-slate-300">
+            <div className="mt-3 flex items-center justify-between px-1 text-xs text-slate-300">
               <span className="flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-red-500 animate-ping motion-reduce:hidden" aria-hidden="true" />
                 <span className="font-bold text-red-400">YouTube Shorts</span>
@@ -116,7 +116,7 @@ export default function GomiPoopStory() {
                 </svg>
                 <span>{t('gomiStory.shortsBadge', 'YouTube Shorts 공식 직캠')}</span>
               </span>
-              <span className="px-2.5 py-0.5 bg-blue-500/20 text-blue-200 border border-blue-400/40 text-[11px] font-bold rounded-full">
+              <span className="px-2.5 py-0.5 bg-blue-500/20 text-blue-200 border border-blue-400/40 text-xs font-bold rounded-full">
                 {t('gomiStory.filmedBy', '홍효선 대표 직접 촬영·편집')}
               </span>
             </div>
@@ -133,15 +133,15 @@ export default function GomiPoopStory() {
             <div className="grid sm:grid-cols-3 gap-2.5 py-2 text-xs text-start">
               <div className="bg-slate-800/90 p-3 rounded-xl border border-slate-700">
                 <div className="text-amber-300 font-bold mb-1">⚡ {t('gomiStory.cp1Title', '골든타임 1초 급여')}</div>
-                <div className="text-slate-200 text-[11px]">{t('gomiStory.cp1Desc', '부리 끝에 1방울(0.1ml) 톡! 스트레스 없이 스스로 핥아먹음')}</div>
+                <div className="text-slate-100 text-xs">{t('gomiStory.cp1Desc', '부리 끝에 1방울(0.1ml) 톡! 스트레스 없이 스스로 핥아먹음')}</div>
               </div>
               <div className="bg-slate-800/90 p-3 rounded-xl border border-slate-700">
                 <div className="text-blue-300 font-bold mb-1">✨ {t('gomiStory.cp2Title', '24시간 만에 정상화')}</div>
-                <div className="text-slate-200 text-[11px]">{t('gomiStory.cp2Desc', '지독했던 물설사 뚝 멎고 쑥색 둥근 알맹이 대변 완벽 형성')}</div>
+                <div className="text-slate-100 text-xs">{t('gomiStory.cp2Desc', '지독했던 물설사 뚝 멎고 쑥색 둥근 알맹이 대변 완벽 형성')}</div>
               </div>
               <div className="bg-slate-800/90 p-3 rounded-xl border border-slate-700">
                 <div className="text-sky-300 font-bold mb-1">💡 {t('gomiStory.cp3Title', '조류 집사 필독 상식')}</div>
-                <div className="text-slate-200 text-[11px]">{t('gomiStory.cp3Desc', '신문지 물 번짐은 소변! 알맹이가 잡혀있다면 설사가 멎은 것')}</div>
+                <div className="text-slate-100 text-xs">{t('gomiStory.cp3Desc', '신문지 물 번짐은 소변! 알맹이가 잡혀있다면 설사가 멎은 것')}</div>
               </div>
             </div>
 
@@ -190,15 +190,15 @@ export default function GomiPoopStory() {
               <div className="min-w-0">
                 <div className="text-xs font-bold text-slate-900 flex items-center gap-1 flex-wrap">
                   <span>Jessica Hong</span>
-                  <span className="text-[10px] font-normal text-slate-700 bg-white/70 px-1.5 py-0.5 rounded">{t('gomiStory.chatRole', '파보겔 개발대표')}</span>
+                  <span className="text-[11px] font-normal text-slate-800 bg-white/70 px-1.5 py-0.5 rounded">{t('gomiStory.chatRole', '파보겔 개발대표')}</span>
                 </div>
-                <div className="text-[10px] text-slate-700">{t('gomiStory.chatSubtitle', "반려조 '꼬미' 케어 리얼톡")}</div>
+                <div className="text-[11px] text-slate-800">{t('gomiStory.chatSubtitle', "반려조 '꼬미' 케어 리얼톡")}</div>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setIsChatModalOpen(true)}
-              className="min-h-[36px] text-[11px] font-semibold text-sky-900 bg-white/90 hover:bg-white px-2.5 py-1 rounded-md transition-colors shadow-xs flex items-center gap-1 shrink-0"
+              className="min-h-[36px] text-xs font-semibold text-sky-900 bg-white/90 hover:bg-white px-2.5 py-1 rounded-md transition-colors shadow-xs flex items-center gap-1 shrink-0"
               title={t('gomiStory.origCaptureTitle', '실제 카톡 캡처 원본 보기')}
             >
               <span aria-hidden="true">📷</span>
@@ -208,7 +208,7 @@ export default function GomiPoopStory() {
 
           <div className="bg-[#bacee0] p-4 space-y-3.5 text-xs sm:text-sm font-sans min-h-[360px] flex flex-col justify-start">
             <div className="text-center my-1">
-              <span className="bg-black/25 text-white text-[10px] px-3 py-1 rounded-full font-medium">
+              <span className="bg-black/25 text-white text-[11px] px-3 py-1 rounded-full font-medium">
                 {t('gomiStory.chatDate', '2026년 9월 16일 오전 8:54 ~ 9:11')}
               </span>
             </div>
@@ -218,9 +218,9 @@ export default function GomiPoopStory() {
                 <img src="/images/gomi/kakao_chat_proof.png" alt="Jessica Hong" className="w-full h-full object-cover" />
               </div>
               <div className="space-y-1 max-w-[80%]">
-                <div className="text-[11px] text-slate-800 font-medium">Jessica Hong</div>
+                <div className="text-xs text-slate-900 font-semibold">Jessica Hong</div>
                 <div className="bg-white p-2 rounded-2xl rounded-tl-none shadow-xs text-slate-800 space-y-1.5 border border-slate-100">
-                  <div className="text-[11px] text-slate-600 bg-slate-50 p-1.5 rounded border border-slate-100 flex items-center gap-1">
+                  <div className="text-xs text-slate-700 bg-slate-50 p-1.5 rounded border border-slate-100 flex items-center gap-1">
                     <span aria-hidden="true">🖼️</span>
                     <span>{t('gomiStory.chatPhotoTag', '사진 2장')}</span>
                     <span className="font-bold text-amber-800">&quot;{t('gomiStory.chatPhotoTitle', '설사꼬미')}&quot;</span>
@@ -229,7 +229,7 @@ export default function GomiPoopStory() {
                     {t('gomiStory.chatMsg1', '이게 멎은건데 ㅎㅎㅎ 이게 근데 나는 아는데.. 아빠가 보기에도 알겠나?')}
                   </p>
                 </div>
-                <div className="text-[10px] text-slate-700 text-end">09:09</div>
+                <div className="text-[11px] text-slate-700 text-end">09:09</div>
               </div>
             </div>
 
@@ -238,7 +238,7 @@ export default function GomiPoopStory() {
                 <div className="bg-[#fee500] p-2.5 rounded-2xl rounded-tr-none shadow-xs text-slate-900 text-start leading-snug border border-[#f0d800]">
                   {t('gomiStory.chatMsg2', '잘 모르겠다. 제미나이(AI)한테 줘보고....')}
                 </div>
-                <div className="text-[10px] text-slate-700">09:10</div>
+                <div className="text-[11px] text-slate-700">09:10</div>
               </div>
             </div>
 
@@ -247,11 +247,11 @@ export default function GomiPoopStory() {
                 <img src="/images/gomi/kakao_chat_proof.png" alt="Jessica Hong" className="w-full h-full object-cover" />
               </div>
               <div className="space-y-1 max-w-[80%]">
-                <div className="text-[11px] text-slate-800 font-medium">Jessica Hong</div>
+                <div className="text-xs text-slate-900 font-semibold">Jessica Hong</div>
                 <div className="bg-white p-2.5 rounded-2xl rounded-tl-none shadow-xs text-slate-800 leading-snug border border-slate-100">
                   {t('gomiStory.chatMsg3', '난 알아 ㅋ 새 안 키워본 사람은 모름')}
                 </div>
-                <div className="text-[10px] text-slate-700 text-end">09:10</div>
+                <div className="text-[11px] text-slate-700 text-end">09:10</div>
               </div>
             </div>
 
@@ -260,20 +260,20 @@ export default function GomiPoopStory() {
                 <img src="/images/gomi/kakao_chat_proof.png" alt="Jessica Hong" className="w-full h-full object-cover" />
               </div>
               <div className="space-y-1 max-w-[85%]">
-                <div className="text-[11px] text-slate-800 font-medium">Jessica Hong</div>
+                <div className="text-xs text-slate-900 font-semibold">Jessica Hong</div>
                 <div className="bg-white p-2.5 rounded-2xl rounded-tl-none shadow-xs text-slate-800 leading-snug border border-slate-100 space-y-2">
                   <p>{t('gomiStory.chatMsg4', '이거 24시간 정상화 과정 유튜브 숏츠 직캠으로도 제작해서 올렸어! 🎬')}</p>
                   <a
                     href={SHORTS_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 min-h-[36px] text-[11px] font-bold text-red-700 bg-red-50 hover:bg-red-100 px-2.5 py-1.5 rounded-lg border border-red-200 transition-colors"
+                    className="inline-flex items-center gap-1.5 min-h-[36px] text-xs font-bold text-red-700 bg-red-50 hover:bg-red-100 px-2.5 py-1.5 rounded-lg border border-red-200 transition-colors"
                   >
                     <span>▶️ {t('gomiStory.chatShortsLink', '유튜브 숏츠 영상 보러가기')}</span>
                     <span className="text-[10px]" aria-hidden="true">↗</span>
                   </a>
                 </div>
-                <div className="text-[10px] text-slate-700 text-end">09:12</div>
+                <div className="text-[11px] text-slate-700 text-end">09:12</div>
               </div>
             </div>
 
@@ -281,9 +281,9 @@ export default function GomiPoopStory() {
             <div className="mt-2 bg-gradient-to-r from-primary-900 via-primary-800 to-primary-950 text-white p-3 rounded-xl shadow-md text-xs">
               <div className="flex items-center gap-1.5 font-bold mb-1 flex-wrap">
                 <span>🤖 {t('gomiStory.aiTitle', 'AI 수의생리학 정밀 판정')}</span>
-                <span className="bg-amber-300 text-slate-950 text-[10px] px-1.5 py-0.5 rounded font-black">{t('gomiStory.aiBadge', '설사 완전 종료 확인')}</span>
+                <span className="bg-amber-300 text-slate-950 text-[11px] px-1.5 py-0.5 rounded font-black">{t('gomiStory.aiBadge', '설사 완전 종료 확인')}</span>
               </div>
-              <p className="text-primary-100 text-[11px] leading-relaxed">
+              <p className="text-xs text-primary-100 leading-relaxed">
                 {t('gomiStory.aiBody', '"고체 대변이 둥글게 모양(형태)을 뭉쳐 내보내고 있으며 흰 요산이 정상 분리되었습니다. 신문지 테두리 수분은 정상적인 소변(다뇨) 배출일 뿐 설사가 아닙니다!"')}
               </p>
             </div>
@@ -295,7 +295,7 @@ export default function GomiPoopStory() {
           <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
             {/* BEFORE */}
             <div className="bg-white rounded-2xl border-2 border-red-200/80 shadow-md p-4 flex flex-col relative overflow-hidden group">
-              <div className="absolute top-3 end-3 bg-red-100 text-red-800 text-[11px] font-black px-2.5 py-1 rounded-full border border-red-200">
+              <div className="absolute top-3 end-3 bg-red-100 text-red-800 text-xs font-black px-2.5 py-1 rounded-full border border-red-200">
                 {t('gomiStory.beforeBadge', 'BEFORE · 설사')}
               </div>
               <div className="text-xs font-bold text-red-700 flex items-center gap-1 mb-2">
@@ -322,7 +322,7 @@ export default function GomiPoopStory() {
 
               <div className="mt-3 text-xs text-slate-700 space-y-1.5 flex-1">
                 <div className="font-bold text-slate-900">🚨 {t('gomiStory.beforeHeading', '장 점막 자극 & 흡수 장애')}</div>
-                <p className="text-slate-600 text-[11px] leading-relaxed">
+                <p className="text-xs text-slate-700 leading-relaxed">
                   {t('gomiStory.beforeDesc', '고체 대변의 덩어리 형태가 전혀 잡히지 않고 겨자색 액체처럼 신문지에 넓게 스며든 상태입니다. 요산과 변이 뒤섞여 묽은 죽처럼 퍼져 있는 전형적인 조류 설사입니다.')}
                 </p>
               </div>
@@ -330,7 +330,7 @@ export default function GomiPoopStory() {
 
             {/* AFTER */}
             <div className="bg-white rounded-2xl border-2 border-primary-500 shadow-md p-4 flex flex-col relative overflow-hidden group">
-              <div className="absolute top-3 end-3 bg-primary-100 text-primary-950 text-[11px] font-black px-2.5 py-1 rounded-full border border-primary-300">
+              <div className="absolute top-3 end-3 bg-primary-100 text-primary-950 text-xs font-black px-2.5 py-1 rounded-full border border-primary-300">
                 {t('gomiStory.afterBadge', 'AFTER · 회복 완벽')}
               </div>
               <div className="text-xs font-bold text-primary-700 flex items-center gap-1 mb-2">
@@ -362,7 +362,7 @@ export default function GomiPoopStory() {
                     type="button"
                     onClick={() => setSelectedAfterIdx(idx)}
                     aria-pressed={selectedAfterIdx === idx}
-                    className={`flex-1 min-h-[36px] py-1.5 px-2 text-[11px] font-bold rounded-md transition-colors ${
+                    className={`flex-1 min-h-[36px] py-1.5 px-2 text-xs font-bold rounded-md transition-colors ${
                       selectedAfterIdx === idx
                         ? 'bg-primary-700 text-white'
                         : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -375,7 +375,7 @@ export default function GomiPoopStory() {
 
               <div className="mt-3 text-xs text-slate-700 space-y-1.5 flex-1">
                 <div className="font-bold text-primary-950">🔵 {t('gomiStory.afterHeading', '장벽 물리적 코팅 & 안정화')}</div>
-                <p className="text-slate-600 text-[11px] leading-relaxed">
+                <p className="text-xs text-slate-700 leading-relaxed">
                   {t('gomiStory.afterDesc', '짙은 쑥색의 고체 대변이 동글동글하게 알맹이 형태를 완벽히 유지하고 있습니다. 위에 하얀 요산(Urate)이 분리되어 얹혔으며 신문지 테두리 수분은 정상 소변(다뇨)입니다.')}
                 </p>
               </div>
@@ -391,25 +391,25 @@ export default function GomiPoopStory() {
                   {t('gomiStory.eduTitle', "초보 조류 집사가 꼭 알아야 할 '새 똥' 3요소")}
                 </h3>
               </div>
-              <span className="text-[11px] text-blue-200 font-medium shrink-0">{t('gomiStory.eduTag', '조류 소화생리학')}</span>
+              <span className="text-xs text-blue-200 font-medium shrink-0">{t('gomiStory.eduTag', '조류 소화생리학')}</span>
             </div>
 
             <div className="grid sm:grid-cols-3 gap-3 text-xs">
               <div className="bg-slate-800/80 p-3 rounded-xl border border-blue-900/40">
                 <div className="text-blue-300 font-bold mb-1">{t('gomiStory.edu1Title', '1. 고체 대변')}</div>
-                <p className="text-slate-200 text-[11px] leading-relaxed">
+                <p className="text-xs text-slate-100 leading-relaxed">
                   {t('gomiStory.edu1Desc', '음식물이 소화된 본체. 둥글거나 또아리 형태로 형태가 또렷이 뭉쳐 있어야 장이 건강한 것입니다.')}
                 </p>
               </div>
               <div className="bg-slate-800/80 p-3 rounded-xl border border-blue-900/40">
                 <div className="text-slate-100 font-bold mb-1">{t('gomiStory.edu2Title', '2. 흰색 요산')}</div>
-                <p className="text-slate-200 text-[11px] leading-relaxed">
+                <p className="text-xs text-slate-100 leading-relaxed">
                   {t('gomiStory.edu2Desc', '신장에서 배출된 단백질 대사 노폐물. 크림색 캡 형태로 대변 위에 분리되어 얹히는 게 정상입니다.')}
                 </p>
               </div>
               <div className="bg-slate-800/80 p-3 rounded-xl border border-blue-900/40">
                 <div className="text-sky-300 font-bold mb-1">{t('gomiStory.edu3Title', '3. 투명한 소변')}</div>
-                <p className="text-slate-200 text-[11px] leading-relaxed">
+                <p className="text-xs text-slate-100 leading-relaxed">
                   {t('gomiStory.edu3Desc', '신문지가 젖는 투명한 물은 소변입니다. 물 섭취나 긴장에 의한 다뇨 현상일 뿐 설사가 아닙니다.')}
                 </p>
               </div>
@@ -419,7 +419,7 @@ export default function GomiPoopStory() {
               <span className="text-2xl" aria-hidden="true">🦜</span>
               <div className="text-xs">
                 <span className="font-bold text-primary-200">{t('gomiStory.birdTipTitle', '조류·앵무새 파보겔 안심 급여법:')}</span>
-                <p className="text-primary-100 text-[11px] mt-0.5 leading-relaxed">
+                <p className="text-xs text-primary-100 mt-0.5 leading-relaxed">
                   {t('gomiStory.birdTipDesc', '새는 매우 예민하여 주사기로 억지로 먹이면 기도 흡인(질식) 위험이 있습니다. 파보겔은 부리 끝에 1~2방울(0.1~0.2ml) 톡 묻혀주면 아이가 혀로 핥아먹어 스트레스 없이 1초 만에 장 점막을 코팅할 수 있습니다.')}
                 </p>
               </div>

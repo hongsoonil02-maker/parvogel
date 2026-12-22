@@ -139,6 +139,13 @@ const A11yToolbar = () => {
     };
   }, []);
 
+  // 외부(모바일 메뉴)에서 접근성 도구 열기 요청 수신 — 모바일 플로팅 버튼을 숨긴 대신 메뉴에서 연다.
+  useEffect(() => {
+    const openToolbar = () => setIsOpen(true);
+    window.addEventListener('parvogel:open-a11y', openToolbar);
+    return () => window.removeEventListener('parvogel:open-a11y', openToolbar);
+  }, []);
+
   // ESC 키로 메뉴 닫기 접근성 지원
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -174,7 +181,7 @@ const A11yToolbar = () => {
           role="dialog"
           aria-modal="false"
           aria-label={t('a11y.title', '장애인 접근 편의 도구 (A11y)')}
-          className="bg-slate-900/95 border border-cyan-400/40 rounded-2xl shadow-2xl p-4 flex flex-col gap-2 mb-2 w-64 text-white backdrop-blur-md origin-bottom-left animate-in fade-in zoom-in"
+          className="bg-slate-900/95 border border-cyan-400/40 rounded-2xl shadow-2xl p-4 flex flex-col gap-2 mb-2 w-64 max-w-[calc(100vw-1.25rem)] text-white backdrop-blur-md origin-bottom-left animate-in fade-in zoom-in"
         >
           <div className="flex items-center justify-between border-b border-slate-700 pb-2 mb-1">
             <span className="text-xs font-black text-cyan-300 flex items-center gap-1.5">
@@ -284,11 +291,11 @@ const A11yToolbar = () => {
         </div>
       )}
 
-      {/* 플로팅 접근성 토글 버튼 (파보겔 시그니처 딥블루 + 유니버설 접근성 아이콘) */}
+      {/* 플로팅 접근성 토글 버튼 (파보겔 시그니처 딥블루 + 유니버설 접근성 아이콘) — 모바일은 메뉴에서 열고, md 이상만 플로팅 노출 */}
       <button
         ref={triggerRef}
         onClick={() => setIsOpen(!isOpen)}
-        className="bg-primary-600 hover:bg-primary-700 active:bg-primary-800 text-white w-11 h-11 sm:w-14 sm:h-14 min-w-[44px] min-h-[44px] rounded-full shadow-2xl border-2 border-primary-300/90 flex items-center justify-center focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-400/50 transition-all hover:scale-110 active:scale-95 group cursor-pointer"
+        className="hidden md:flex bg-primary-600 hover:bg-primary-700 active:bg-primary-800 text-white w-11 h-11 sm:w-14 sm:h-14 min-w-[44px] min-h-[44px] rounded-full shadow-2xl border-2 border-primary-300/90 items-center justify-center focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-400/50 transition-all hover:scale-110 active:scale-95 group cursor-pointer"
         aria-label={t('a11y.openMenu', '장애인 접근 편의 도구 열기')}
         aria-expanded={isOpen}
         aria-haspopup="dialog"

@@ -15,7 +15,7 @@ const ClinicalEvidence = () => {
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 break-keep">
             {t('clinical.title', '한눈에 보는 학술 검증 & 임상 데이터')}
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-2 max-w-2xl mx-auto break-keep">
+          <p className="text-[13px] sm:text-sm text-slate-700 mt-2 max-w-2xl mx-auto break-keep">
             {t('clinical.subtitle', '일반 정장제 원료와 차원이 다른 초미세 나노 공정으로 우리 아이의 장 점막을 안전하게 보호합니다.')}
           </p>
         </div>
@@ -23,17 +23,17 @@ const ClinicalEvidence = () => {
         {/* 3초 핵심 수치 요약 카드 */}
         <div className="grid sm:grid-cols-3 gap-4 mb-8 max-w-5xl mx-auto">
           <div className="bg-white rounded-3xl p-5 border border-sky-100 shadow-xs text-center space-y-1">
-            <span className="text-xs font-bold text-slate-600">{t('clinical.stat1Label', '장내 유해 독소(AFB1) 물리적 포획')}</span>
+            <span className="text-[13px] font-bold text-slate-700">{t('clinical.stat1Label', '장내 유해 독소(AFB1) 물리적 포획')}</span>
             <div className="text-3xl sm:text-4xl font-black text-primary-700">98.5%</div>
             <p className="text-xs font-extrabold text-emerald-700">{t('clinical.stat1Sub', '체내 흡수 없이 변으로 안전 배출')}</p>
           </div>
           <div className="bg-white rounded-3xl p-5 border border-sky-100 shadow-xs text-center space-y-1">
-            <span className="text-xs font-bold text-slate-600">{t('clinical.stat2Label', '쓰라린 위산(pH 2.0) 즉각 완충')}</span>
+            <span className="text-[13px] font-bold text-slate-700">{t('clinical.stat2Label', '쓰라린 위산(pH 2.0) 즉각 완충')}</span>
             <div className="text-3xl sm:text-4xl font-black text-sky-700">pH 4.5~5.5</div>
             <p className="text-xs font-extrabold text-sky-800">{t('clinical.stat2Sub', '노란 위산 구토·속쓰림 진정 보호막')}</p>
           </div>
           <div className="bg-white rounded-3xl p-5 border border-sky-100 shadow-xs text-center space-y-1">
-            <span className="text-xs font-bold text-slate-600">{t('clinical.stat3Label', '초미세 나노 스펀지 표면적')}</span>
+            <span className="text-[13px] font-bold text-slate-700">{t('clinical.stat3Label', '초미세 나노 스펀지 표면적')}</span>
             <div className="text-3xl sm:text-4xl font-black text-slate-900">≥800 m²/g</div>
             <p className="text-xs font-extrabold text-primary-700">{t('clinical.stat3Sub', '일반 원료 대비 8배 넓은 흡착 면적')}</p>
           </div>
@@ -48,7 +48,7 @@ const ClinicalEvidence = () => {
                 <span className="w-8 h-8 rounded-full shrink-0 bg-primary-600 text-white flex items-center justify-center text-xs font-bold" aria-hidden="true">✓</span>
                 <span>{t('clinical.card2_title', '경상국립대 수의대 핵심 효능 시험')}</span>
               </h3>
-              <p className="text-slate-600 mb-5 leading-relaxed text-xs sm:text-sm">
+              <p className="text-slate-700 mb-5 leading-relaxed text-[13px] sm:text-sm">
                 {t('clinical.card2_desc', '경상국립대 수의과대학 이후장 교수님 연구진의 학술적 근거를 바탕으로 한 시험 결과입니다.')}
               </p>
               <div className="grid sm:grid-cols-2 gap-3">
@@ -57,7 +57,7 @@ const ClinicalEvidence = () => {
                     <span className="font-bold text-slate-800 text-xs sm:text-sm break-keep">{t('clinical.table2_row1_label', '곰팡이 독소 (AFB1)')}</span>
                     <span className="text-primary-700 font-black text-base">98.5%</span>
                   </div>
-                  <p className="text-[11px] text-slate-600">{t('clinical.table2_row1_cond', '100 ppm 농도 노출')}</p>
+                  <p className="text-xs text-slate-700">{t('clinical.table2_row1_cond', '100 ppm 농도 노출')}</p>
                   <p className="text-xs font-bold text-primary-700 mt-0.5">{t('clinical.table2_row1_result', '98.5% 흡착 제거')}</p>
                 </div>
                 <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
@@ -65,7 +65,7 @@ const ClinicalEvidence = () => {
                     <span className="font-bold text-slate-800 text-xs sm:text-sm break-keep">{t('clinical.table2_row2_label', '위내 산도 완충')}</span>
                     <span className="text-primary-700 font-black text-base">pH 4.5~5.5</span>
                   </div>
-                  <p className="text-[11px] text-slate-600">{t('clinical.table2_row2_cond', 'pH 2.0 (위산 환경)')}</p>
+                  <p className="text-xs text-slate-700">{t('clinical.table2_row2_cond', 'pH 2.0 (위산 환경)')}</p>
                   <p className="text-xs font-bold text-primary-700 mt-0.5">{t('clinical.table2_row2_result', 'pH 4.5~5.5 유지')}</p>
                 </div>
                 <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
@@ -73,7 +73,7 @@ const ClinicalEvidence = () => {
                     <span className="font-bold text-slate-800 text-xs sm:text-sm break-keep">{t('clinical.table2_row3_label', '임상 회복 속도')}</span>
                     <span className="text-primary-700 font-black text-sm">{t('clinical.table2_row3_value', '회복 단축 보조')}</span>
                   </div>
-                  <p className="text-[11px] text-slate-600">{t('clinical.table2_row3_cond', '파보 장염 등 약 6,000례 임상 경험')}</p>
+                  <p className="text-xs text-slate-700">{t('clinical.table2_row3_cond', '파보 장염 등 약 6,000례 임상 경험')}</p>
                   <p className="text-xs font-bold text-primary-700 mt-0.5">{t('clinical.table2_row3_result', '증상 회복 기간 단축에 도움')}</p>
                 </div>
                 <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
@@ -81,11 +81,11 @@ const ClinicalEvidence = () => {
                     <span className="font-bold text-slate-800 text-xs sm:text-sm break-keep">{t('clinical.table2_row4_label', '바이러스 증식 억제')}</span>
                     <span className="text-primary-700 font-black text-sm">{t('clinical.table2_row4_value', '증식 억제에 도움')}</span>
                   </div>
-                  <p className="text-[11px] text-slate-600">{t('clinical.table2_row4_cond', '바실러스 서브틸리스 병용')}</p>
+                  <p className="text-xs text-slate-700">{t('clinical.table2_row4_cond', '바실러스 서브틸리스 병용')}</p>
                   <p className="text-xs font-bold text-primary-700 mt-0.5">{t('clinical.table2_row4_result', '증식 억제에 도움')}</p>
                 </div>
               </div>
-              <p className="text-[11px] text-slate-500 mt-3 break-keep">
+              <p className="text-xs text-slate-700 mt-3 break-keep">
                 {t('clinical.disclaimer1', '* 상기 수치는 시험 조건(100ppm, pH 2.0 등)에서의 참고값이며 보조사료는 질병 치료를 대체하지 않습니다.')}
               </p>
             </div>
@@ -98,13 +98,13 @@ const ClinicalEvidence = () => {
                 <span className="w-8 h-8 rounded-full shrink-0 bg-emerald-600 text-white flex items-center justify-center text-xs font-bold" aria-hidden="true">🩺</span>
                 <span>{t('clinical.card4_title', '수의학계 권위자 & 임상 원장단 평가')}</span>
               </h3>
-              <p className="text-slate-600 mb-4 leading-relaxed text-xs sm:text-sm">
+              <p className="text-slate-700 mb-4 leading-relaxed text-[13px] sm:text-sm">
                 {t('clinical.card4_desc', '파보겔은 수의학계 전문가들과의 리뷰 미팅을 통해 데이터를 검증받았습니다.')}
               </p>
               <div className="space-y-2.5">
                 <div className="bg-amber-50/70 p-3.5 rounded-2xl border-s-4 border-amber-500">
                   <p className="text-slate-800 font-medium text-xs leading-relaxed mb-1">{t('clinical.card4_quote3', '"단순 설사 치료를 넘어 구토·복통 아이들도 잘 받아먹는 기호성과 즉각적 복통 완화로 소화기 트러블 1차 상비 보조제로 필수적입니다."')}</p>
-                  <p className="text-[11px] font-bold text-amber-900">— {t('clinical.card4_quote3_author', '김동준 원장 (하남 사랑동물병원 원장)')}</p>
+                  <p className="text-xs font-bold text-amber-900">— {t('clinical.card4_quote3_author', '김동준 원장 (하남 사랑동물병원 원장)')}</p>
                 </div>
                 <div className="bg-sky-50/70 p-3.5 rounded-2xl border-s-4 border-primary-600">
                   <p className="text-slate-800 font-medium text-xs sm:text-sm leading-relaxed mb-1">{t('clinical.card4_quote1', '"1-Deoxynojirimycin(DNJ)의 여러 바이러스 억제 효과와 차별화된 유해물질 흡착력은 확실한 차별점입니다."')}</p>
@@ -152,7 +152,7 @@ const ClinicalEvidence = () => {
                 <span className="w-9 h-9 rounded-full shrink-0 bg-primary-600 text-white flex items-center justify-center text-sm font-bold shadow-md" aria-hidden="true">1</span>
                 <span>{t('clinical.card1_title', '초미세공정 기술 차별성')}</span>
               </h3>
-              <p className="text-slate-600 mb-6 leading-relaxed text-sm md:text-base font-normal">
+              <p className="text-slate-700 mb-6 leading-relaxed text-sm md:text-base font-normal">
                 {t('clinical.card1_desc', '파보겔의 핵심 기술인 울트라파인 초미세공정이 기존 정장지사제 원료와 비교하여 압도적인 성능을 입증합니다.')}
               </p>
               <div className="w-full overflow-x-auto rounded-2xl border border-slate-200 shadow-sm mb-6">
@@ -165,24 +165,24 @@ const ClinicalEvidence = () => {
                   </colgroup>
                   <thead>
                     <tr className="bg-primary-700 text-white">
-                      <th scope="col" className="px-1 sm:px-2 py-2.5 sm:py-3.5 text-center font-bold text-[10px] sm:text-xs break-words leading-tight">{t('clinical.table1_col1', '지표')}</th>
-                      <th scope="col" className="px-1 sm:px-2 py-2.5 sm:py-3.5 text-center font-bold text-[10px] sm:text-xs bg-primary-800 break-words leading-tight">{t('clinical.table1_col2', '파보겔 고순도 초미세 나노 몬모릴로나이트')}</th>
-                      <th scope="col" className="px-1 sm:px-2 py-2.5 sm:py-3.5 text-center font-bold text-[10px] sm:text-xs break-words leading-tight">{t('clinical.table1_col3', '약품등급 몬모릴로나이트')}</th>
-                      <th scope="col" className="px-1 sm:px-2 py-2.5 sm:py-3.5 text-center font-bold text-[10px] sm:text-xs break-words leading-tight">{t('clinical.table1_col4', '일반 몬모릴로나이트')}</th>
+                      <th scope="col" className="px-1 sm:px-2 py-2.5 sm:py-3.5 text-center font-bold text-[11px] sm:text-xs break-words leading-tight">{t('clinical.table1_col1', '지표')}</th>
+                      <th scope="col" className="px-1 sm:px-2 py-2.5 sm:py-3.5 text-center font-bold text-[11px] sm:text-xs bg-primary-800 break-words leading-tight">{t('clinical.table1_col2', '파보겔 고순도 초미세 나노 몬모릴로나이트')}</th>
+                      <th scope="col" className="px-1 sm:px-2 py-2.5 sm:py-3.5 text-center font-bold text-[11px] sm:text-xs break-words leading-tight">{t('clinical.table1_col3', '약품등급 몬모릴로나이트')}</th>
+                      <th scope="col" className="px-1 sm:px-2 py-2.5 sm:py-3.5 text-center font-bold text-[11px] sm:text-xs break-words leading-tight">{t('clinical.table1_col4', '일반 몬모릴로나이트')}</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr className="border-b border-slate-100 hover:bg-primary-50/50 transition-colors">
-                      <td className="px-1 sm:px-2 py-3 text-center font-bold text-slate-700 text-[10px] sm:text-xs break-words">{t('clinical.table1_row1_label', '표면적 m²/g')}</td>
+                      <td className="px-1 sm:px-2 py-3 text-center font-bold text-slate-700 text-[11px] sm:text-xs break-words">{t('clinical.table1_row1_label', '표면적 m²/g')}</td>
                       <td className="px-1 sm:px-2 py-3 text-center font-black text-primary-700 text-xs sm:text-sm bg-primary-50/80 break-all">{t('clinical.table1_row1_val1', '≥800')}</td>
-                      <td className="px-1 sm:px-2 py-3 text-center text-slate-600 text-[10px] sm:text-xs break-all">{t('clinical.table1_row1_val2', '71 *')}</td>
-                      <td className="px-1 sm:px-2 py-3 text-center text-slate-600 text-[10px] sm:text-xs break-all">{t('clinical.table1_row1_val3', '≥100')}</td>
+                      <td className="px-1 sm:px-2 py-3 text-center text-slate-700 text-[11px] sm:text-xs break-all">{t('clinical.table1_row1_val2', '71 *')}</td>
+                      <td className="px-1 sm:px-2 py-3 text-center text-slate-700 text-[11px] sm:text-xs break-all">{t('clinical.table1_row1_val3', '≥100')}</td>
                     </tr>
                     <tr className="hover:bg-primary-50/50 transition-colors">
-                      <td className="px-1 sm:px-2 py-3 text-center font-bold text-slate-700 text-[10px] sm:text-xs break-words">{t('clinical.table1_row2_label', '입자도 (um) D90')}</td>
+                      <td className="px-1 sm:px-2 py-3 text-center font-bold text-slate-700 text-[11px] sm:text-xs break-words">{t('clinical.table1_row2_label', '입자도 (um) D90')}</td>
                       <td className="px-1 sm:px-2 py-3 text-center font-black text-red-700 text-xs sm:text-sm bg-primary-50/80 break-all">{t('clinical.table1_row2_val1', '≤6.5')}</td>
-                      <td className="px-1 sm:px-2 py-3 text-center text-slate-600 text-[10px] sm:text-xs break-all">{t('clinical.table1_row2_val2', '≥200')}</td>
-                      <td className="px-1 sm:px-2 py-3 text-center text-slate-600 text-[10px] sm:text-xs break-all">{t('clinical.table1_row2_val3', '≥325')}</td>
+                      <td className="px-1 sm:px-2 py-3 text-center text-slate-700 text-[11px] sm:text-xs break-all">{t('clinical.table1_row2_val2', '≥200')}</td>
+                      <td className="px-1 sm:px-2 py-3 text-center text-slate-700 text-[11px] sm:text-xs break-all">{t('clinical.table1_row2_val3', '≥325')}</td>
                     </tr>
                   </tbody>
                 </table>
@@ -200,7 +200,7 @@ const ClinicalEvidence = () => {
                 </div>
               </div>
               <div className="pt-2.5 border-t border-primary-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <span className="text-[11px] text-primary-900 font-semibold flex items-start gap-1">
+                <span className="text-xs text-primary-900 font-semibold flex items-start gap-1">
                   <span className="shrink-0" aria-hidden="true">📚</span>
                   <span className="break-keep">{t('clinical.paperRef1', 'Smectite & Montmorillonite 독소 흡착·지사 글로벌 연구 자료')}</span>
                 </span>
@@ -209,7 +209,7 @@ const ClinicalEvidence = () => {
                   href="https://pubmed.ncbi.nlm.nih.gov/?term=smectite+montmorillonite+adsorption+diarrhea"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 shrink-0 min-h-[36px] bg-primary-700 hover:bg-primary-800 text-white text-[11px] font-bold px-3 py-1.5 rounded-xl transition-all shadow-sm"
+                  className="inline-flex items-center justify-center gap-1.5 shrink-0 min-h-[36px] bg-primary-700 hover:bg-primary-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition-all shadow-sm"
                 >
                   <span aria-hidden="true">🔬</span>
                   <span className="break-keep">{t('clinical.pubmedBtn', 'PubMed 검색')}</span>
@@ -219,14 +219,14 @@ const ClinicalEvidence = () => {
                   href="https://scholar.google.com/scholar?q=smectite+and+montmorillonite+adsorption"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 shrink-0 min-h-[36px] bg-white border border-primary-300 text-primary-700 text-[11px] font-bold px-3 py-1.5 rounded-xl transition-all shadow-sm"
+                  className="inline-flex items-center justify-center gap-1.5 shrink-0 min-h-[36px] bg-white border border-primary-300 text-primary-700 text-xs font-bold px-3 py-1.5 rounded-xl transition-all shadow-sm"
                 >
                   <span aria-hidden="true">🎓</span>
                   <span className="break-keep">Scholar</span>
                 </a>
                 </div>
               </div>
-              <p className="text-[11px] text-slate-600 mt-2 break-keep">
+              <p className="text-xs text-slate-700 mt-2 break-keep">
                 {t('clinical.disclaimer2', '* 표면적·입자도 수치는 원료 시험성적서 조건에서의 비교값이며 개체별 효과 차가 있을 수 있습니다.')}
               </p>
             </div>
@@ -239,7 +239,7 @@ const ClinicalEvidence = () => {
                 <span className="w-9 h-9 rounded-full shrink-0 bg-primary-600 text-white flex items-center justify-center text-sm font-bold shadow-md" aria-hidden="true">2</span>
                 <span>{t('clinical.card3_synergyTitle', '5가지 복합 포뮬러 핵심 작용 기전')}</span>
               </h3>
-              <p className="text-slate-600 mb-6 leading-relaxed text-sm md:text-base font-normal break-keep">
+              <p className="text-slate-700 mb-6 leading-relaxed text-sm md:text-base font-normal break-keep">
                 {t('clinical.card3_synergyDesc', '특허 균주(Bacillus subtilis MORI)가 생성하는 1-Deoxynojirimycin(DNJ)과 초미세 나노 몬모릴로나이트, 전해질·비타민 A가 복합 작용하여 여린 반려동물의 장 건강을 입체적으로 돕습니다.')}
               </p>
               <div className="space-y-3 mb-6">
@@ -276,7 +276,7 @@ const ClinicalEvidence = () => {
                 </div>
               </div>
               <div className="pt-2.5 border-t border-primary-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <span className="text-[11px] text-primary-900 font-semibold flex items-start gap-1">
+                <span className="text-xs text-primary-900 font-semibold flex items-start gap-1">
                   <span className="shrink-0" aria-hidden="true">📚</span>
                   <span className="break-keep">{t('clinical.paperRef2', '1-Deoxynojirimycin(DNJ) 학술 논문 및 글로벌 연구 자료')}</span>
                 </span>
@@ -285,7 +285,7 @@ const ClinicalEvidence = () => {
                   href="https://pubmed.ncbi.nlm.nih.gov/?term=1-deoxynojirimycin+antiviral"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 shrink-0 min-h-[36px] bg-primary-700 hover:bg-primary-800 text-white text-[11px] font-bold px-3 py-1.5 rounded-xl transition-all shadow-sm"
+                  className="inline-flex items-center justify-center gap-1.5 shrink-0 min-h-[36px] bg-primary-700 hover:bg-primary-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition-all shadow-sm"
                 >
                   <span aria-hidden="true">🔬</span>
                   <span className="break-keep">{t('clinical.pubmedBtn', 'PubMed 검색')}</span>
@@ -295,14 +295,14 @@ const ClinicalEvidence = () => {
                   href="https://scholar.google.com/scholar?q=1-deoxynojirimycin+antiviral"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 shrink-0 min-h-[36px] bg-white border border-primary-300 text-primary-700 text-[11px] font-bold px-3 py-1.5 rounded-xl transition-all shadow-sm"
+                  className="inline-flex items-center justify-center gap-1.5 shrink-0 min-h-[36px] bg-white border border-primary-300 text-primary-700 text-xs font-bold px-3 py-1.5 rounded-xl transition-all shadow-sm"
                 >
                   <span aria-hidden="true">🎓</span>
                   <span className="break-keep">Scholar</span>
                 </a>
                 </div>
               </div>
-              <p className="text-[11px] text-slate-600 mt-2 break-keep">
+              <p className="text-xs text-slate-700 mt-2 break-keep">
                 {t('clinical.disclaimer3', '* DNJ 학술 연구는 기초 연구 기반이며 보조사료는 수의사의 질병 진료를 대체하지 않습니다.')}
               </p>
             </div>

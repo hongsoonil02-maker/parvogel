@@ -142,13 +142,13 @@ export default function AnimalSelector() {
         </div>
 
         <div className="w-full md:w-1/3 bg-white p-5 rounded-2xl border border-blue-200 shadow-md text-center">
-          <span className="text-[11px] text-blue-700 font-bold uppercase tracking-wider block">
+          <span className="text-xs text-blue-800 font-bold uppercase tracking-wider block">
             {t('animalSelector.dosageTag', '권장 급여 용량')}
           </span>
           <span className="text-sm sm:text-base font-black text-amber-800 block mt-1 break-keep">
             {current.dosage}
           </span>
-          <span className="text-[11px] text-slate-600 block mt-2 break-keep">
+          <span className="text-xs text-slate-700 block mt-2 break-keep">
             {t('animalSelector.notice', '* 1-deoxinojirimycin & 특허균주·나노 몬모릴로나이트 고농도 겔 포뮬러')}
           </span>
           {selectedId === 'bird' && (

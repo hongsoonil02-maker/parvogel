@@ -102,7 +102,7 @@ export default function PetGallerySection() {
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight leading-snug break-keep">
             {t('petGallery.title', '우리 아이들과 함께하는 파보겔')}
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed break-keep max-w-2xl mx-auto">
+          <p className="mt-3 text-sm sm:text-base text-slate-700 leading-relaxed break-keep max-w-2xl mx-auto">
             {t('petGallery.subtitle', '사랑스러운 반려동물과 함께하는 일상 속 파보겔. 우리 아이들과 함께한 특별한 순간을 만나보세요.')}
           </p>
         </div>
@@ -153,7 +153,7 @@ export default function PetGallerySection() {
 
                     {/* 배지 */}
                     <div className="absolute top-3 start-3">
-                      <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/90 text-primary-900 shadow-xs backdrop-blur-xs border border-white/50">
+                      <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-white/90 text-primary-900 shadow-xs backdrop-blur-xs border border-white/50">
                         {item.badge}
                       </span>
                     </div>
@@ -166,16 +166,16 @@ export default function PetGallerySection() {
                         <h3 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">
                           {item.name}
                         </h3>
-                        <span className="text-[11px] sm:text-xs font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full">
+                        <span className="text-xs sm:text-[13px] font-medium text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full">
                           {item.breed}
                         </span>
                       </div>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed break-keep mt-1">
+                      <p className="text-[13px] sm:text-sm text-slate-700 leading-relaxed break-keep mt-1">
                         {item.desc}
                       </p>
                     </div>
 
-                    <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-primary-700 font-semibold">
+                    <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-primary-700 font-semibold">
                       <span>{t('petGallery.footerLabel', '파보겔 일상 갤러리')}</span>
                       <span className="group-hover:translate-x-0.5 transition-transform">{t('petGallery.viewMore', '자세히 보기 →')}</span>
                     </div>
@@ -272,11 +272,11 @@ export default function PetGallerySection() {
               <div>
                 <div className="flex items-center gap-2">
                   <span className="font-black text-base sm:text-lg">{galleryItems[activeModalIdx].name}</span>
-                  <span className="text-xs text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full font-medium">
+                  <span className="text-xs text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full font-semibold">
                     {galleryItems[activeModalIdx].breed}
                   </span>
                 </div>
-                <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                <p className="text-[13px] sm:text-sm text-slate-700 mt-0.5">
                   {galleryItems[activeModalIdx].desc}
                 </p>
               </div>

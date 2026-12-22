@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getStoreUrl, isNaverStorePaused } from '../config/storeLinks';
 import { trackCTAClick } from '../utils/kakaoPixel';
@@ -7,6 +7,9 @@ import { trackCTAClick } from '../utils/kakaoPixel';
  * 모바일·데스크톱 하단 고정 CTA 바.
  * - onOpenOrder: 직영 주문/상담 모달을 여는 함수 (Landing.jsx에서 전달).
  * - 모바일에서도 쿠팡·G마켓·톡스토어 3대 마켓에 한 번에 닿을 수 있게 5칸(주문·쿠팡·G마켓·톡스토어·상담)으로 배치.
+ * - 모바일(<768px)에서는 히어로(첫 화면)에 이미 구매 CTA 3곳과 카톡 상담이 있으므로,
+ *   스크롤이 히어로를 완전히 지나간 뒤에만 하단 고정바를 노출한다(첫 화면 버튼 중복·본문 가림 방지).
+ *   데스크톱은 항상 노출한다.
  * - 마켓 링크 클릭 계측은 전역 트래커(installGlobalKakaoLinkTracker → select_item + outbound_market_click)가
  *   이미 잡으므로 여기서 outbound 이벤트를 한 번 더 보내지 않는다(2중 집계 방지).
  */
@@ -14,14 +17,60 @@ export default function StickyBottomCTA({ onOpenOrder }) {
   const { t } = useTranslation();
   const naverPaused = isNaverStorePaused();
 
+  const [isMobile, setIsMobile] = useState(() => (
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
+  ));
+  const [pastHero, setPastHero] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    if (!window.matchMedia('(max-width: 767px)').matches) return true;
+    return window.scrollY > 0;
+  });
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const syncMobile = () => setIsMobile(mq.matches);
+    syncMobile();
+    if (mq.addEventListener) mq.addEventListener('change', syncMobile);
+    else mq.addListener(syncMobile);
+    return () => {
+      if (mq.removeEventListener) mq.removeEventListener('change', syncMobile);
+      else mq.removeListener(syncMobile);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isMobile) {
+      setPastHero(true);
+      return undefined;
+    }
+    const check = () => {
+      const hero = document.getElementById('hero');
+      if (!hero) {
+        setPastHero(window.scrollY > 0);
+        return;
+      }
+      setPastHero(hero.getBoundingClientRect().bottom <= 0);
+    };
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    return () => {
+      window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
+    };
+  }, [isMobile]);
+
   const handleOpenOrder = () => {
     if (typeof onOpenOrder === 'function') onOpenOrder();
     trackCTAClick('sticky_order_open', '직영 주문·상담', 'sticky_bottom', 'order_modal');
   };
 
+  // 모바일 첫 화면(히어로)에서는 노출하지 않는다.
+  if (isMobile && !pastHero) return null;
+
   const itemClass = 'min-w-0 min-h-[44px] md:flex-initial px-0.5 sm:px-4 py-1.5 sm:py-2 rounded-xl shadow-sm transition-all flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1';
-  const iconClass = 'shrink-0 text-[11px] sm:text-sm leading-none';
-  const labelClass = 'max-w-full truncate text-[10px] sm:text-sm leading-tight font-black';
+  const iconClass = 'shrink-0 text-xs sm:text-sm leading-none';
+  const labelClass = 'max-w-full truncate text-xs sm:text-sm leading-tight font-black';
 
   return (
     <nav

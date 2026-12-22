@@ -228,7 +228,7 @@ export default function ParvogelClinicalDocumentary() {
               <div className="text-center md:text-start">
                 <a
                   href="#official-stores"
-                  className="inline-flex items-center gap-1 min-h-[36px] text-xs font-semibold text-slate-600 hover:text-primary-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 rounded-md px-1"
+                  className="inline-flex items-center gap-1 min-h-[36px] text-[13px] font-semibold text-slate-700 hover:text-primary-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 rounded-md px-1"
                 >
                   <span>{t('stores.moreMallsLink', '토스 · G마켓 · 옥션 · 11번가 공식몰 전체보기')}</span>
                   <span aria-hidden="true">↓</span>
