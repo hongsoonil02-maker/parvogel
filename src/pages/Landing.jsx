@@ -894,7 +894,7 @@ const Landing = () => {
                                         {t('heroV3.mobilePrice', '100ml 18,000원 무료배송')}
                                     </p>
                                     <p className="text-[13px] font-bold text-slate-800 break-keep">
-                                        {t('heroV3.mobileTrust', '체내 흡수 0% · 약 100회분 · 상온 18개월')}
+                                        {t('heroV3.mobileTrust', '체내 흡수 0% · 상온 18개월')}
                                     </p>
                                 </div>
                             </div>
@@ -938,7 +938,7 @@ const Landing = () => {
                                     {t('heroV2.priceAnchor', '파보겔 100ml 표준 상비겔 18,000원 (무료배송)')}
                                 </span>
                                 <span className="text-[13px] font-bold text-slate-700">
-                                    {t('heroV2.priceMeta', '· 약 100회분 · 상온 18개월')}
+                                    {t('heroV2.priceMeta', '· 상온 18개월')}
                                 </span>
                             </div>
 
@@ -1131,7 +1131,7 @@ const Landing = () => {
                                         </div>
                                         <div className="p-3 rounded-xl bg-sky-50/80">
                                             <div className="text-xs font-extrabold text-sky-900"><span aria-hidden="true">🏠</span> {t('heroV2.drawerLabel', '서랍 속 파보겔 100ml')}</div>
-                                            <div className="text-sm sm:text-base font-black text-primary-900 mt-0.5">{t('heroV2.drawerPrice', '18,000원')} <span className="text-xs font-bold text-sky-900">{t('heroV2.drawerCount', '(약 100회)')}</span></div>
+                                            <div className="text-sm sm:text-base font-black text-primary-900 mt-0.5">{t('heroV2.drawerPrice', '18,000원')}</div>
                                         </div>
                                     </div>
                                 </div>
