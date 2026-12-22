@@ -63,7 +63,7 @@
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "Product",
+          "@type": "ProductGroup",
           "@id": "https://parvogel.kr/#product",
           "name": "파보겔 (Parvogel)",
           "alternateName": ["동물용 파보겔", "반려동물 장 케어 파보겔", "Parvogel"],
@@ -73,7 +73,6 @@
             "https://parvogel.kr/og-image.png"
           ],
           "description": "55일령 아기 강아지 7일간의 드라마틱한 회복 관찰 기록. 강아지·고양이·앵무새(반려조) 급성 묽은 변·구토·혈변·파보장염 증상 시 1초 펌프로 장 점막 코팅 및 독소 흡착 배출을 돕는 복합 포뮬러 보조사료.",
-          "sku": "PARVOGEL-100ML",
           "brand": {
             "@type": "Brand",
             "name": "파보겔 (Parvogel)"
@@ -92,43 +91,147 @@
             { "@type": "PropertyValue", "name": "보관", "value": "상온 1~30℃, 제조일로부터 18개월" },
             { "@type": "PropertyValue", "name": "적용 대상", "value": "개·고양이·반려조(앵무새)·소동물(햄스터)·특수동물" }
           ],
+          "productGroupID": "PARVOGEL",
+          "variesBy": ["https://schema.org/size"],
+          "url": "https://parvogel.kr/",
           "hasVariant": [
             {
               "@type": "Product",
               "name": "파보겔 100ml (표준)",
               "sku": "PARVOGEL-100ML",
               "size": "100ml",
-              "offers": { "@type": "Offer", "price": 18000, "priceCurrency": "KRW", "availability": "https://schema.org/InStock", "url": "https://parvogel.kr/" }
+              "image": [
+                "https://parvogel.kr/images/bottle_front.png",
+                "https://parvogel.kr/images/bottle_group.png"
+              ],
+              "description": "파보겔 100ml (표준) — 강아지·고양이 가정 필수 상비겔 · 상시 판매 주력 용량. 급성 묽은 변·구토·혈변·파보장염 증상 시 1초 펌프로 장 점막 코팅 및 독소 흡착 배출을 돕는 복합 포뮬러 보조사료.",
+              "brand": {
+                "@type": "Brand",
+                "name": "파보겔 (Parvogel)"
+              },
+              "offers": {
+                "@type": "Offer",
+                "url": "https://parvogel.kr/",
+                "price": 18000,
+                "priceCurrency": "KRW",
+                "availability": "https://schema.org/InStock",
+                "itemCondition": "https://schema.org/NewCondition",
+                "seller": {
+                  "@type": "Organization",
+                  "@id": "https://parvogel.kr/#organization",
+                  "name": "(주)한국아그로"
+                },
+                "shippingDetails": {
+                  "@type": "OfferShippingDetails",
+                  "shippingRate": { "@type": "MonetaryAmount", "value": 0, "currency": "KRW" },
+                  "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "KR" },
+                  "deliveryTime": {
+                    "@type": "ShippingDeliveryTime",
+                    "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "DAY" },
+                    "transitTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" }
+                  }
+                },
+                "hasMerchantReturnPolicy": {
+                  "@type": "MerchantReturnPolicy",
+                  "applicableCountry": "KR",
+                  "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+                  "merchantReturnDays": 7,
+                  "returnMethod": "https://schema.org/ReturnByMail",
+                  "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility"
+                }
+              }
             },
             {
               "@type": "Product",
               "name": "파보겔 200ml (한정 재고)",
               "sku": "PARVOGEL-200ML",
               "size": "200ml",
-              "offers": { "@type": "Offer", "price": 30000, "priceCurrency": "KRW", "availability": "https://schema.org/LimitedAvailability", "url": "https://parvogel.kr/" }
+              "image": [
+                "https://parvogel.kr/images/bottle_group.png"
+              ],
+              "description": "파보겔 200ml (한정 재고) — 중·대형견·다견 가정용 · 보유 재고 소진 시 재생산 종료. 급성 묽은 변·구토·혈변·파보장염 증상 시 1초 펌프로 장 점막 코팅 및 독소 흡착 배출을 돕는 복합 포뮬러 보조사료.",
+              "brand": {
+                "@type": "Brand",
+                "name": "파보겔 (Parvogel)"
+              },
+              "offers": {
+                "@type": "Offer",
+                "url": "https://parvogel.kr/",
+                "price": 30000,
+                "priceCurrency": "KRW",
+                "availability": "https://schema.org/LimitedAvailability",
+                "itemCondition": "https://schema.org/NewCondition",
+                "seller": {
+                  "@type": "Organization",
+                  "@id": "https://parvogel.kr/#organization",
+                  "name": "(주)한국아그로"
+                },
+                "shippingDetails": {
+                  "@type": "OfferShippingDetails",
+                  "shippingRate": { "@type": "MonetaryAmount", "value": 0, "currency": "KRW" },
+                  "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "KR" },
+                  "deliveryTime": {
+                    "@type": "ShippingDeliveryTime",
+                    "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "DAY" },
+                    "transitTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" }
+                  }
+                },
+                "hasMerchantReturnPolicy": {
+                  "@type": "MerchantReturnPolicy",
+                  "applicableCountry": "KR",
+                  "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+                  "merchantReturnDays": 7,
+                  "returnMethod": "https://schema.org/ReturnByMail",
+                  "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility"
+                }
+              }
             },
             {
               "@type": "Product",
               "name": "파보겔 500ml (한정 재고)",
               "sku": "PARVOGEL-500ML",
               "size": "500ml",
-              "offers": { "@type": "Offer", "price": 60000, "priceCurrency": "KRW", "availability": "https://schema.org/LimitedAvailability", "url": "https://parvogel.kr/" }
+              "image": [
+                "https://parvogel.kr/images/bottle_group.png"
+              ],
+              "description": "파보겔 500ml (한정 재고) — 대형견·다둥이 가정용 대용량 팩 · 보유 재고 소진 시 재생산 종료. 급성 묽은 변·구토·혈변·파보장염 증상 시 1초 펌프로 장 점막 코팅 및 독소 흡착 배출을 돕는 복합 포뮬러 보조사료.",
+              "brand": {
+                "@type": "Brand",
+                "name": "파보겔 (Parvogel)"
+              },
+              "offers": {
+                "@type": "Offer",
+                "url": "https://parvogel.kr/",
+                "price": 60000,
+                "priceCurrency": "KRW",
+                "availability": "https://schema.org/LimitedAvailability",
+                "itemCondition": "https://schema.org/NewCondition",
+                "seller": {
+                  "@type": "Organization",
+                  "@id": "https://parvogel.kr/#organization",
+                  "name": "(주)한국아그로"
+                },
+                "shippingDetails": {
+                  "@type": "OfferShippingDetails",
+                  "shippingRate": { "@type": "MonetaryAmount", "value": 0, "currency": "KRW" },
+                  "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "KR" },
+                  "deliveryTime": {
+                    "@type": "ShippingDeliveryTime",
+                    "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "DAY" },
+                    "transitTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" }
+                  }
+                },
+                "hasMerchantReturnPolicy": {
+                  "@type": "MerchantReturnPolicy",
+                  "applicableCountry": "KR",
+                  "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+                  "merchantReturnDays": 7,
+                  "returnMethod": "https://schema.org/ReturnByMail",
+                  "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility"
+                }
+              }
             }
           ],
-          "offers": {
-            "@type": "AggregateOffer",
-            "url": "https://parvogel.kr/",
-            "priceCurrency": "KRW",
-            "lowPrice": 18000,
-            "highPrice": 60000,
-            "offerCount": 3,
-            "availability": "https://schema.org/InStock",
-            "seller": {
-              "@type": "Organization",
-              "@id": "https://parvogel.kr/#organization",
-              "name": "(주)한국아그로"
-            }
-          },
           "aggregateRating": {
             "@type": "AggregateRating",
             "ratingValue": 5.0,
