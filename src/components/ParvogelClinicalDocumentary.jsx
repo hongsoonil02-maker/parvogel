@@ -225,6 +225,29 @@ export default function ParvogelClinicalDocumentary() {
                   {t('stores.kakaoCta', '톡스토어')}
                 </a>
               </div>
+              {/* 입점 오픈마켓 3곳 — 공식 판매처 6곳 전부 노출 (토스쇼핑·옥션·11번가) */}
+              <div className="grid grid-cols-3 gap-2">
+                {[
+                  { key: 'toss', nameKey: 'stores.toss', name: '토스쇼핑', dot: 'bg-blue-600', chip: 'border-blue-200 hover:bg-blue-50' },
+                  { key: 'auction', nameKey: 'stores.auction', name: '옥션', dot: 'bg-red-600', chip: 'border-red-200 hover:bg-red-50' },
+                  { key: 'elevenst', nameKey: 'stores.elevenst', name: '11번가', dot: 'bg-rose-600', chip: 'border-rose-200 hover:bg-rose-50' },
+                ].map((mall) => (
+                  <a
+                    key={mall.key}
+                    href={getStoreUrl(mall.key)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    data-product-id="parvogel-100ml"
+                    aria-label={`${t(mall.nameKey, mall.name)} ${t('stores.openNewWindow', '구매 페이지로 이동 (새 창)')}`}
+                    onClick={() => trackCTAClick(`video_${mall.key}`, t(mall.nameKey, mall.name), 'clinical_video_cta', mall.key)}
+                    className={`min-h-[44px] px-2 py-2 rounded-xl bg-white border text-slate-900 font-bold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-1.5 hover:shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 ${mall.chip}`}
+                  >
+                    <span className={`w-2 h-2 rounded-full shrink-0 ${mall.dot}`} aria-hidden="true" />
+                    <span className="whitespace-nowrap">{t(mall.nameKey, mall.name)}</span>
+                  </a>
+                ))}
+              </div>
               <div className="text-center md:text-start">
                 <a
                   href="#official-stores"

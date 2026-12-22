@@ -51,12 +51,12 @@ const CertifiedBusinessNoticeModal = ({
                                     소중한 반려견의 급성 장염·설사 빠른 회복이 필요하신가요?
                                 </p>
                                 <p className="text-slate-700">
-                                    1~2병 단위의 즉시 가정용 상비 구매는 <strong>톡스토어</strong>, <strong>쿠팡 로켓배송</strong> 및 <strong>G마켓 공식몰</strong>을 통해 가장 빠르고 안전하게 당일 출고로 받아보실 수 있습니다. 네이버 스마트스토어는 2027년 1월 15일 재오픈 예정입니다.
+                                    1~2병 단위의 즉시 가정용 상비 구매는 <strong>쿠팡 로켓배송</strong>, <strong>G마켓 공식몰</strong>, <strong>톡스토어</strong> 외 <strong>토스쇼핑·옥션·11번가</strong> 공식 판매처에서도 가능합니다. 네이버 스마트스토어는 2027년 1월 15일 재오픈 예정입니다.
                                 </p>
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-4">
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-4">
                             <a
                                 href={getStoreUrl('kakaoStore')}
                                 target="_blank"
@@ -96,6 +96,25 @@ const CertifiedBusinessNoticeModal = ({
                                     <span>🛍️ 네이버 공식몰</span>
                                 </a>
                             )}
+                            {/* 입점 오픈마켓 3곳 — 공식 판매처 6곳 전부 노출 */}
+                            {[
+                                { key: 'toss', name: '토스쇼핑', dot: 'bg-blue-600', chip: 'border-blue-200 hover:bg-blue-50' },
+                                { key: 'auction', name: '옥션', dot: 'bg-red-600', chip: 'border-red-200 hover:bg-red-50' },
+                                { key: 'elevenst', name: '11번가', dot: 'bg-rose-600', chip: 'border-rose-200 hover:bg-rose-50' },
+                            ].map((mall) => (
+                                <a
+                                    key={mall.key}
+                                    href={getStoreUrl(mall.key)}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    referrerPolicy="no-referrer-when-downgrade"
+                                    aria-label={`${mall.name} 구매 페이지로 이동 (새 창)`}
+                                    className={`min-h-[44px] py-2.5 px-2 rounded-xl bg-white font-black text-xs sm:text-sm text-center transition-all shadow-sm flex items-center justify-center gap-1.5 border ${mall.chip}`}
+                                >
+                                    <span className={`w-2 h-2 rounded-full shrink-0 ${mall.dot}`} aria-hidden="true" />
+                                    <span>{mall.name}</span>
+                                </a>
+                            ))}
                         </div>
                     </div>
 

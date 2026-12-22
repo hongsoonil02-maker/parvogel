@@ -98,7 +98,7 @@ const DuplicateSampleModal = ({
                         </button>
 
                         {/* 2. 빠른 소량 즉시구매 (카카오/쿠팡/네이버) */}
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                             <a
                                 href={getStoreUrl('kakaoStore')}
                                 target="_blank"
@@ -138,6 +138,24 @@ const DuplicateSampleModal = ({
                                     <span>🛍️ 네이버 스마트스토어</span>
                                 </a>
                             )}
+                            {/* 입점 오픈마켓 3곳 — 공식 판매처 6곳 전부 노출 (토스쇼핑·옥션·11번가) */}
+                            {[
+                                { key: 'toss', label: '토스쇼핑', dot: 'bg-blue-600', chip: 'border-blue-200 hover:bg-blue-50' },
+                                { key: 'auction', label: '옥션', dot: 'bg-red-600', chip: 'border-red-200 hover:bg-red-50' },
+                                { key: 'elevenst', label: '11번가', dot: 'bg-rose-600', chip: 'border-rose-200 hover:bg-rose-50' },
+                            ].map((mall) => (
+                                <a
+                                    key={mall.key}
+                                    href={getStoreUrl(mall.key)}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    referrerPolicy="no-referrer-when-downgrade"
+                                    className={`min-h-[44px] py-2.5 px-2 rounded-xl bg-white text-slate-900 font-bold text-xs text-center transition-all shadow-sm flex items-center justify-center gap-1.5 border ${mall.chip}`}
+                                >
+                                    <span className={`w-2 h-2 rounded-full shrink-0 ${mall.dot}`} aria-hidden="true" />
+                                    <span>{mall.label}</span>
+                                </a>
+                            ))}
                         </div>
 
                         {/* 카카오톡 1:1 상담 바로가기 */}

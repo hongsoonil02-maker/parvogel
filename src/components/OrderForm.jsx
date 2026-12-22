@@ -56,7 +56,7 @@ const OrderForm = ({
                 </div>
                 <p className="text-xs sm:text-sm text-slate-700 mb-3.5 leading-relaxed break-keep">
                     {isNaverStorePaused()
-                        ? t('order.fastTrackDescActive', '무통장 입금 주문 외에, 쿠팡 로켓배송, G마켓 공식몰, 톡스토어에서 즉시 간편 구매가 가능합니다.')
+                        ? t('order.fastTrackDescActive', '무통장 입금 주문 외에, 쿠팡 로켓배송, G마켓 공식몰, 톡스토어, 토스쇼핑, 옥션, 11번가에서 즉시 간편 구매가 가능합니다.')
                         : t('order.fastTrackDesc', '무통장 입금 주문 외에, 쿠팡 로켓배송, 네이버 스마트스토어, G마켓, 톡스토어에서 즉시 간편 구매가 가능합니다.')}
                 </p>
                 <div className={`grid grid-cols-2 ${isNaverStorePaused() ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-2`}>
@@ -114,6 +114,28 @@ const OrderForm = ({
                         <span>💬 {t('order.kakaoBtn', '톡스토어')}</span>
                         <span aria-hidden="true">➔</span>
                     </a>
+                    {/* 입점 오픈마켓 3곳 — 공식 판매처 6곳 전부 노출 (토스쇼핑·옥션·11번가) */}
+                    {[
+                        { key: 'toss', nameKey: 'stores.toss', name: '토스쇼핑', dot: 'bg-blue-600', chip: 'bg-white hover:bg-blue-50 text-slate-900 border border-blue-200' },
+                        { key: 'auction', nameKey: 'stores.auction', name: '옥션', dot: 'bg-red-600', chip: 'bg-white hover:bg-red-50 text-slate-900 border border-red-200' },
+                        { key: 'elevenst', nameKey: 'stores.elevenst', name: '11번가', dot: 'bg-rose-600', chip: 'bg-white hover:bg-rose-50 text-slate-900 border border-rose-200' },
+                    ].map((mall) => (
+                        <a
+                            key={mall.key}
+                            href={getStoreUrl(mall.key)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            referrerPolicy="no-referrer-when-downgrade"
+                            data-product-id={formData.product || 'parvogel-100ml'}
+                            aria-label={`${t(mall.nameKey, mall.name)} ${t('stores.openNewWindow', '구매 페이지로 이동 (새 창)')}`}
+                            onClick={() => trackCTAClick(`form_${mall.key}`, t(mall.nameKey, mall.name), 'order_form_fasttrack', mall.key)}
+                            className={`min-h-[46px] py-2.5 px-2 rounded-xl font-black text-xs sm:text-sm text-center transition-all shadow-sm flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-1 ${mall.chip}`}
+                        >
+                            <span className={`w-2 h-2 rounded-full shrink-0 ${mall.dot}`} aria-hidden="true" />
+                            <span>{t(mall.nameKey, mall.name)}</span>
+                            <span aria-hidden="true">➔</span>
+                        </a>
+                    ))}
                 </div>
             </div>
 

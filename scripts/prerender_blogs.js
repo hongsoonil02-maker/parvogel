@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url';
 import {
   getStoreUrl,
   isNaverStorePaused,
+  OFFICIAL_STORES,
   VIP_APP_PLAY_URL,
   VIP_APP_URL,
 } from '../src/config/storeLinks.js';
@@ -39,10 +40,13 @@ function storeButton(label, url, primary = false) {
 }
 
 function buildStoreCtaHtml() {
+  // 공식 판매처 6곳(2026-12-22 검증): 톡스토어(대표) + 쿠팡·G마켓·토스쇼핑·옥션·11번가
+  // (네이버 스마트스토어는 2027-01-15 재오픈 전까지 제외)
   const buttons = [
-    storeButton('카카오쇼핑 바로구매', getStoreUrl('kakaoStore'), true),
-    storeButton('쿠팡 로켓배송', getStoreUrl('coupang')),
-    storeButton('G마켓 공식몰', getStoreUrl('gmarket')),
+    storeButton('톡스토어 바로구매', getStoreUrl('kakaoStore'), true),
+    ...OFFICIAL_STORES
+      .filter((store) => store.key !== 'kakaoStore')
+      .map((store) => storeButton(store.name, getStoreUrl(store.key))),
     storeButton('파보겔 공식몰 parvogel.kr', 'https://parvogel.kr/'),
   ];
   if (!isNaverStorePaused()) {
@@ -214,12 +218,11 @@ function buildHomeStaticBody(ko, posts) {
     ['파보겔 500ml (한정 재고)', products.p3Price || '60,000원', '보유 재고 소진 시 재생산 종료'],
   ];
 
-  const storeList = [
-    ['쿠팡 로켓배송', getStoreUrl('coupang')],
-    ['G마켓 공식몰', getStoreUrl('gmarket')],
-    ['톡스토어 (카카오쇼핑)', getStoreUrl('kakaoStore')],
-    ['토스쇼핑', getStoreUrl('toss')],
-  ];
+  // 공식 판매처 6곳 (2026-12-22 검증, storeLinks.js OFFICIAL_STORES와 동일 순서)
+  const storeList = OFFICIAL_STORES.map((store) => [
+    store.key === 'kakaoStore' ? '톡스토어 (카카오쇼핑)' : store.name,
+    getStoreUrl(store.key),
+  ]);
 
   const naverPaused = isNaverStorePaused();
 
@@ -246,7 +249,7 @@ function buildHomeStaticBody(ko, posts) {
     .join('');
 
   const naverNotice = naverPaused
-    ? `<p style="margin:1rem 0; padding:0.9rem 1.1rem; background:#fff7ed; border:1px solid #fdba74; border-radius:0.75rem; color:#7c2d12; font-weight:600;">⏸️ 네이버 스마트스토어는 <strong>2027년 1월 15일 새 이름으로 재오픈 예정</strong>입니다. 현재는 쿠팡 로켓배송 · G마켓 공식몰 · 톡스토어(카카오쇼핑) · 토스쇼핑에서 정품을 구매하실 수 있습니다.</p>`
+    ? `<p style="margin:1rem 0; padding:0.9rem 1.1rem; background:#fff7ed; border:1px solid #fdba74; border-radius:0.75rem; color:#7c2d12; font-weight:600;">⏸️ 네이버 스마트스토어는 <strong>2027년 1월 15일 새 이름으로 재오픈 예정</strong>입니다. 현재는 쿠팡 로켓배송 · G마켓 공식몰 · 톡스토어(카카오쇼핑) · 토스쇼핑 · 옥션 · 11번가에서 정품을 구매하실 수 있습니다.</p>`
     : `<p style="margin:1rem 0; color:#334155;">네이버 스마트스토어에서도 정품을 구매하실 수 있습니다. <a href="${escapeHtml(getStoreUrl('naver'))}" target="_blank" rel="noopener noreferrer" style="color:#0284c7; font-weight:600;">네이버 스마트스토어 바로가기</a></p>`;
 
   const faqHtml = faqItems
