@@ -107,10 +107,10 @@ export default function Chatbot() {
 
     return (
         <div className="fixed bottom-[calc(4.6rem+env(safe-area-inset-bottom,0px))] end-2.5 sm:end-6 z-[80] flex flex-col items-end">
-            {/* 챗봇 토글 버튼 (모바일 44px / PC 56px, WCAG 44px 이상 터치 타겟) */}
+            {/* 챗봇 토글 버튼 (모바일은 플로팅 버튼이 본문을 가리지 않도록 숨기고 메뉴에서 열기, md 이상 56px / 모바일 메뉴 경유 WCAG 44px 이상 터치 타겟) */}
             <button
                 onClick={toggleChat}
-                className={`${isOpen ? 'hidden' : 'flex'} items-center justify-center w-11 h-11 sm:w-14 sm:h-14 min-w-[44px] min-h-[44px] bg-primary-600 hover:bg-primary-700 active:bg-primary-800 text-white rounded-full shadow-2xl border-2 border-primary-300/90 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-400/50 transition-all hover:scale-110 active:scale-95 group cursor-pointer`}
+                className={`${isOpen ? 'hidden' : 'hidden md:flex'} items-center justify-center w-11 h-11 sm:w-14 sm:h-14 min-w-[44px] min-h-[44px] bg-primary-600 hover:bg-primary-700 active:bg-primary-800 text-white rounded-full shadow-2xl border-2 border-primary-300/90 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-400/50 transition-all hover:scale-110 active:scale-95 group cursor-pointer`}
                 aria-label={t('chat.openButton', 'AI 맞춤 상담 챗봇 열기')}
                 aria-expanded={isOpen}
                 aria-haspopup="dialog"
@@ -200,7 +200,7 @@ export default function Chatbot() {
                             value={input}
                             onChange={(e) => setInput(e.target.value)}
                             placeholder={t('chat.placeholder')}
-                            className="flex-1 px-4 py-2 border border-slate-300 rounded-full focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm"
+                            className="flex-1 min-w-0 px-4 py-2 border border-slate-300 rounded-full focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm"
                             disabled={isLoading}
                         />
                         <button

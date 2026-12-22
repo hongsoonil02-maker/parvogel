@@ -59,7 +59,7 @@ export default function VipAppSection() {
                                         </span>
                                         <div className="min-w-0">
                                             <p className="text-sm font-extrabold text-slate-900 leading-snug break-keep">{b.title}</p>
-                                            <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed break-keep">{b.desc}</p>
+                                            <p className="text-[13px] sm:text-sm text-slate-700 leading-relaxed break-keep">{b.desc}</p>
                                         </div>
                                     </li>
                                 ))}
@@ -104,7 +104,7 @@ export default function VipAppSection() {
                             >
                                 {t('vipApp.webCta', '설치 없이 웹에서 바로 쓰기')}
                             </a>
-                            <p className="text-[11px] text-slate-500 text-center leading-relaxed break-keep">
+                            <p className="text-xs text-slate-700 text-center leading-relaxed break-keep">
                                 {t('vipApp.note', 'Android 정식 출시 · 아이폰·PC는 웹앱으로 이용할 수 있습니다')}
                             </p>
                         </div>

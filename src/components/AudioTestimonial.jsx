@@ -126,7 +126,7 @@ export default function AudioTestimonial({ tKey = 'audioTestimonial', audioUrl }
               >
                 <div className="h-full bg-primary-600" style={{ width: `${progress * 100}%` }} />
               </div>
-              <div className="flex justify-between text-xs text-slate-600 mt-1 font-mono">
+              <div className="flex justify-between text-xs text-slate-700 mt-1 font-mono">
                 <span>{formatTime(currentTime)}</span>
                 <span>{formatTime(duration)}</span>
               </div>

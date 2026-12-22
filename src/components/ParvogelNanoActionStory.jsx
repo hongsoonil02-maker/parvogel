@@ -125,7 +125,7 @@ export default function ParvogelNanoActionStory() {
           </div>
           <div className="shrink-0 flex flex-col items-center sm:items-end bg-white px-5 py-4 rounded-2xl border border-sky-200 shadow-xs">
             <span className="text-2xl sm:text-3xl font-black text-primary-700">{t('nanoStory.solutionStat', '1초 펌핑')}</span>
-            <span className="text-xs sm:text-sm font-bold text-slate-600 mt-0.5">{t('nanoStory.solutionStatSub', '주사기 스트레스 ZERO')}</span>
+            <span className="text-[13px] sm:text-sm font-bold text-slate-700 mt-0.5">{t('nanoStory.solutionStatSub', '주사기 스트레스 ZERO')}</span>
           </div>
         </div>
 

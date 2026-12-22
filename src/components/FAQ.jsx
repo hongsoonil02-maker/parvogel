@@ -217,7 +217,7 @@ export default function FAQ() {
                       </span>
                     </span>
                     <span className="flex items-center gap-2 shrink-0">
-                      <span className="hidden sm:inline-block px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-600">
+                      <span className="hidden sm:inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-100 text-slate-700">
                         {faq.badge}
                       </span>
                       <svg
@@ -234,7 +234,7 @@ export default function FAQ() {
                 </h3>
 
                 {isOpen && (
-                  <div id={`faq-answer-${faq.id}`} role="region" aria-labelledby={`faq-question-${faq.id}`} className="px-5 pb-6 sm:px-6 sm:pb-6 text-slate-600 leading-relaxed text-sm sm:text-base border-t border-slate-100 pt-4 animate-fade-in break-keep bg-slate-50/50">
+                  <div id={`faq-answer-${faq.id}`} role="region" aria-labelledby={`faq-question-${faq.id}`} className="px-5 pb-6 sm:px-6 sm:pb-6 text-slate-700 leading-relaxed text-sm sm:text-base border-t border-slate-100 pt-4 animate-fade-in break-keep bg-slate-50/50">
                     <div className="flex items-start gap-3">
                       <span className="shrink-0 w-7 h-7 rounded-lg bg-primary-50 text-primary-700 font-extrabold text-sm flex items-center justify-center border border-primary-200 mt-0.5" aria-hidden="true">
                         {faq.icon}
@@ -254,7 +254,7 @@ export default function FAQ() {
         <div className="mt-10 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-primary-50 via-white to-primary-50 border border-primary-200 text-center flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-start">
             <p className="font-bold text-slate-900 text-sm sm:text-base">{t('faq.cta.title', '더 궁금한 점이 있으신가요?')}</p>
-            <p className="text-xs sm:text-sm text-slate-700 mt-0.5">{t('faq.cta.desc', '체중별 정확한 급여량, 증상별 케어법, 정품 구매처까지 친절히 안내해 드립니다.')}</p>
+            <p className="text-[13px] sm:text-sm text-slate-700 mt-0.5">{t('faq.cta.desc', '체중별 정확한 급여량, 증상별 케어법, 정품 구매처까지 친절히 안내해 드립니다.')}</p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
             <a

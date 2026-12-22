@@ -260,6 +260,17 @@ const Landing = () => {
         }
     }
 
+    // 모바일 메뉴에서 AI 챗봇·접근성 도구 열기 (플로팅 버튼을 모바일에서 숨긴 대신 메뉴로 제공)
+    const openChatbotFromMenu = () => {
+        setIsMobileMenuOpen(false)
+        window.setTimeout(() => window.dispatchEvent(new Event('parvogel:open-chat')), 0)
+    }
+
+    const openA11yFromMenu = () => {
+        setIsMobileMenuOpen(false)
+        window.setTimeout(() => window.dispatchEvent(new Event('parvogel:open-a11y')), 0)
+    }
+
     const handleInputChange = (e) => {
         let { name, value } = e.target
         if (name === 'quantity') {
@@ -654,31 +665,8 @@ const Landing = () => {
                             </a>
                         </div>
 
-                        {/* Mobile Header Right: TalkStore + Chat + Menu Hamburger (15개국어 전 언어 320px~360px 햄버거 버튼 100% 고정 노출) */}
+                        {/* Mobile Header Right: Menu Hamburger only (모바일 첫 화면 버튼 중복 정리: 톡스토어·상담은 히어로 CTA와 하단 고정바·메뉴로 일원화) */}
                         <div className="flex md:hidden items-center gap-1 sm:gap-1.5 min-w-0 shrink">
-                            <a
-                                href={getStoreUrl('kakaoStore')}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                referrerPolicy="no-referrer-when-downgrade"
-                                aria-label={t('stores.kakaoAria', '톡스토어 구매 페이지로 이동 (새 창)')}
-                                className="inline-flex items-center justify-center gap-1 min-w-0 max-w-[104px] min-h-[36px] px-2 sm:px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-black bg-[#FEE500] text-[#191919] shadow-sm active:scale-95 transition-all border border-amber-300 overflow-hidden"
-                            >
-                                <span className="shrink-0" aria-hidden="true">🛒</span>
-                                <span className="truncate">{t('stickyCta.kakaoShort', '톡스토어')}</span>
-                            </a>
-
-                            <a
-                                href="https://pf.kakao.com/_rqxnJX/chat"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center justify-center gap-1 min-w-[36px] max-w-[68px] min-h-[36px] px-2 sm:px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-black bg-primary-900 text-white shadow-sm active:scale-95 transition-all border border-primary-700 overflow-hidden"
-                                aria-label={t('stickyCta.chatAria', '카카오톡 1:1 맞춤 상담 (새 창)')}
-                            >
-                                <span className="shrink-0" aria-hidden="true">💬</span>
-                                <span className="truncate">{t('stickyCta.chatShort', '상담')}</span>
-                            </a>
-
                             <button
                                 type="button"
                                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -701,21 +689,21 @@ const Landing = () => {
                     {isMobileMenuOpen && (
                         <div className="md:hidden py-4 border-t border-gray-100 animate-slide-down bg-white/95 backdrop-blur-md rounded-b-2xl px-2 shadow-xl">
                             <div className="flex flex-col gap-2">
-                                {/* 모바일 드롭다운 메뉴 최상단: 톡스토어 최우선 */}
+                                {/* 모바일 드롭다운 메뉴 최상단: 공식 판매처 3곳 (히어로 CTA와 동일한 순서) */}
                                 <a
-                                    href={getStoreUrl('kakaoStore')}
+                                    href={getStoreUrl('coupang')}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     referrerPolicy="no-referrer-when-downgrade"
                                     onClick={() => setIsMobileMenuOpen(false)}
-                                    className="w-full min-h-[44px] text-start px-4 py-3 rounded-xl text-sm font-black bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] flex items-center justify-between shadow-md active:scale-98 transition-all border border-amber-300"
+                                    className="w-full min-h-[44px] text-start px-4 py-3 rounded-xl text-sm font-black bg-slate-900 hover:bg-slate-800 text-white flex items-center justify-between shadow-md active:scale-98 transition-all"
                                 >
                                     <span className="flex items-center gap-2">
-                                        <span className="text-base" aria-hidden="true">💬</span>
-                                        <span>{t('stores.kakaoCta', '톡스토어')}</span>
+                                        <span className="text-base" aria-hidden="true">🚀</span>
+                                        <span>{t('stores.coupangCta', '쿠팡 로켓배송')}</span>
                                     </span>
-                                    <span className="text-[11px] text-[#191919] bg-white/70 px-2.5 py-0.5 rounded-full font-black">
-                                        {t('stores.kakaoTag', '톡딜')}
+                                    <span className="text-xs text-amber-300 px-2.5 py-0.5 rounded-full font-black">
+                                        {t('stores.fastTag', '빠른배송')} ➔
                                     </span>
                                 </a>
 
@@ -732,7 +720,7 @@ const Landing = () => {
                                             <span className="text-base" aria-hidden="true">🛒</span>
                                             <span>{t('stores.gmarketCta', 'G마켓 공식몰')}</span>
                                         </span>
-                                        <span className="text-[11px] text-emerald-100 bg-white/20 px-2.5 py-0.5 rounded-full font-bold">
+                                        <span className="text-xs text-emerald-100 bg-white/20 px-2.5 py-0.5 rounded-full font-bold">
                                             SmilePay
                                         </span>
                                     </a>
@@ -749,11 +737,28 @@ const Landing = () => {
                                             <span className="text-base" aria-hidden="true">🛍️</span>
                                             <span>{t('stores.naverCta', '네이버 스마트스토어')}</span>
                                         </span>
-                                        <span className="text-[11px] text-emerald-100 bg-white/20 px-2.5 py-0.5 rounded-full font-bold">
+                                        <span className="text-xs text-emerald-100 bg-white/20 px-2.5 py-0.5 rounded-full font-bold">
                                             NPay
                                         </span>
                                     </a>
                                 )}
+
+                                <a
+                                    href={getStoreUrl('kakaoStore')}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    referrerPolicy="no-referrer-when-downgrade"
+                                    onClick={() => setIsMobileMenuOpen(false)}
+                                    className="w-full min-h-[44px] text-start px-4 py-3 rounded-xl text-sm font-black bg-[#FEE500] hover:bg-[#FDD800] text-[#191919] flex items-center justify-between shadow-md active:scale-98 transition-all border border-amber-300"
+                                >
+                                    <span className="flex items-center gap-2">
+                                        <span className="text-base" aria-hidden="true">💬</span>
+                                        <span>{t('stores.kakaoCta', '톡스토어')}</span>
+                                    </span>
+                                    <span className="text-xs text-[#191919] bg-white/70 px-2.5 py-0.5 rounded-full font-black">
+                                        {t('stores.kakaoTag', '톡딜')}
+                                    </span>
+                                </a>
 
                                 {/* 카카오톡 1:1 상담 모바일 메뉴 버튼 */}
                                 <a
@@ -771,6 +776,34 @@ const Landing = () => {
                                         {t('nav.liveConnect', '실시간 연결')} ➔
                                     </span>
                                 </a>
+
+                                {/* AI 챗봇 · 접근성 도구: 모바일에서 플로팅 버튼을 없앤 대신 이 메뉴에서 연다 */}
+                                <button
+                                    type="button"
+                                    onClick={openChatbotFromMenu}
+                                    className="w-full min-h-[44px] text-start px-4 py-2.5 rounded-xl text-sm font-black bg-white hover:bg-slate-50 text-primary-900 flex items-center justify-between shadow-sm border border-slate-200 transition-all"
+                                >
+                                    <span className="flex items-center gap-2">
+                                        <span className="text-base" aria-hidden="true">🤖</span>
+                                        <span>{t('nav.mobileAiChat', 'AI 맞춤 상담 챗봇')}</span>
+                                    </span>
+                                    <span className="text-xs font-bold text-primary-700">
+                                        AI ➔
+                                    </span>
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={openA11yFromMenu}
+                                    className="w-full min-h-[44px] text-start px-4 py-2.5 rounded-xl text-sm font-bold bg-white hover:bg-slate-50 text-slate-800 flex items-center justify-between shadow-sm border border-slate-200 transition-all"
+                                >
+                                    <span className="flex items-center gap-2">
+                                        <span className="text-base" aria-hidden="true">♿</span>
+                                        <span>{t('a11y.openMenu', '장애인 접근 편의 도구 열기')}</span>
+                                    </span>
+                                    <span className="text-xs font-bold text-slate-600">
+                                        A11y ➔
+                                    </span>
+                                </button>
                                 {navItems.map(item => (
                                     <button
                                         key={item.id}
@@ -794,7 +827,7 @@ const Landing = () => {
                                 <div className="pt-3 border-t border-gray-100 px-2 space-y-2">
                                     <div className="flex items-center justify-between">
                                         <span className="text-xs font-bold text-gray-700">🌐 {t('nav.selectLanguage', '언어 선택')} / Language</span>
-                                        <span className="text-[10px] text-gray-500">{t('nav.langCount', '15개국어 지원')}</span>
+                                        <span className="text-xs font-bold text-slate-600">{t('nav.langCount', '15개국어 지원')}</span>
                                     </div>
                                     <div className="grid grid-cols-3 gap-1.5 max-h-44 overflow-y-auto p-1 bg-slate-50 rounded-xl border border-slate-200">
                                         {languageOptions.map((opt) => (
@@ -802,7 +835,7 @@ const Landing = () => {
                                                 key={opt.code}
                                                 type="button"
                                                 onClick={() => { i18n.changeLanguage(opt.code); setIsMobileMenuOpen(false); }}
-                                                className={`min-h-[38px] text-[11px] py-1.5 px-2 rounded-lg font-bold flex items-center justify-center gap-1 transition-all ${i18n.language === opt.code
+                                                className={`min-h-[38px] text-xs py-1.5 px-2 rounded-lg font-bold flex items-center justify-center gap-1 transition-all ${i18n.language === opt.code
                                                     ? 'bg-primary-900 text-white shadow-sm'
                                                     : 'bg-white text-gray-700 hover:bg-gray-100 border border-slate-200/60'
                                                     }`}
@@ -843,14 +876,14 @@ const Landing = () => {
                                 <img
                                     src={`${import.meta.env.BASE_URL}images/bottle_front.png`}
                                     alt={t('heroV2.cardImgAlt', '파보겔 100ml (ParvoGel) 반려동물 1초 펌프 응급 장 케어 보조사료')}
-                                    width="76"
-                                    height="96"
+                                    width="72"
+                                    height="92"
                                     fetchPriority="high"
                                     decoding="async"
                                     className="w-[72px] h-[92px] shrink-0 object-contain drop-shadow-md"
                                 />
                                 <div className="min-w-0 flex-1">
-                                    <span className="block text-rose-700 text-[11px] font-extrabold mb-0.5">
+                                    <span className="block text-rose-800 text-xs font-extrabold mb-0.5">
                                         {t('heroV3.eyebrow', '한밤중 응급 상비겔')}
                                     </span>
                                     <h1 className="text-[1.18rem] font-black tracking-tight leading-[1.24] text-slate-900 break-keep">
@@ -860,7 +893,7 @@ const Landing = () => {
                                     <p className="mt-1 text-[13px] font-black text-primary-800 break-keep">
                                         {t('heroV3.mobilePrice', '100ml 18,000원 무료배송')}
                                     </p>
-                                    <p className="text-[11px] font-bold text-slate-600 break-keep">
+                                    <p className="text-[13px] font-bold text-slate-800 break-keep">
                                         {t('heroV3.mobileTrust', '체내 흡수 0% · 약 100회분 · 상온 18개월')}
                                     </p>
                                 </div>
@@ -904,14 +937,14 @@ const Landing = () => {
                                 <span className="text-sm sm:text-base font-black text-primary-800 break-keep">
                                     {t('heroV2.priceAnchor', '파보겔 100ml 표준 상비겔 18,000원 (무료배송)')}
                                 </span>
-                                <span className="text-xs font-bold text-slate-600">
+                                <span className="text-[13px] font-bold text-slate-700">
                                     {t('heroV2.priceMeta', '· 약 100회분 · 상온 18개월')}
                                 </span>
                             </div>
 
                             {/* 메인 구매 CTA 버튼 — 쿠팡·G마켓·톡스토어 3대 공식 판매처 바로구매 */}
                             <div className="mb-3 w-full max-w-2xl mx-auto lg:mx-0">
-                                <p className="flex items-center justify-center lg:justify-start gap-1.5 text-[11px] sm:text-xs font-black text-slate-700 mb-1.5">
+                                <p className="flex items-center justify-center lg:justify-start gap-1.5 text-xs sm:text-sm font-black text-slate-800 mb-1.5">
                                     <span aria-hidden="true">🛒</span>
                                     <span>{t('heroV3.buyLabel', '공식 판매처 바로구매')}</span>
                                 </p>
@@ -929,7 +962,7 @@ const Landing = () => {
                                         <span className="text-base sm:text-lg shrink-0" aria-hidden="true">🚀</span>
                                         <div className="text-start leading-tight min-w-0">
                                             <div className="sm:hidden text-[13px] font-black leading-tight whitespace-nowrap">{t('stickyCta.coupangShort', '쿠팡')}</div>
-                                            <div className="hidden sm:block text-[10px] text-amber-300 font-extrabold tracking-tight whitespace-nowrap">{t('stores.coupangSub', '내일 아침 문 앞 도착')}</div>
+                                            <div className="hidden sm:block text-[11px] text-amber-300 font-extrabold tracking-tight whitespace-nowrap">{t('stores.coupangSub', '내일 아침 문 앞 도착')}</div>
                                             <div className="hidden sm:block text-xs sm:text-sm font-black leading-tight whitespace-nowrap">{t('stores.coupangCta', '쿠팡 로켓배송')}</div>
                                         </div>
                                     </a>
@@ -948,7 +981,7 @@ const Landing = () => {
                                             <span className="text-base sm:text-lg shrink-0" aria-hidden="true">🛍️</span>
                                             <div className="text-start leading-tight min-w-0">
                                                 <div className="sm:hidden text-[13px] font-black leading-tight whitespace-nowrap">{t('stickyCta.naverShort', '네이버')}</div>
-                                                <div className="hidden sm:block text-[10px] text-emerald-100 font-extrabold tracking-tight whitespace-nowrap">{t('stores.naverSub', '네이버페이 적립')}</div>
+                                                <div className="hidden sm:block text-[11px] text-emerald-100 font-extrabold tracking-tight whitespace-nowrap">{t('stores.naverSub', '네이버페이 적립')}</div>
                                                 <div className="hidden sm:block text-xs sm:text-sm font-black leading-tight whitespace-nowrap">{t('stores.naverCta', '네이버 스마트스토어')}</div>
                                             </div>
                                         </a>
@@ -967,7 +1000,7 @@ const Landing = () => {
                                         <span className="text-base sm:text-lg shrink-0" aria-hidden="true">🛒</span>
                                         <div className="text-start leading-tight min-w-0">
                                             <div className="sm:hidden text-[13px] font-black leading-tight whitespace-nowrap">{t('stickyCta.gmarketShort', 'G마켓')}</div>
-                                            <div className="hidden sm:block text-[10px] text-emerald-100 font-extrabold tracking-tight whitespace-nowrap">{t('stores.gmarketSub', '스마일페이 · 쿠폰')}</div>
+                                            <div className="hidden sm:block text-[11px] text-emerald-100 font-extrabold tracking-tight whitespace-nowrap">{t('stores.gmarketSub', '스마일페이 · 쿠폰')}</div>
                                             <div className="hidden sm:block text-xs sm:text-sm font-black leading-tight whitespace-nowrap">{t('stores.gmarketCta', 'G마켓 공식몰')}</div>
                                         </div>
                                     </a>
@@ -985,7 +1018,7 @@ const Landing = () => {
                                         <span className="text-base sm:text-lg shrink-0" aria-hidden="true">💬</span>
                                         <div className="text-start leading-tight min-w-0">
                                             <div className="sm:hidden text-[13px] font-black leading-tight whitespace-nowrap">{t('stickyCta.kakaoShort', '톡스토어')}</div>
-                                            <div className="hidden sm:block text-[10px] text-amber-950 font-extrabold tracking-tight whitespace-nowrap">{t('stores.kakaoSub', '카카오페이 · 톡딜')}</div>
+                                            <div className="hidden sm:block text-[11px] text-amber-950 font-extrabold tracking-tight whitespace-nowrap">{t('stores.kakaoSub', '카카오페이 · 톡딜')}</div>
                                             <div className="hidden sm:block text-xs sm:text-sm font-black leading-tight whitespace-nowrap">{t('stores.kakaoCta', '톡스토어')}</div>
                                         </div>
                                     </a>
@@ -993,14 +1026,14 @@ const Landing = () => {
                             </div>
 
                             {/* 카톡 1:1 급여 상담 + AI 케어 앱 바로가기 + 설득 스토리 버튼 */}
-                            {/* [시안] 모바일에서는 보조 버튼 숨김 (첫 화면은 구매 CTA 집중), sm 이상에서만 노출 */}
-                            <div className="hidden sm:flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-3">
+                            {/* 모바일: 상담 1곳(카톡 1:1 급여량 문의)만 슬림하게 노출해 구매 CTA와 시선 경쟁을 줄임. sm 이상: 보조 버튼 전체 노출 */}
+                            <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center lg:justify-start gap-2 mb-3">
                                 <a
                                     href={getKakaoChannelUrl()}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     onClick={() => trackCTAClick('hero_kakao_chat', '카톡 1:1 급여량 문의', 'hero_secondary_cta', 'kakao_channel')}
-                                    className="min-h-[42px] px-3.5 py-2 rounded-xl bg-[#FEE500]/90 hover:bg-[#FEE500] border border-amber-300 text-[#191919] text-xs sm:text-sm font-extrabold shadow-xs transition-all inline-flex items-center gap-1.5"
+                                    className="w-full sm:w-auto justify-center min-h-[44px] px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 sm:bg-[#FEE500]/90 sm:hover:bg-[#FEE500] border border-amber-300 text-slate-900 sm:text-[#191919] text-[13px] sm:text-sm font-extrabold shadow-xs transition-all inline-flex items-center gap-1.5"
                                 >
                                     <span aria-hidden="true">💬</span>
                                     <span>{t('heroV2.btnKakaoDose', '카톡 1:1 급여량 문의')}</span>
@@ -1010,7 +1043,7 @@ const Landing = () => {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     onClick={() => trackCTAClick('hero_vip_app', '체중별 급여 계산 앱', 'hero_secondary_cta', 'vip_app')}
-                                    className="min-h-[42px] px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-900 text-xs sm:text-sm font-extrabold shadow-xs transition-all inline-flex items-center gap-1.5"
+                                    className="hidden sm:inline-flex min-h-[42px] px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-900 text-xs sm:text-sm font-extrabold shadow-xs transition-all items-center gap-1.5"
                                 >
                                     <span aria-hidden="true">📱</span>
                                     <span>{t('heroV2.btnDoseApp', '체중별 급여 계산 앱')}</span>
@@ -1021,7 +1054,7 @@ const Landing = () => {
                                     rel="noopener noreferrer"
                                     aria-label={t('vipApp.playBadgeAlt', 'Google Play에서 파보겔 펫케어 VIP 앱 다운로드 (새 창)')}
                                     onClick={() => trackCTAClick('hero_play_app', 'Google Play 앱', 'hero_secondary_cta', 'play_store')}
-                                    className="min-h-[42px] px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-extrabold shadow-xs transition-all inline-flex items-center gap-1.5"
+                                    className="hidden sm:inline-flex min-h-[42px] px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-extrabold shadow-xs transition-all items-center gap-1.5"
                                 >
                                     <span aria-hidden="true">▶</span>
                                     <span>{t('heroV2.btnPlayApp', 'Google Play 앱')}</span>
@@ -1029,14 +1062,14 @@ const Landing = () => {
                                 <button
                                     type="button"
                                     onClick={() => { scrollToSection('why-parvogel'); trackCTAClick('hero_why_parvogel', '왜 파보겔인가?', 'hero_secondary_cta', 'why_parvogel_section'); }}
-                                    className="min-h-[42px] px-3.5 py-2 rounded-xl bg-white hover:bg-primary-50 border border-primary-200 text-primary-900 text-xs sm:text-sm font-extrabold shadow-xs transition-all"
+                                    className="hidden sm:inline-flex items-center min-h-[42px] px-3.5 py-2 rounded-xl bg-white hover:bg-primary-50 border border-primary-200 text-primary-900 text-xs sm:text-sm font-extrabold shadow-xs transition-all"
                                 >
                                     <span aria-hidden="true">🔬</span> {t('heroV2.btnWhy', '왜 파보겔인가?')} ↓
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => { scrollToSection('vet-voice'); trackCTAClick('hero_vet_voice', '수의사 육성', 'hero_secondary_cta', 'vet_voice_section'); }}
-                                    className="min-h-[42px] px-3.5 py-2 rounded-xl bg-white hover:bg-indigo-50 border border-indigo-200 text-indigo-900 text-xs sm:text-sm font-extrabold shadow-xs transition-all"
+                                    className="hidden sm:inline-flex items-center min-h-[42px] px-3.5 py-2 rounded-xl bg-white hover:bg-indigo-50 border border-indigo-200 text-indigo-900 text-xs sm:text-sm font-extrabold shadow-xs transition-all"
                                 >
                                     <span aria-hidden="true">🎙️</span> {t('heroV2.btnVetVoice', '수의사 육성')} ↓
                                 </button>
@@ -1066,7 +1099,7 @@ const Landing = () => {
                             <div className="relative max-w-md mx-auto">
                                 {/* Main Product Card (정적 정보 카드 — 버튼 오인 요소 제거) */}
                                 <div className="relative rounded-3xl bg-gradient-to-b from-white via-sky-50/40 to-white p-5 sm:p-6 shadow-[0_20px_50px_rgba(15,23,42,0.08)] border border-slate-200/90 overflow-hidden">
-                                    <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-100 text-xs font-bold text-slate-600 pointer-events-none select-none">
+                                    <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-100 text-[13px] font-bold text-slate-700 pointer-events-none select-none">
                                         <span className="text-emerald-800"><span aria-hidden="true">🌿</span> {t('heroV2.cardTopLeft', '체내 흡수 0% 천연 미네랄')}</span>
                                         <span className="text-primary-800">{t('heroV2.cardTopRight', '100ml 표준 상비겔')}</span>
                                     </div>
@@ -1084,7 +1117,7 @@ const Landing = () => {
                                     </div>
 
                                     {/* 정적 핵심 특징 라벨 (기존 플로팅 배지 제거로 DeadClick 방지) */}
-                                    <div className="mt-2.5 flex items-center justify-center gap-3 sm:gap-4 text-xs font-bold text-slate-700 pointer-events-none select-none flex-wrap">
+                                    <div className="mt-2.5 flex items-center justify-center gap-3 sm:gap-4 text-[13px] font-bold text-slate-800 pointer-events-none select-none flex-wrap">
                                         <span><span aria-hidden="true">💧</span> {t('heroV2.cardTag1', '주사기 스트레스 ZERO')}</span>
                                         <span className="text-slate-300" aria-hidden="true">|</span>
                                         <span><span aria-hidden="true">🛡️</span> {t('heroV2.cardTag2', '노령견·아기동물 안심')}</span>
@@ -1093,12 +1126,12 @@ const Landing = () => {
                                     {/* 응급실 vs 파보겔 상비겔 가성비 비교 (정적 정보) */}
                                     <div className="mt-3.5 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2.5 text-start pointer-events-none select-none">
                                         <div className="p-3 rounded-xl bg-slate-50/80">
-                                            <div className="text-xs font-bold text-slate-600"><span aria-hidden="true">🚨</span> {t('heroV2.erLabel', '24시 야간 응급실')}</div>
-                                            <div className="text-sm sm:text-base font-black text-slate-800 mt-0.5">{t('heroV2.erPrice', '평균 30~50만 원')}</div>
+                                            <div className="text-xs font-extrabold text-slate-800"><span aria-hidden="true">🚨</span> {t('heroV2.erLabel', '24시 야간 응급실')}</div>
+                                            <div className="text-sm sm:text-base font-black text-slate-900 mt-0.5">{t('heroV2.erPrice', '평균 30~50만 원')}</div>
                                         </div>
                                         <div className="p-3 rounded-xl bg-sky-50/80">
                                             <div className="text-xs font-extrabold text-sky-900"><span aria-hidden="true">🏠</span> {t('heroV2.drawerLabel', '서랍 속 파보겔 100ml')}</div>
-                                            <div className="text-sm sm:text-base font-black text-primary-900 mt-0.5">{t('heroV2.drawerPrice', '18,000원')} <span className="text-xs font-bold text-sky-800">{t('heroV2.drawerCount', '(약 100회)')}</span></div>
+                                            <div className="text-sm sm:text-base font-black text-primary-900 mt-0.5">{t('heroV2.drawerPrice', '18,000원')} <span className="text-xs font-bold text-sky-900">{t('heroV2.drawerCount', '(약 100회)')}</span></div>
                                         </div>
                                     </div>
                                 </div>
@@ -1223,7 +1256,7 @@ const Landing = () => {
                 <div className="section-container max-w-4xl mx-auto">
                     <div className="rounded-2xl bg-white border border-amber-300/90 shadow-sm p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4">
                         <div className="text-center md:text-start">
-                            <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#FEE500] text-[#191919] mb-1">
+                            <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#FEE500] text-[#191919] mb-1">
                                 <span aria-hidden="true">💬</span> {t('kakaoBanner.badge', '무료 수의학 케어 알림 · 카카오톡 공식 채널')}
                             </span>
                             <h3 className="text-base sm:text-lg font-black text-slate-900 break-keep">
@@ -1281,7 +1314,7 @@ const Landing = () => {
                                         { label: t('about.dosage'), value: t('about.dosageVal'), colSpan: 2 },
                                     ].map((item, i) => (
                                         <div key={i} className={`p-4 bg-gray-50 rounded-xl ${item.colSpan ? 'col-span-2' : ''}`}>
-                                            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider break-keep">{item.label}</p>
+                                            <p className="text-[13px] font-bold text-slate-700 uppercase tracking-wider break-keep">{item.label}</p>
                                             {item.value.startsWith('✅') ? (
                                                 <div className="flex items-start gap-1.5 mt-1 text-lg font-bold text-gray-900">
                                                     <span className="shrink-0">✅</span>
@@ -1298,7 +1331,7 @@ const Landing = () => {
                                     ))}
                             </div>
                             {/* Trust indicators */}
-                            <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-gray-600">
+                            <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-slate-700">
                                 <div className="flex items-center gap-2">
                                     <svg className="w-5 h-5 text-primary-600" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" /></svg>
                                     <span>{t('about.trust1')}</span>
@@ -1400,7 +1433,7 @@ const Landing = () => {
                             <a href={getStoreUrl('coupang')} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer-when-downgrade" className="absolute top-2 end-2 sm:-top-3 sm:-end-3 z-30 flex items-center gap-2 pl-3 pr-4 py-2 bg-white/90 backdrop-blur-md rounded-full border border-orange-200 shadow-[0_8px_24px_rgba(249,115,22,0.15)] hover:scale-105 transition-transform animate-cute-float">
                                 <span className="text-xl" aria-hidden="true">🚀</span>
                                 <div className="flex flex-col items-start leading-none">
-                                    <span className="text-[10px] font-extrabold text-orange-500 uppercase tracking-wider">{t('about.coupang')}</span>
+                                    <span className="text-xs font-extrabold text-orange-700 uppercase tracking-wider">{t('about.coupang')}</span>
                                     <span className="text-xs font-black text-gray-800 mt-0.5">{t('about.rocket')}</span>
                                 </div>
                             </a>
@@ -1408,7 +1441,7 @@ const Landing = () => {
                             <a href={getStoreUrl(naverPaused ? 'gmarket' : 'naver')} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer-when-downgrade" className="absolute bottom-24 start-2 sm:bottom-16 sm:-start-6 z-30 flex items-center gap-2 pl-3 pr-4 py-2 bg-white/90 backdrop-blur-md rounded-full border border-emerald-200 shadow-[0_8px_24px_rgba(16,185,129,0.15)] hover:scale-105 transition-transform animate-cute-float-alt">
                                 <span className="text-xl" aria-hidden="true">{naverPaused ? '🛒' : '🛍️'}</span>
                                 <div className="flex flex-col items-start leading-none">
-                                    <span className="text-[10px] font-extrabold text-emerald-600 uppercase tracking-wider">{naverPaused ? t('stores.gmarket', 'G마켓') : t('about.naver')}</span>
+                                    <span className="text-xs font-extrabold text-emerald-800 uppercase tracking-wider">{naverPaused ? t('stores.gmarket', 'G마켓') : t('about.naver')}</span>
                                     <span className="text-xs font-black text-gray-800 mt-0.5">{naverPaused ? t('stores.officialTag', '공식몰') : t('about.shopping')}</span>
                                 </div>
                             </a>
@@ -1517,8 +1550,8 @@ const Landing = () => {
                                 </div>
                                 <div className="border-t border-gray-100 pt-4">
                                     <p className="font-bold text-gray-900 break-keep">{testimonial.name}</p>
-                                    <p className="text-sm text-gray-600 break-keep">{testimonial.clinic}</p>
-                                    <p className="text-xs text-gray-500 mt-1 break-keep">{testimonial.role}</p>
+                                    <p className="text-sm text-slate-700 break-keep">{testimonial.clinic}</p>
+                                    <p className="text-[13px] font-medium text-slate-700 mt-1 break-keep">{testimonial.role}</p>
 
                                     {/* 꼬미 숏츠 영상 링크 */}
                                     {testimonial.id === 't5' && (
@@ -1623,7 +1656,7 @@ const Landing = () => {
                                             <h3 className="text-xl font-black text-gray-900 break-keep">{product.name}</h3>
                                             <p className="text-gray-700 text-sm mt-1.5 leading-relaxed break-keep">{product.desc}</p>
                                             {isLimitedStock && (
-                                                <p className="text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1 mt-2.5 inline-block break-keep">
+                                                <p className="text-[13px] font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1 mt-2.5 inline-block break-keep">
                                                     {t('products.limitedNote', '※ 보유 재고 소진 후 재생산 예정 없음')}
                                                 </p>
                                             )}
@@ -1634,7 +1667,7 @@ const Landing = () => {
                                                 <span className="text-3xl font-black text-gray-900">{product.price}</span>
                                                 <span className="text-gray-600 font-semibold">/{product.unit}</span>
                                             </div>
-                                            <p className="text-xs text-gray-600 font-medium text-center">{t('products.vatShippingIncluded')}</p>
+                                            <p className="text-[13px] text-slate-700 font-semibold text-center">{t('products.vatShippingIncluded')}</p>
                                         </div>
                                     </div>
 
@@ -1685,7 +1718,7 @@ const Landing = () => {
                                                 setIsOrderModalOpen(true);
                                                 setIsOrderComplete(false);
                                             }}
-                                            className="w-full min-h-[38px] py-2 text-xs font-bold text-slate-600 hover:text-primary-800 hover:underline transition-colors"
+                                            className="w-full min-h-[40px] py-2 text-[13px] font-bold text-slate-700 hover:text-primary-800 hover:underline transition-colors"
                                         >
                                             {t('order.bankSectionTitle', '무통장 직영 주문 / 전화 상담 신청')} ➔
                                         </button>
@@ -1696,7 +1729,7 @@ const Landing = () => {
                     </div>
 
                     {/* 가격·배송 고지 — "무료배송" 단정 문구 대신 판매처별 조건 차이를 명시 */}
-                    <p className="max-w-3xl mx-auto mt-4 mb-2 text-center text-xs text-slate-600 leading-relaxed break-keep">
+                    <p className="max-w-3xl mx-auto mt-4 mb-2 text-center text-[13px] text-slate-700 leading-relaxed break-keep">
                         {t('products.priceNote', '※ 표시 가격은 부가세 포함 직영 기준이며, 판매처(쿠팡·G마켓·톡스토어·네이버 등)별 판매가·할인·배송비는 다를 수 있습니다.')}
                     </p>
 
@@ -1780,7 +1813,7 @@ const Landing = () => {
                                 </a>
                             </div>
                             {naverPaused && (
-                                <p className="text-xs text-slate-500 mb-3 break-keep">
+                                <p className="text-[13px] text-slate-700 mb-3 break-keep">
                                     {t('stores.naverPausedNotice', '※ 네이버 스마트스토어는 2027년 1월 15일 재오픈 예정입니다. 현재는 쿠팡·G마켓·톡스토어에서 구매하실 수 있습니다.')}
                                 </p>
                             )}
@@ -1939,7 +1972,7 @@ const Landing = () => {
                                 </a>
                             </div>
                             <div className="mt-8 flex flex-col items-center md:items-start">
-                                <span className="text-xs font-bold text-slate-500 mb-3 text-center md:text-left block w-full">
+                                <span className="text-[13px] font-bold text-slate-700 mb-3 text-center md:text-left block w-full">
                                     {t('footer.qrOrderGuide', '스마트폰 카메라로 즉시 주문')}
                                 </span>
                                 <div className="flex flex-wrap justify-center md:justify-start gap-5 items-center w-full">
@@ -1985,16 +2018,16 @@ const Landing = () => {
 
                     <div className="border-t border-slate-200/90 pt-8">
                         <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-4">
-                            <p className="text-slate-500 text-sm">
+                            <p className="text-slate-700 text-sm">
                                 {t('footer.copyright')}
                             </p>
-                            <div className="flex gap-6 text-sm text-slate-500">
+                            <div className="flex gap-6 text-sm text-slate-700">
                                 <button onClick={() => setLegalType('privacy')} className="hover:text-slate-800 transition-colors">{t('footer.privacy')}</button>
                                 <button onClick={() => setLegalType('terms')} className="hover:text-slate-800 transition-colors">{t('footer.terms')}</button>
                                 <button onClick={() => setLegalType('business')} className="hover:text-slate-800 transition-colors">{t('footer.business')}</button>
                             </div>
                         </div>
-                        <div className="text-center text-slate-500 text-xs space-y-1">
+                        <div className="text-center text-slate-700 text-[13px] space-y-1">
                             <p>{t('footer.seller')}</p>
                             <p>{t('footer.businessNo')}</p>
                             <p>{t('footer.address')}</p>

@@ -188,7 +188,7 @@ const OrderForm = ({
                 </div>
                 <div>
                     <label htmlFor={`${idPrefix}email`} className={`block text-sm font-semibold text-gray-800 ${labelMb}`}>
-                        {t('order.email')} <span className="text-gray-500 text-xs font-normal">({t('order.optional', '선택')})</span>
+                        {t('order.email')} <span className="text-slate-700 text-xs font-normal">({t('order.optional', '선택')})</span>
                     </label>
                     <input
                         type="email"
@@ -285,7 +285,7 @@ const OrderForm = ({
             {/* 무통장 입금 계좌 안내 */}
             <div className="bg-gray-50 border border-gray-200 rounded-xl px-4 py-3.5 text-sm text-gray-800 text-center">
                 <span className="font-bold block mb-1 text-gray-900">{t('order.bankGuideTitle', '무통장 입금 안내')}</span>
-                {t('order.bankAccount', '농협 301-0133-0281-01')} <span className="text-gray-600 ms-2">{t('order.bankHolder', '예금주: (주)한국아그로')}</span>
+                {t('order.bankAccount', '농협 301-0133-0281-01')} <span className="text-slate-700 ms-2">{t('order.bankHolder', '예금주: (주)한국아그로')}</span>
             </div>
 
             <button
@@ -308,7 +308,7 @@ const OrderForm = ({
             </button>
 
             {variant === 'section' && (
-                <p className="text-center text-xs text-gray-500">
+                <p className="text-center text-[13px] text-slate-700">
                     {t('order.privacyNote')}
                 </p>
             )}
