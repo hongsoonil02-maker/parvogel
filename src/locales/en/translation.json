@@ -441,12 +441,13 @@
     "phoneTitle": "Format: 010-1234-5678",
     "qtyInvalidAlert": "Please enter a quantity as an integer between 1 and 100.",
     "recipientName": "Recipient's Name",
-    "fastTrackDescActive": "Order directly via Coupang Rocket Delivery, Gmarket Official, or TalkStore.",
+    "fastTrackDescActive": "Order directly via Coupang Rocket Delivery, Gmarket Official, TalkStore, Toss Shopping, Auction, or 11st.",
     "gmarketQr": "Gmarket Official Order",
     "subtitlePaused": "Order via TalkStore, Coupang Rocket Delivery, or Gmarket Official, or use direct bank-transfer order."
   },
   "footer": {
     "desc": "New standard for neonatal diarrhea care in all livestock. Protecting survival rates with ultra-fine montmorillonite.",
+    "officialStores": "Official Stores",
     "productInfo": "Product Information",
     "productInfo1": "Product Introduction",
     "productInfo2": "Key Features",
@@ -841,7 +842,7 @@
     "gmarketCta": "Gmarket Official",
     "gmarketSub": "SmilePay · Coupon",
     "gmarketAria": "Go to Gmarket Official Store (opens in new window)",
-    "naverPausedNotice": "Note: Naver SmartStore is scheduled to reopen on January 15, 2027 under a new name. Until then, order via Coupang, Gmarket, or TalkStore (TalkStore)."
+    "naverPausedNotice": "Note: Naver SmartStore is scheduled to reopen on January 15, 2027 under a new name. Until then, order via Coupang, Gmarket, TalkStore, Toss Shopping, Auction, or 11st."
   },
   "videoSection": {
     "badge": "28-Second Record from Hanam Love Animal Hospital's Actual Examination Room",
@@ -890,7 +891,7 @@
     "q8": "What is different from general chemical antidiarrheals?",
     "a8": "**The mechanisms of action are completely different.**\n\n| Category | General Chemical Antidiarrheals | ParvoGel (Complementary Feed) |\n|------|------------------|--------|\n| **Mechanism of Action** | **Forcefully suppresses** intestinal movement | **Coats intestinal mucosa + aids in the excretion of harmful substances** |\n| **Intestinal Toxins** | **Risk of remaining** in the intestines | Aids in **excretion with feces** |\n| **Metabolic Burden** | Possible **burden on liver and kidneys** | **0% absorption (low burden)** |\n| **Ease of Administration** | Stress from forced syringe administration | **1-second pump, encourages voluntary intake** |\n| **Application Range** | Caution needed for young and elderly individuals | **Safe administration for pets of all ages** |\n\nParvoGel is a complementary feed supplement that helps protect the intestinal mucosa and aids in the physical excretion of harmful substances without forcefully stopping intestinal movement.",
     "q9": "Where can I buy it? How can I verify it's genuine?",
-    "a9": "**You can purchase genuine products from Hankook Agro's official online retailers:**\n\n1. **Coupang Rocket Delivery** (fast next-day delivery)\n2. **Gmarket Official**\n3. **TalkStore (TalkStore)** (KakaoPay easy payment)\n\nAdditionally available on Toss Shopping, Auction, and 11st.\n\nNote: Naver SmartStore is scheduled to reopen on January 15, 2027 under a new name.\n\n**Note:** Products from unofficial sellers or second-hand transactions cannot guarantee authenticity or storage conditions, so please use official retail channels.\n\nCustomer Service Phone: **02-6949-5708** (Hankook Agro · 1:1 consultation available via KakaoTalk official channel)",
+    "a9": "**You can purchase genuine products from Hankook Agro's 6 official online retailers:**\n\n1. **Coupang Rocket Delivery** (fast next-day delivery)\n2. **Gmarket Official** (SmilePay)\n3. **TalkStore** (KakaoPay easy payment)\n4. **Toss Shopping**\n5. **Auction**\n6. **11st**\n\nNote: Naver SmartStore is scheduled to reopen on January 15, 2027 under a new name.\n\n**Note:** Products from unofficial sellers or second-hand transactions cannot guarantee authenticity or storage conditions, so please use official retail channels.\n\nCustomer Service Phone: **02-6949-5708** (Hankook Agro · 1:1 consultation available via KakaoTalk official channel)",
     "cta": {
       "title": "Do you have more questions?",
       "desc": "We provide friendly guidance on accurate feeding amounts by weight, care methods by symptoms, and where to purchase genuine products.",

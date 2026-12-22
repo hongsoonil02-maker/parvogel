@@ -56,6 +56,18 @@ export const STORE_LINKS = {
 export const getStoreUrl = (store) =>
     STORE_LINKS[store]?.productUrl || STORE_LINKS[store]?.fallbackUrl || '#'
 
+// 2026-12-22 검증된 공식 판매처 6곳 (쿠팡·G마켓·톡스토어·토스쇼핑·옥션·11번가).
+// 첫 화면·구매 섹션·푸터·프리렌더(llms.txt/정적 HTML)가 같은 순서와 이름을 쓰도록 단일 목록으로 관리합니다.
+// ⚠️ 네이버 스마트스토어는 2027-01-15 재오픈 예정이므로 이 목록에 넣지 않습니다(링크 금지).
+export const OFFICIAL_STORES = [
+    { key: 'coupang', name: '쿠팡 로켓배송' },
+    { key: 'gmarket', name: 'G마켓 공식몰' },
+    { key: 'kakaoStore', name: '톡스토어' },
+    { key: 'toss', name: '토스쇼핑' },
+    { key: 'auction', name: '옥션' },
+    { key: 'elevenst', name: '11번가' },
+];
+
 export const getKakaoChannelUrl = () =>
     STORE_LINKS.kakao.channelChatUrl
 

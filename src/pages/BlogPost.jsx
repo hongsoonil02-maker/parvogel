@@ -216,6 +216,16 @@ export default function BlogPost() {
             <a href={getStoreUrl('kakaoStore')} target="_blank" rel="noopener noreferrer" data-product-id="parvogel-100ml" className="inline-block px-6 py-3.5 bg-[#FEE500] text-[#191919] font-bold rounded-xl shadow-lg hover:bg-[#FDD800] border border-amber-300 transition-colors">
               💬 톡스토어 ➔
             </a>
+            {/* 입점 오픈마켓 3곳 — 공식 판매처 6곳 전부 노출 (토스쇼핑·옥션·11번가) */}
+            <a href={getStoreUrl('toss')} target="_blank" rel="noopener noreferrer" data-product-id="parvogel-100ml" className="inline-flex items-center gap-1.5 px-5 py-3 bg-white border border-blue-200 text-slate-900 font-bold rounded-xl shadow hover:bg-blue-50 transition-colors">
+              <span className="w-2 h-2 rounded-full bg-blue-600" aria-hidden="true" /> 토스쇼핑 ➔
+            </a>
+            <a href={getStoreUrl('auction')} target="_blank" rel="noopener noreferrer" data-product-id="parvogel-100ml" className="inline-flex items-center gap-1.5 px-5 py-3 bg-white border border-red-200 text-slate-900 font-bold rounded-xl shadow hover:bg-red-50 transition-colors">
+              <span className="w-2 h-2 rounded-full bg-red-600" aria-hidden="true" /> 옥션 ➔
+            </a>
+            <a href={getStoreUrl('elevenst')} target="_blank" rel="noopener noreferrer" data-product-id="parvogel-100ml" className="inline-flex items-center gap-1.5 px-5 py-3 bg-white border border-rose-200 text-slate-900 font-bold rounded-xl shadow hover:bg-rose-50 transition-colors">
+              <span className="w-2 h-2 rounded-full bg-rose-600" aria-hidden="true" /> 11번가 ➔
+            </a>
           </div>
         </div>
 
