@@ -981,7 +981,7 @@
     "mobileH1b": "No syringe, 1-second pump",
     "mobileBrand": "ParvoGel",
     "mobilePrice": "100ml 18,000 KRW, free shipping",
-    "mobileTrust": "0% systemic absorption · ~100 pumps · 18-mo room temp",
+    "mobileTrust": "0% systemic absorption · 18-mo room temp",
     "buyLabel": "Buy directly from official stores"
   },
   "heroV2": {
@@ -1004,7 +1004,6 @@
     "descPrefix": "Does not absorb into the body",
     "descRest": "gently wraps the irritated gut mucosa and safely expels harmful toxins and viruses like a magnet through droppings.",
     "descStrong": "100% natural high-purity nano montmorillonite",
-    "drawerCount": "(about 100 uses)",
     "drawerLabel": "ParvoGel 100ml in the drawer",
     "drawerPrice": "₩18,000",
     "erLabel": "24-hour emergency room",
@@ -1014,7 +1013,7 @@
     "h1Line2Prefix": "Just a 1-second pump!",
     "h1Line3": "0% internal absorption nano protective film · self-licking gel",
     "priceAnchor": "ParvoGel 100ml standard home-care gel ₩18,000 (free shipping)",
-    "priceMeta": "· About 100 servings · 18 months at room temperature",
+    "priceMeta": "· 18 months at room temperature",
     "trust1": "Verified by veterinary expert consultation",
     "trust2": "0% burden on liver and kidneys",
     "trust3": "18 months storage at room temperature",
