@@ -40,6 +40,13 @@ on:
           - review_hook
           - standard
 
+permissions:
+  contents: read
+
+concurrency:
+  group: parvogel-marketing-factory
+  cancel-in-progress: false
+
 jobs:
   run-marketing-factory:
     runs-on: ubuntu-latest
@@ -77,7 +84,10 @@ jobs:
       - name: Restore & persist daily publish ledger cache
         uses: actions/cache@v4
         with:
-          path: marketing_factory/data/published_ledger.json
+          path: |
+            marketing_factory/data/published_ledger.json
+            marketing_factory/data/last_published_date.txt
+            marketing_factory/data/static_post_history.json
           key: marketing-ledger-${{ github.run_id }}
           restore-keys: |
             marketing-ledger-
@@ -125,6 +135,8 @@ jobs:
           TIKTOK_REFRESH_TOKEN=${{ secrets.TIKTOK_REFRESH_TOKEN }}
           BLUESKY_HANDLE=${{ secrets.BLUESKY_HANDLE }}
           BLUESKY_PASSWORD=${{ secrets.BLUESKY_PASSWORD }}
+          THREADS_ACCESS_TOKEN=${{ secrets.THREADS_ACCESS_TOKEN }}
+          THREADS_USER_ID=${{ secrets.THREADS_USER_ID }}
           EOF
           cp marketing_factory/.env .env
           if [ -n "$PARVOGEL_FIREBASE_SA_BASE64" ]; then
@@ -154,8 +166,12 @@ jobs:
           fi
           echo "KST Date: $(date '+%Y-%m-%d %H:%M:%S %Z (%A)')"
           python marketing_factory/core/marketing_master.py $ARGS
-          node scripts/marketing/parvogel_content_generator.cjs
-          python scripts/marketing/parvogel_marketing_master.py
+          if [ "$INPUT_DRY_RUN" = "true" ]; then
+            echo "[DRY-RUN] Skipping follow-up packaging/notification steps."
+          else
+            node scripts/marketing/parvogel_content_generator.cjs
+            python scripts/marketing/parvogel_marketing_master.py
+          fi
 
       - name: Cleanup secrets
         if: always()
