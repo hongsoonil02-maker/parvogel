@@ -72,8 +72,7 @@ class FacebookAdapter(BaseMarketingAdapter):
         image_paths: List[str],
         message: str,
     ) -> Tuple[bool, str]:
-        sources: List[Dict[str, Any]] = [{"url": url} for url in image_urls]
-        sources.extend({"path": path} for path in image_paths if os.path.exists(path))
+        sources = self._photo_sources(image_urls, image_paths)
         if not sources:
             print("[FAIL] Facebook photo publish requested but no image source available")
             return False, ""
@@ -81,6 +80,24 @@ class FacebookAdapter(BaseMarketingAdapter):
         if len(sources) == 1:
             return self._publish_single_photo(page_id, page_token, sources[0], message)
         return self._publish_multi_photo(page_id, page_token, sources, message)
+
+    @staticmethod
+    def _photo_sources(image_urls: List[str], image_paths: List[str]) -> List[Dict[str, Any]]:
+        """로컬 파일과 공개 URL은 같은 이미지의 두 표현이므로 절대 합치지 않는다.
+
+        로컬 파일이 있으면 그것을 우선 사용하고, 없을 때만 공개 URL을 쓴다.
+        (과거에는 둘을 합쳐 카드뉴스가 중복 업로드될 수 있었다.)
+        """
+        local = [{"path": path} for path in image_paths if path and os.path.exists(path)]
+        if local:
+            return local
+        seen = set()
+        sources: List[Dict[str, Any]] = []
+        for url in image_urls:
+            if url and url not in seen:
+                seen.add(url)
+                sources.append({"url": url})
+        return sources
 
     def _publish_single_photo(self, page_id: str, page_token: str, source: Dict[str, Any], message: str) -> Tuple[bool, str]:
         url = f"https://graph.facebook.com/v18.0/{page_id}/photos"

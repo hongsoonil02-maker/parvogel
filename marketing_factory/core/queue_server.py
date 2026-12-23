@@ -65,14 +65,17 @@ def push_post_to_queue(title: str, body: str, links: dict = None, tags: list = N
     queue.setdefault("pending", []).append(post_item)
     save_queue(queue)
 
-    # Firestore `naver_queue` 동기화 (클라우드 → 로컬 워커 전달용, 실패해도 로컬 큐 유지)
-    # 네이버 블로그 원고만 대상 — Threads 등 다른 채널 본문이 블로그로 발행되지 않도록 한다.
-    if str(channel) == "Naver_Blog":
+    # Firestore 동기화 (클라우드 → 로컬 워커 전달용, 실패해도 로컬 큐 유지)
+    # 채널별 컬렉션으로 분리한다: Naver_Blog→naver_queue, Threads→threads_queue.
+    post_item["firestore_synced"] = False
+    if str(channel) in ("Naver_Blog", "Threads"):
         try:
             from core import naver_queue_sync
-            naver_queue_sync.push_post_to_firestore(post_item)
+            post_item["firestore_synced"] = bool(
+                naver_queue_sync.push_post_to_firestore(post_item)
+            )
         except Exception as exc:
-            print(f"[QUEUE_SERVER] Firestore naver_queue sync skipped: {exc}")
+            print(f"[QUEUE_SERVER] Firestore queue sync skipped: {exc}")
 
     return post_item
 

@@ -95,6 +95,12 @@ def assert_payload_safe(payload: Any, context: str = "publish"):
         raise ValueError(f"[COMPLIANCE GUARD VIOLATION] {hits} found in {context}!")
 
 
+def is_sample_reviews_path(path: Optional[str]) -> bool:
+    """샘플/데모 리뷰 파일인지 판정한다. 라이브 발행에는 절대 쓰지 않는다."""
+    name = os.path.basename(str(path or "")).lower()
+    return name.startswith("sample_") or "_sample" in name or name.startswith("demo_")
+
+
 def load_channel_strategy() -> Dict[str, Any]:
     """채널별 차별화 전략 설정 로드"""
     strategy_path = os.path.join(CONFIG_DIR, "channel_strategy.json")
@@ -476,8 +482,26 @@ class ParvogelMarketingMaster:
         return []
 
     def _save_ledger(self, ledger: List[Dict[str, Any]]):
+        os.makedirs(os.path.dirname(self.ledger_path), exist_ok=True)
         with open(self.ledger_path, "w", encoding="utf-8") as f:
             json.dump(ledger, f, indent=2, ensure_ascii=False)
+
+    def _remote_ledger_entry(self, date_str: str) -> Optional[Dict[str, Any]]:
+        """Firestore 발행 장부에서 해당 날짜 항목을 읽는다(없으면 None)."""
+        try:
+            from core.publish_ledger import load_remote_entry
+            return load_remote_entry(date_str)
+        except Exception as exc:
+            print(f"[WARN] Remote publish ledger load skipped: {exc}")
+            return None
+
+    def _save_remote_ledger_entry(self, entry: Dict[str, Any]) -> bool:
+        try:
+            from core.publish_ledger import save_remote_entry
+            return bool(save_remote_entry(entry))
+        except Exception as exc:
+            print(f"[WARN] Remote publish ledger save skipped: {exc}")
+            return False
 
     def _is_duplicate_today(self, date_str: str) -> bool:
         lock_path = os.path.join(DATA_DIR, "last_published_date.txt")
@@ -490,6 +514,14 @@ class ParvogelMarketingMaster:
                 pass
         ledger = self._load_ledger()
         entry = next((e for e in reversed(ledger) if e.get("date") == date_str), None)
+        remote = self._remote_ledger_entry(date_str)
+        if remote:
+            # 로컬/원격 중 성공 채널이 더 많은 쪽을 기준으로 중복을 판정한다.
+            def _success_count(e):
+                return sum(1 for v in (e or {}).get("publish_results", {}).values()
+                           if str(v).startswith("SUCCESS"))
+            if _success_count(remote) >= _success_count(entry):
+                entry = remote
         if not entry:
             return False
         pub = entry.get("publish_results", {})
@@ -628,11 +660,21 @@ class ParvogelMarketingMaster:
 
                 rev_src = reviews_file
                 if not rev_src:
-                    for cand_name in ("parvogel_reviews.csv", "parvogel_reviews.json", "sample_reviews_parvogel.json"):
+                    for cand_name in ("parvogel_reviews.csv", "parvogel_reviews.json"):
                         cand_path = os.path.join(DATA_DIR, cand_name)
                         if os.path.exists(cand_path):
                             rev_src = cand_path
                             break
+                if rev_src and is_sample_reviews_path(rev_src) and not dry_run:
+                    raise ValueError(
+                        "Sample/demo reviews must not be published live. "
+                        "Provide real reviews with source/consent, or run --dry-run."
+                    )
+                if not rev_src and not dry_run:
+                    raise ValueError(
+                        "review_hook live run requires a real reviews file "
+                        "(parvogel_reviews.csv/json or --reviews-file)."
+                    )
                 rev_gen = ReviewShortsGenerator()
                 review_master = rev_gen.generate_master_json(
                     product_name="ParvoGel",
@@ -706,10 +748,13 @@ class ParvogelMarketingMaster:
         ledger = self._load_ledger()
         prev_entry = next((e for e in reversed(ledger) if e.get("date") == date_str), None)
         prev_success = set()
-        if prev_entry and not force:
-            for ch, st in prev_entry.get("publish_results", {}).items():
-                if st == "SUCCESS" or (isinstance(st, str) and st.startswith("SUCCESS")):
-                    prev_success.add(ch)
+        if not force:
+            for source_entry in (prev_entry, self._remote_ledger_entry(date_str)):
+                if not source_entry:
+                    continue
+                for ch, st in source_entry.get("publish_results", {}).items():
+                    if st == "SUCCESS" or (isinstance(st, str) and st.startswith("SUCCESS")):
+                        prev_success.add(ch)
 
         if dry_run:
             for adapter in self.adapters:
@@ -784,7 +829,13 @@ class ParvogelMarketingMaster:
                         if static_skip:
                             results[adapter.name] = static_skip
                             continue
-                        assert_payload_safe(data, context=f"live:{adapter.name}")
+                        try:
+                            assert_payload_safe(data, context=f"live:{adapter.name}")
+                        except Exception as guard_exc:
+                            # 한 채널의 가드 위반이 전체 실행/장부를 날리지 않게 채널만 차단한다.
+                            print(f"⛔ [GUARD] {adapter.name} blocked: {guard_exc}")
+                            results[adapter.name] = f"BLOCKED_COMPLIANCE ({guard_exc})"
+                            continue
                         future = executor.submit(adapter.publish, data)
                         future_to_adapter[future] = adapter
                     elif getattr(adapter, "blocked_reason", None):
@@ -801,7 +852,8 @@ class ParvogelMarketingMaster:
                                 product_id="PARVOGEL_D2C",
                                 channel=adapter.name
                             )
-                            results[adapter.name] = f"QUEUED_HYBRID ({queued['id']})"
+                            sync_tag = "QUEUED_HYBRID" if queued.get("firestore_synced") else "QUEUED_LOCAL_ONLY"
+                            results[adapter.name] = f"{sync_tag} ({queued['id']})"
                         else:
                             results[adapter.name] = "QUEUED_HYBRID"
                     else:
@@ -832,7 +884,8 @@ class ParvogelMarketingMaster:
                                 product_id="PARVOGEL_D2C",
                                 channel=ad_name
                             )
-                            results[ad_name] = f"QUEUED_HYBRID_FALLBACK ({queued['id']})"
+                            sync_tag = "QUEUED_HYBRID_FALLBACK" if queued.get("firestore_synced") else "QUEUED_LOCAL_ONLY_FALLBACK"
+                            results[ad_name] = f"{sync_tag} ({queued['id']})"
                         else:
                             results[ad_name] = "FAILED"
                     except Exception as e:
@@ -877,6 +930,18 @@ class ParvogelMarketingMaster:
             ledger = self._load_ledger()
             ledger.append(ledger_entry)
             self._save_ledger(ledger)
+            self._save_remote_ledger_entry(ledger_entry)
+            _yt_ok = str(results.get("YouTube_Shorts", "")).startswith("SUCCESS")
+            _core_ok = sum(
+                1 for k in ("YouTube_Shorts", "Instagram_Reels", "TikTok", "Bluesky", "Discord")
+                if str(results.get(k, "")).startswith("SUCCESS")
+            )
+            if _yt_ok and _core_ok >= 3:
+                try:
+                    with open(os.path.join(DATA_DIR, "last_published_date.txt"), "w", encoding="utf-8") as lf:
+                        lf.write(date_str)
+                except Exception:
+                    pass
 
         # 5-2. 정적 포스트 이력 기록(21일 중복 방지 가드의 근거) — 실제로 한 채널이라도 나갔을 때만
         if static_plan and static_package and not dry_run:
