@@ -50,6 +50,7 @@ class TikTokAdapter(BaseMarketingAdapter):
         }
         
         # Direct Post 시도 후 fallback으로 Inbox Upload
+        self._post_mode = "DIRECT_POST"
         init_url = "https://open.tiktokapis.com/v2/post/publish/video/init/"
         payload = {
             "post_info": {
@@ -73,6 +74,7 @@ class TikTokAdapter(BaseMarketingAdapter):
             
             # Direct post가 안 될 경우 Inbox 전송 시도
             if init_resp.status_code != 200 or init_data.get("error", {}).get("code") != "ok":
+                self._post_mode = "INBOX_DRAFT"
                 inbox_url = "https://open.tiktokapis.com/v2/post/publish/inbox/video/init/"
                 inbox_payload = {
                     "source_info": {
@@ -108,7 +110,7 @@ class TikTokAdapter(BaseMarketingAdapter):
             upload_resp = requests.put(upload_url, data=video_bytes, headers=upload_headers, timeout=120)
 
             if upload_resp.status_code in [200, 201]:
-                self.last_result = {"id": publish_id}
+                self.last_result = {"id": publish_id, "status": getattr(self, "_post_mode", "DIRECT_POST")}
                 print(f"[SUCCESS] TikTok Video uploaded successfully (Publish ID: {publish_id})")
                 return True
             else:

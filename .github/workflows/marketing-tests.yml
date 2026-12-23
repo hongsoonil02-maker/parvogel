@@ -1,0 +1,35 @@
+name: Marketing Factory Tests
+
+on:
+  pull_request:
+    paths:
+      - "marketing_factory/**"
+      - ".github/workflows/marketing-*.yml"
+  push:
+    branches: [master]
+    paths:
+      - "marketing_factory/**"
+      - ".github/workflows/marketing-*.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marketing-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r marketing_factory/requirements.txt
+      - name: Run P0 guard tests
+        run: python -m unittest marketing_factory.tests.test_p0_guards -v
+      - name: Compile check
+        run: python -m compileall -q marketing_factory/core marketing_factory/adapters

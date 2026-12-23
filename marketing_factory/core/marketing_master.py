@@ -765,6 +765,8 @@ class ParvogelMarketingMaster:
                 cfg_ok = adapter.validate_config()
                 if not enabled or publish_mode == "off":
                     results[adapter.name] = "DISABLED"
+                elif active_day not in ch_cfg.get("publish_days", [active_day]):
+                    results[adapter.name] = "SKIPPED_SCHEDULE"
                 elif publish_mode != "auto":
                     results[adapter.name] = "DRY_RUN_DRAFT_ONLY"
                 elif getattr(self, "_static_rest_day", False) and adapter.name in ("Instagram_Reels", "Facebook_Page"):
@@ -787,6 +789,10 @@ class ParvogelMarketingMaster:
 
                     if not enabled or publish_mode == "off":
                         results[adapter.name] = "DISABLED"
+                        continue
+
+                    if active_day not in ch_cfg.get("publish_days", [active_day]):
+                        results[adapter.name] = "SKIPPED_SCHEDULE"
                         continue
 
                     if publish_mode != "auto":
@@ -873,7 +879,10 @@ class ParvogelMarketingMaster:
                             elif meta.get("uri"):
                                 live_urls[ad_name] = meta["uri"]
                             suffix = f" ({live_urls[ad_name]})" if ad_name in live_urls else ""
-                            results[ad_name] = f"SUCCESS{suffix}"
+                            if meta.get("status") == "INBOX_DRAFT":
+                                results[ad_name] = f"INBOX_DRAFT{suffix}"
+                            else:
+                                results[ad_name] = f"SUCCESS{suffix}"
                         elif ad_name in ("Naver_Blog", "Threads"):
                             ch_data = formatted_channels.get(ad_name, {})
                             queued = push_post_to_queue(
@@ -998,6 +1007,14 @@ class ParvogelMarketingMaster:
         if not dry_run and strict_youtube and (yt_status == "FAILED" or yt_status.startswith("ERROR") or yt_status == "SKIPPED_NO_KEY"):
             print(f"❌ [STRICT FAIL] Primary channel YouTube_Shorts did not succeed: {yt_status}")
             sys.exit(1)
+
+        # 핵심 영상 채널 중 2개 미만 성공이면 녹색으로 끝내지 않는다.
+        if not dry_run and os.getenv("GITHUB_ACTIONS") == "true":
+            core_video = ("YouTube_Shorts", "Instagram_Reels", "TikTok", "Facebook_Page")
+            core_ok = sum(1 for k in core_video if str(results.get(k, "")).startswith("SUCCESS"))
+            if core_ok < 2:
+                print(f"❌ [STRICT FAIL] Core video channels succeeded: {core_ok}/4 { {k: results.get(k) for k in core_video} }")
+                sys.exit(1)
 
         return ledger_entry
 
