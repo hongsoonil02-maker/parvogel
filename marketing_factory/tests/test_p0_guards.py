@@ -68,3 +68,19 @@ class TestP0Guards(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestP1Guards(unittest.TestCase):
+    def test_bluesky_explicitly_off_until_account_created(self):
+        import json
+        path = os.path.join(FACTORY_DIR, "config", "channels_config.json")
+        cfg = json.load(open(path, encoding="utf-8"))
+        self.assertIn("Bluesky", cfg["channels"])
+        self.assertFalse(cfg["channels"]["Bluesky"]["enabled"])
+
+    def test_every_channel_has_publish_days(self):
+        import json
+        path = os.path.join(FACTORY_DIR, "config", "channels_config.json")
+        cfg = json.load(open(path, encoding="utf-8"))
+        for name, ch in cfg["channels"].items():
+            self.assertTrue(ch.get("publish_days"), name)
