@@ -47,6 +47,10 @@ if FACTORY_DIR not in sys.path:
 from core import firestore_client  # noqa: E402
 
 COLLECTION = "naver_queue"
+CHANNEL_COLLECTIONS = {
+    "Naver_Blog": "naver_queue",
+    "Threads": "threads_queue",
+}
 STATUS_PENDING = "PENDING"
 STATUS_PUBLISHED = "PUBLISHED"
 STATUS_FAILED = "FAILED"
@@ -118,6 +122,7 @@ def build_document(item: Dict[str, Any], now: Optional[datetime] = None) -> Dict
         "body": body,
         "links": links,
         "tags": item.get("tags") or [],
+        "channel": item.get("channel") or "Naver_Blog",
         "target_brand": item.get("target_brand") or "KOREA_AGRO",
         "product_id": item.get("product_id") or "PARVOGEL_D2C",
         "day": item.get("day"),
@@ -147,14 +152,18 @@ def push_post_to_firestore(item: Dict[str, Any], now: Optional[datetime] = None)
     if str(item.get("product_id") or "PARVOGEL_D2C") != "PARVOGEL_D2C":
         # 파보겔 B2C 네이버 블로그 큐만 동기화한다(타 제품/브랜드 격리).
         return False
-    if str(item.get("channel") or "Naver_Blog") != "Naver_Blog":
-        # Threads 등 다른 채널 본문이 네이버 블로그 대기열로 섞이지 않도록 한다.
+    channel = str(item.get("channel") or "Naver_Blog")
+    collection = CHANNEL_COLLECTIONS.get(channel)
+    if not collection:
+        # 알 수 없는 채널 본문이 네이버 블로그 대기열로 섞이지 않도록 한다.
         return False
 
     doc_id = build_doc_id(item, now)
+    if channel != "Naver_Blog":
+        doc_id = f"{channel.lower()}_{doc_id}"
     payload = build_document(item, now)
     try:
-        ref = db.collection(COLLECTION).document(doc_id)
+        ref = db.collection(collection).document(doc_id)
         snapshot = ref.get()
         if snapshot.exists:
             current = snapshot.to_dict() or {}
