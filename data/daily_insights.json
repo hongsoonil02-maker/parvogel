@@ -1,36 +1,30 @@
 {
-  "updated_at_utc": "2026-12-22T22:54:32.638488+00:00",
+  "updated_at_utc": "2026-12-23T22:45:32.402015+00:00",
   "ga4": {
     "traffic": [
       {
         "source_medium": "kakao / cpc",
         "utm_content": "bizboard_B_symptom",
-        "sessions": 80,
-        "avg_duration_sec": 55.2
+        "sessions": 57,
+        "avg_duration_sec": 75.3
       },
       {
         "source_medium": "kakao / cpc",
         "utm_content": "bizboard_A_price",
-        "sessions": 70,
-        "avg_duration_sec": 394.9
-      },
-      {
-        "source_medium": "(direct) / (none)",
-        "utm_content": "",
-        "sessions": 26,
-        "avg_duration_sec": 55.0
+        "sessions": 54,
+        "avg_duration_sec": 503.6
       },
       {
         "source_medium": "(direct) / (none)",
         "utm_content": "(not set)",
-        "sessions": 14,
-        "avg_duration_sec": 13.5
+        "sessions": 37,
+        "avg_duration_sec": 150.3
       },
       {
-        "source_medium": "(not set)",
+        "source_medium": "(direct) / (none)",
         "utm_content": "",
-        "sessions": 2,
-        "avg_duration_sec": 33.9
+        "sessions": 4,
+        "avg_duration_sec": 2.9
       },
       {
         "source_medium": "facebook_page / auto_factory",
@@ -46,7 +40,7 @@
       },
       {
         "source_medium": "google / organic",
-        "utm_content": "",
+        "utm_content": "(not set)",
         "sessions": 2,
         "avg_duration_sec": 320.7
       },
@@ -54,11 +48,11 @@
         "source_medium": "m.search.naver.com / referral",
         "utm_content": "(not set)",
         "sessions": 2,
-        "avg_duration_sec": 1243.4
+        "avg_duration_sec": 1539.6
       },
       {
         "source_medium": "bing / organic",
-        "utm_content": "",
+        "utm_content": "(not set)",
         "sessions": 1,
         "avg_duration_sec": 16.3
       },
@@ -76,21 +70,9 @@
       },
       {
         "source_medium": "kakao_channel / welcome_msg",
-        "utm_content": "",
-        "sessions": 1,
-        "avg_duration_sec": 56.8
-      },
-      {
-        "source_medium": "m.search.naver.com / referral",
-        "utm_content": "",
-        "sessions": 1,
-        "avg_duration_sec": 1621.0
-      },
-      {
-        "source_medium": "naver / organic",
         "utm_content": "(not set)",
         "sessions": 1,
-        "avg_duration_sec": 658.0
+        "avg_duration_sec": 56.8
       },
       {
         "source_medium": "petshop_b2b / auto_factory",
@@ -103,12 +85,6 @@
         "utm_content": "(not set)",
         "sessions": 1,
         "avg_duration_sec": 258.0
-      },
-      {
-        "source_medium": "youtube_shorts / auto_factory",
-        "utm_content": "(not set)",
-        "sessions": 1,
-        "avg_duration_sec": 5.4
       }
     ],
     "conversions": [
@@ -118,7 +94,7 @@
         "utm_content": "bizboard_A_price",
         "item_id": "parvogel-100ml",
         "item_name": "파보겔 (kakao_store)",
-        "outbound_clicks": 6
+        "outbound_clicks": 4
       },
       {
         "event_name": "select_item",
@@ -155,7 +131,7 @@
       {
         "event_name": "select_item",
         "source_medium": "(direct) / (none)",
-        "utm_content": "",
+        "utm_content": "(not set)",
         "item_id": "parvogel-100ml-mid-cta",
         "item_name": "파보겔 (coupang)",
         "outbound_clicks": 1
@@ -174,15 +150,7 @@
         "utm_content": "(not set)",
         "item_id": "(not set)",
         "item_name": "(not set)",
-        "outbound_clicks": 2
-      },
-      {
-        "event_name": "outbound_market_click",
-        "source_medium": "(direct) / (none)",
-        "utm_content": "",
-        "item_id": "(not set)",
-        "item_name": "(not set)",
-        "outbound_clicks": 1
+        "outbound_clicks": 3
       },
       {
         "event_name": "outbound_market_click",
@@ -199,9 +167,9 @@
       "metricName": "DeadClickCount",
       "information": [
         {
-          "sessionsCount": 20,
-          "sessionsWithMetricPercentage": 10,
-          "sessionsWithoutMetricPercentage": 90,
+          "sessionsCount": 21,
+          "sessionsWithMetricPercentage": 9.52,
+          "sessionsWithoutMetricPercentage": 90.48,
           "pagesViews": 2,
           "subTotal": 5,
           "Url": "https://parvogel.kr/"
@@ -244,14 +212,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?ref=b2b"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/blog/bird-diarrhea-emergency-care/"
         }
       ]
@@ -260,7 +220,7 @@
       "metricName": "ExcessiveScroll",
       "information": [
         {
-          "sessionsCount": 20,
+          "sessionsCount": 21,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -298,14 +258,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=EVBxwP2MowToswkI9Bj1QZ1NttuXvHs9hFJF7vIAAPzkygjktbFKbtt9caAP5rOB"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?ref=b2b"
         },
         {
           "sessionsCount": 1,
@@ -321,7 +273,7 @@
       "metricName": "RageClickCount",
       "information": [
         {
-          "sessionsCount": 20,
+          "sessionsCount": 21,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -359,14 +311,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=EVBxwP2MowToswkI9Bj1QZ1NttuXvHs9hFJF7vIAAPzkygjktbFKbtt9caAP5rOB"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?ref=b2b"
         },
         {
           "sessionsCount": 1,
@@ -382,7 +326,7 @@
       "metricName": "QuickbackClick",
       "information": [
         {
-          "sessionsCount": 20,
+          "sessionsCount": 21,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -420,14 +364,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=EVBxwP2MowToswkI9Bj1QZ1NttuXvHs9hFJF7vIAAPzkygjktbFKbtt9caAP5rOB"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?ref=b2b"
         },
         {
           "sessionsCount": 1,
@@ -443,7 +379,7 @@
       "metricName": "ScriptErrorCount",
       "information": [
         {
-          "sessionsCount": 20,
+          "sessionsCount": 21,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -481,14 +417,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=EVBxwP2MowToswkI9Bj1QZ1NttuXvHs9hFJF7vIAAPzkygjktbFKbtt9caAP5rOB"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?ref=b2b"
         },
         {
           "sessionsCount": 1,
@@ -504,7 +432,7 @@
       "metricName": "ErrorClickCount",
       "information": [
         {
-          "sessionsCount": 20,
+          "sessionsCount": 21,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -549,14 +477,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?ref=b2b"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/blog/bird-diarrhea-emergency-care/"
         }
       ]
@@ -565,7 +485,7 @@
       "metricName": "ScrollDepth",
       "information": [
         {
-          "averageScrollDepth": 26.8,
+          "averageScrollDepth": 26.16,
           "Url": "https://parvogel.kr/"
         },
         {
@@ -585,10 +505,6 @@
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=EVBxwP2MowToswkI9Bj1QZ1NttuXvHs9hFJF7vIAAPzkygjktbFKbtt9caAP5rOB"
         },
         {
-          "averageScrollDepth": 4,
-          "Url": "https://parvogel.kr/?ref=b2b"
-        },
-        {
           "averageScrollDepth": 97,
           "Url": "https://parvogel.kr/blog/bird-diarrhea-emergency-care/"
         }
@@ -598,10 +514,10 @@
       "metricName": "Traffic",
       "information": [
         {
-          "totalSessionCount": 20,
-          "totalBotSessionCount": 28,
-          "distinctUserCount": 12,
-          "pagesPerSessionPercentage": 1.3,
+          "totalSessionCount": 21,
+          "totalBotSessionCount": 22,
+          "distinctUserCount": 15,
+          "pagesPerSessionPercentage": 1.2380952380952381,
           "Url": "https://parvogel.kr/"
         },
         {
@@ -683,13 +599,6 @@
         },
         {
           "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?ref=b2b"
-        },
-        {
-          "totalSessionCount": 1,
           "totalBotSessionCount": 1,
           "distinctUserCount": 1,
           "pagesPerSessionPercentage": 1,
@@ -715,8 +624,8 @@
       "metricName": "EngagementTime",
       "information": [
         {
-          "totalTime": 230,
-          "activeTime": 141,
+          "totalTime": 217,
+          "activeTime": 132,
           "Url": "https://parvogel.kr/"
         },
         {
@@ -738,11 +647,6 @@
           "totalTime": 2,
           "activeTime": 0,
           "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=EVBxwP2MowToswkI9Bj1QZ1NttuXvHs9hFJF7vIAAPzkygjktbFKbtt9caAP5rOB"
-        },
-        {
-          "totalTime": 16,
-          "activeTime": 16,
-          "Url": "https://parvogel.kr/?ref=b2b"
         },
         {
           "totalTime": 33,
