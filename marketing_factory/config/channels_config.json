@@ -13,73 +13,196 @@
       "enabled": false,
       "publish_mode": "off",
       "type": "social_instant",
-      "description": "텔레그램 (내부 모니터링용 - 마케팅 배포 제외)"
+      "description": "텔레그램 (내부 모니터링용 - 마케팅 배포 제외)",
+      "publish_days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ]
     },
     "Discord": {
       "enabled": true,
       "publish_mode": "auto",
       "type": "webhook",
-      "description": "디스코드 커뮤니티 및 긴급 알림 웹훅"
+      "description": "디스코드 커뮤니티 및 긴급 알림 웹훅",
+      "publish_days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ]
     },
     "Twitter_X": {
       "enabled": false,
       "publish_mode": "off",
       "type": "social_feed",
-      "description": "X(트위터) - 100베거 주식 계정 분리 및 크레딧 과금 차단으로 비활성화"
+      "description": "X(트위터) - 100베거 주식 계정 분리 및 크레딧 과금 차단으로 비활성화",
+      "publish_days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ]
     },
     "Naver_Blog": {
       "enabled": true,
       "publish_mode": "auto",
       "type": "seo_longform",
-      "description": "네이버 블로그 / 카페 정보성 SEO 아티클"
+      "description": "네이버 블로그 / 카페 정보성 SEO 아티클",
+      "publish_days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ]
     },
     "YouTube_Shorts": {
       "enabled": true,
       "publish_mode": "auto",
       "type": "video_shortform",
-      "description": "유튜브 쇼츠 9:16 비디오 및 메타데이터"
+      "description": "유튜브 쇼츠 9:16 비디오 및 메타데이터",
+      "publish_days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ]
     },
     "Instagram_Reels": {
       "enabled": true,
       "publish_mode": "auto",
       "type": "video_shortform",
-      "description": "인스타그램 릴스 (파보겔 공식 parvogel.official 연동 완료)"
+      "description": "인스타그램 릴스 (파보겔 공식 parvogel.official 연동 완료)",
+      "publish_days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ]
     },
     "Facebook_Page": {
       "enabled": true,
       "publish_mode": "auto",
       "type": "video_shortform",
-      "description": "페이스북 페이지 (Agrokorea 공식 페이지 연동 완료)"
+      "description": "페이스북 페이지 (Agrokorea 공식 페이지 연동 완료)",
+      "publish_days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ]
     },
     "TikTok": {
       "enabled": true,
       "publish_mode": "auto",
       "type": "video_shortform",
-      "description": "틱톡 공식 비디오 업로드"
+      "description": "틱톡 공식 비디오 업로드",
+      "publish_days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ]
     },
     "LinkedIn_B2B": {
       "enabled": true,
       "publish_mode": "draft_only",
       "type": "b2b_professional",
-      "description": "반려동물 헬스케어 파트너 및 글로벌 B2B 브리프"
+      "description": "반려동물 헬스케어 파트너 및 글로벌 B2B 브리프",
+      "publish_days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ]
     },
     "Threads": {
       "enabled": true,
       "publish_mode": "auto",
       "type": "social_thread",
-      "description": "메타 스레드(Threads) 바이럴 임상 팩트 및 90초 지연 첫댓글 전환 타래"
+      "description": "메타 스레드(Threads) 바이럴 임상 팩트 및 90초 지연 첫댓글 전환 타래",
+      "publish_days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ]
     },
     "Clinic_Cold_DM": {
       "enabled": true,
       "publish_mode": "draft_only",
       "type": "clinical_brief",
-      "description": "파보겔 임상 관찰 요약 & 공식 안내 브리프 (드래프트 보관 전용)"
+      "description": "파보겔 임상 관찰 요약 & 공식 안내 브리프 (드래프트 보관 전용)",
+      "publish_days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ]
     },
     "Kakao_Channel": {
       "enabled": false,
       "publish_mode": "off",
       "type": "kakao_channel",
-      "description": "카카오톡 채널 (파보겔 공식 _rqxnJX) - 관리자 센터(center-pf.kakao.com) 웰컴/자동응답 직접 운영"
+      "description": "카카오톡 채널 (파보겔 공식 _rqxnJX) - 관리자 센터(center-pf.kakao.com) 웰컴/자동응답 직접 운영",
+      "publish_days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ]
+    },
+    "Bluesky": {
+      "enabled": false,
+      "publish_mode": "off",
+      "type": "social_feed",
+      "description": "파보겔 공식 계정 미개설(NOT_CREATED) - 개설 후 enabled로 전환",
+      "publish_days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ]
     }
   }
 }
