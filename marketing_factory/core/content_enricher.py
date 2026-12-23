@@ -294,7 +294,7 @@ class ParvogelContentEnricher:
                         **ai_result,
                         "date": today_date,
                         "iso_week": iso_week,
-                        "source": "OpenAI-GPT4o"
+                        "source": "OpenAI-GPT4o-mini"
                     }
                     narrative_out = self._sanitize_narrative(candidate)
                     self._add_cost(0.02)
@@ -460,9 +460,9 @@ class ParvogelContentEnricher:
             f"상비약/정식허가/몬스멕타/송아지/무료샘플/펫샵/브리더 단어는 절대 금지하며 응급 상비겔을 사용하세요. "
             f"완치·치료·처방·특효·기적·수액 없이·단독 급여만으로 표현도 금지하고 임상 사례는 '관찰 사례'로만 서술하세요."
         )
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={GEMINI_API_KEY}"
+        url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent"
         body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json", "temperature": 0.8}}
-        r = requests.post(url, json=body, timeout=12)
+        r = requests.post(url, json=body, headers={"x-goog-api-key": GEMINI_API_KEY}, timeout=12)
         if r.status_code == 200:
             try:
                 txt = r.json()["candidates"][0]["content"]["parts"][0]["text"]
