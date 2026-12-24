@@ -1,11 +1,9 @@
 # 파보겔(ParvoGel) 공식몰 robots.txt
 # B2C 반려동물 장 케어 보조사료 공식 안내 사이트
 
+# 모든 검색엔진·AI 크롤러 허용 (Googlebot·NaverBot·Yeti·Bingbot·GPTBot 등은 별도 그룹이 없으면 이 규칙을 따른다)
 User-agent: *
 Allow: /
-
-# 사이트맵 위치
-Sitemap: https://parvogel.kr/sitemap.xml
 
 # 관리/개발/내부 경로 차단 (SPA 렌더링용 JS/CSS/폰트 및 VideoObject MP4는 허용)
 Disallow: /admin/
@@ -22,46 +20,13 @@ Disallow: /venv/
 Disallow: /.git/
 Disallow: /.github/
 
-# 주요 검색엔진 크롤러 허용
-User-agent: Googlebot
-Allow: /
+# 검색 노출 대상이 아닌 내부 인쇄용 라벨·DM 템플릿 HTML (크롤 예산을 실제 콘텐츠 페이지에 집중)
+# ※ /assets/ 전체를 막으면 og:image·본문 이미지(/assets/parvogel-2.jpg 등)까지 차단되므로 해당 HTML만 지정
+Disallow: /assets/labels/
+Disallow: /assets/parvogel-dm-
+Disallow: /assets/parvogel-notice-
+Disallow: /assets/parvogel-petshop-letter-
+Disallow: /assets/parvogel_label_print.html
 
-User-agent: Yeti
-Allow: /
-
-User-agent: NaverBot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-# AI 검색엔진 크롤러 허용 (GEO 최적화)
-User-agent: GPTBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Perplexity-User
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Applebot-Extended
-Allow: /
-
-# 생성형 엔진용 요약 문서 (제품·가격·판매처·FAQ의 단일 요약)
-# https://parvogel.kr/llms.txt
+# 사이트맵 위치 (빌드 시 scripts/prerender_blogs.js가 dist/sitemap.xml을 자동 생성)
+Sitemap: https://parvogel.kr/sitemap.xml

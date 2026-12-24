@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import SEO from '../components/SEO';
 import posts from '../data/posts.json';
 import { assetUrl, absoluteUrl } from '../config/site';
+import { BLOG_LIST_TITLE, BLOG_LIST_DESCRIPTION } from '../config/seoMeta';
 
 export default function BlogList() {
   const { t } = useTranslation();
@@ -12,7 +13,7 @@ export default function BlogList() {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "수의학 칼럼 & 회복 사례",
-    "description": "파보겔(Parvogel) 학술자문단 수의사 칼럼과 강아지·고양이·반려조 장 건강 안심 케어 사례를 확인하세요.",
+    "description": BLOG_LIST_DESCRIPTION,
     "url": absoluteUrl("/blog/"),
     "hasPart": posts.map(post => ({
       "@type": "Article",
@@ -35,9 +36,9 @@ export default function BlogList() {
 
   return (
     <div className="min-h-screen bg-gray-50 pt-20 pb-24">
-      <SEO 
-        title="수의학 칼럼 & 회복 사례" 
-        description="파보겔(Parvogel) 학술자문단 수의사 칼럼과 강아지·고양이·반려조 장 건강 안심 케어 사례를 확인하세요."
+      <SEO
+        title={BLOG_LIST_TITLE}
+        description={BLOG_LIST_DESCRIPTION}
         url="/blog/"
         structuredData={blogListStructuredData}
       />

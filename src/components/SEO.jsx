@@ -2,16 +2,18 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { SITE_URL, absoluteUrl } from '../config/site';
+import { HOME_TITLE, HOME_DESCRIPTION, HOME_KEYWORDS } from '../config/seoMeta';
 
 export default function SEO({ title, description, url, type = 'website', image, structuredData }) {
   const { t, i18n } = useTranslation();
   const isKorean = (i18n.language || 'ko').startsWith('ko');
   const homeUrl = `${SITE_URL}/`;
+  // 홈 제목·설명은 index.html 정적 태그·scripts/prerender_blogs.js와 같은 단일 출처(src/config/seoMeta.js)를 쓴다.
   const defaultTitle = isKorean
-    ? '파보겔(Parvogel) 공식몰 — 강아지·고양이 급성 묽은 변·파보장염 케어 1초 펌프 보조사료 | 한국아그로'
+    ? HOME_TITLE
     : `${t('nav.brandName', 'ParvoGel')} — ${t('heroV2.h1Line3', '0% Systemic Absorption Nano Shield Gel')}`;
   const defaultDescription = isKorean
-    ? '55일령 아기 강아지 실제 진료실 회복 관찰 기록. 강아지·고양이·앵무새(반려조) 급성 묽은 변·구토·혈변·소낭정체 시 1초 펌프/1방울로 장 점막 코팅 및 독소 흡착 배출을 돕는 보조사료. 톡스토어 · 쿠팡 로켓배송 · G마켓 공식몰에서 구매 가능.'
+    ? HOME_DESCRIPTION
     : t('footer.desc', 'ParvoGel 1-second pump home-care gel supplement for pets.');
 
   const seo = {
@@ -30,7 +32,7 @@ export default function SEO({ title, description, url, type = 'website', image, 
       {/* Standard Meta Tags */}
       <title>{seo.title}</title>
       <meta name="description" content={seo.description} />
-      <meta name="keywords" content="파보겔, parvogel, 강아지설사, 강아지장케어, 강아지묽은변, 고양이설사, 앵무새설사, 새설사, 반려조물설사, 조류낙조예방, 소낭정체, 파보장염, 1초펌프, 한국아그로" />
+      <meta name="keywords" content={HOME_KEYWORDS} />
       <link rel="canonical" href={seo.url} />
 
       {/* Open Graph / Facebook */}

@@ -8,6 +8,13 @@ import {
   VIP_APP_PLAY_URL,
   VIP_APP_URL,
 } from '../src/config/storeLinks.js';
+import {
+  HOME_TITLE,
+  HOME_DESCRIPTION,
+  BLOG_LIST_TITLE,
+  BLOG_LIST_DESCRIPTION,
+  withBrandSuffix,
+} from '../src/config/seoMeta.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -24,6 +31,208 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+function unescapeHtml(str) {
+  return String(str)
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&');
+}
+
+/**
+ * <head> 태그 교체 헬퍼 — 매칭이 정확히 1개일 때만 교체하고, 아니면 빌드를 실패시킨다.
+ * index.html 마크업이 바뀌었을 때 서브페이지가 홈의 canonical·title·description을
+ * 그대로 물려받은 채 조용히 배포되는 사고(네이버 색인 제외 원인)를 막는다.
+ */
+function replaceHeadTag(html, patternSource, replacement, label) {
+  const matches = html.match(new RegExp(patternSource, 'gi'));
+  if (!matches || matches.length !== 1) {
+    throw new Error(`[SEO Prerender] <head> ${label} 교체 실패: 매칭 ${matches ? matches.length : 0}개 (정확히 1개여야 함)`);
+  }
+  return html.replace(new RegExp(patternSource, 'i'), () => replacement);
+}
+
+function applySeoHead(html, meta) {
+  const esc = escapeHtml;
+  let out = html;
+  out = replaceHeadTag(out, '<title[^>]*>[\\s\\S]*?<\\/title>', `<title>${esc(meta.title)}</title>`, 'title');
+  out = replaceHeadTag(
+    out,
+    '<meta\\s+[^>]*name=["\']description["\'][^>]*>',
+    `<meta name="description" content="${esc(meta.description)}" data-rh="true" />`,
+    'meta[name=description]'
+  );
+  out = replaceHeadTag(
+    out,
+    '<link\\s+[^>]*rel=["\']canonical["\'][^>]*>',
+    `<link rel="canonical" href="${esc(meta.canonical)}" data-rh="true" />`,
+    'link[rel=canonical]'
+  );
+  out = replaceHeadTag(
+    out,
+    '<meta\\s+[^>]*property=["\']og:title["\'][^>]*>',
+    `<meta property="og:title" content="${esc(meta.ogTitle)}" data-rh="true" />`,
+    'meta[property=og:title]'
+  );
+  out = replaceHeadTag(
+    out,
+    '<meta\\s+[^>]*property=["\']og:description["\'][^>]*>',
+    `<meta property="og:description" content="${esc(meta.ogDescription)}" data-rh="true" />`,
+    'meta[property=og:description]'
+  );
+  out = replaceHeadTag(
+    out,
+    '<meta\\s+[^>]*property=["\']og:url["\'][^>]*>',
+    `<meta property="og:url" content="${esc(meta.ogUrl)}" data-rh="true" />`,
+    'meta[property=og:url]'
+  );
+  out = replaceHeadTag(
+    out,
+    '<meta\\s+[^>]*property=["\']og:image["\'][^>]*>',
+    `<meta property="og:image" content="${esc(meta.ogImage)}" data-rh="true" />`,
+    'meta[property=og:image]'
+  );
+  out = replaceHeadTag(
+    out,
+    '<meta\\s+[^>]*property=["\']og:type["\'][^>]*>',
+    `<meta property="og:type" content="${esc(meta.ogType)}" data-rh="true" />`,
+    'meta[property=og:type]'
+  );
+  out = replaceHeadTag(
+    out,
+    '<meta\\s+[^>]*name=["\']twitter:title["\'][^>]*>',
+    `<meta name="twitter:title" content="${esc(meta.twitterTitle)}" data-rh="true" />`,
+    'meta[name=twitter:title]'
+  );
+  out = replaceHeadTag(
+    out,
+    '<meta\\s+[^>]*name=["\']twitter:url["\'][^>]*>',
+    `<meta name="twitter:url" content="${esc(meta.ogUrl)}" data-rh="true" />`,
+    'meta[name=twitter:url]'
+  );
+  out = replaceHeadTag(
+    out,
+    '<meta\\s+[^>]*name=["\']twitter:description["\'][^>]*>',
+    `<meta name="twitter:description" content="${esc(meta.twitterDescription)}" data-rh="true" />`,
+    'meta[name=twitter:description]'
+  );
+  out = replaceHeadTag(
+    out,
+    '<meta\\s+[^>]*name=["\']twitter:image["\'][^>]*>',
+    `<meta name="twitter:image" content="${esc(meta.twitterImage)}" data-rh="true" />`,
+    'meta[name=twitter:image]'
+  );
+  return out;
+}
+
+/** 프리렌더 결과물의 head가 의도한 값인지 검증한다(중복·누락·홈 값 잔존 방지). */
+function assertSeoHead(html, expected, label) {
+  const problems = [];
+  const titleTags = html.match(/<title[^>]*>[\s\S]*?<\/title>/gi) || [];
+  const titleText = titleTags.length === 1 ? unescapeHtml(titleTags[0].replace(/<\/?title[^>]*>/gi, '')) : null;
+  if (titleTags.length !== 1) problems.push(`<title> ${titleTags.length}개`);
+  else if (titleText !== expected.title) problems.push(`<title> 불일치: "${titleText}"`);
+
+  const descTags = html.match(/<meta\s+[^>]*name=["']description["'][^>]*>/gi) || [];
+  const descContent = descTags.length === 1 ? unescapeHtml((descTags[0].match(/content=["']([\s\S]*?)["']\s*(?:data-rh|\/?>)/i) || [])[1] || '') : null;
+  if (descTags.length !== 1) problems.push(`meta description ${descTags.length}개`);
+  else if (descContent !== expected.description) problems.push(`meta description 불일치: "${descContent}"`);
+
+  const canonTags = html.match(/<link\s+[^>]*rel=["']canonical["'][^>]*>/gi) || [];
+  const canonHref = canonTags.length === 1 ? (canonTags[0].match(/href=["']([^"']*)["']/i) || [])[1] : null;
+  if (canonTags.length !== 1) problems.push(`link canonical ${canonTags.length}개`);
+  else if (canonHref !== expected.canonical) problems.push(`link canonical 불일치: "${canonHref}"`);
+
+  const ogUrlTags = html.match(/<meta\s+[^>]*property=["']og:url["'][^>]*>/gi) || [];
+  const ogUrlValue = ogUrlTags.length === 1 ? (ogUrlTags[0].match(/content=["']([^"']*)["']/i) || [])[1] : null;
+  if (ogUrlTags.length !== 1 || ogUrlValue !== expected.canonical) {
+    problems.push(`og:url 불일치: ${ogUrlTags.length}개 "${ogUrlValue}"`);
+  }
+  const twUrlTags = html.match(/<meta\s+[^>]*name=["']twitter:url["'][^>]*>/gi) || [];
+  const twUrlValue = twUrlTags.length === 1 ? (twUrlTags[0].match(/content=["']([^"']*)["']/i) || [])[1] : null;
+  if (twUrlTags.length !== 1 || twUrlValue !== expected.canonical) {
+    problems.push(`twitter:url 불일치: ${twUrlTags.length}개 "${twUrlValue}"`);
+  }
+
+  if (/noindex/i.test(html)) problems.push('noindex 포함');
+
+  if (problems.length) {
+    throw new Error(`[SEO Prerender] ${label} head 검증 실패 — ${problems.join(' / ')}`);
+  }
+}
+
+/**
+ * sitemap.xml 빌드 시 자동 생성.
+ * - public/에 손으로 두지 않고 posts.json·공개 정적 페이지에서 매 빌드마다 만든다.
+ * - 네이버 서치어드바이저 사이트맵 가이드의 표준 요소(loc·lastmod·changefreq·priority)만 사용.
+ * - HTML 페이지가 아닌 geo_insights.json 같은 항목은 넣지 않는다.
+ */
+function buildSitemapXml(posts) {
+  const SITE = 'https://parvogel.kr';
+  const kstNow = new Date(Date.now() + 9 * 60 * 60 * 1000);
+  const buildDate = kstNow.toISOString().slice(0, 10);
+  const postDate = (p) => p.dateModified || p.date;
+  const latestPostDate = posts
+    .map(postDate)
+    .filter(Boolean)
+    .sort()
+    .slice(-1)[0] || buildDate;
+
+  const postPriority = {
+    'puppy-parvo-recovery-case': '0.9',
+    'puppy-acute-diarrhea-golden-time': '0.9',
+    'dog-diarrhea-medicine-guide': '0.9',
+    'ingredients-lineup': '0.7',
+    'nanomontmorillonite': '0.7',
+    'parrot-ggomi-recovery': '0.8',
+    'bird-diarrhea-emergency-care': '0.8',
+  };
+
+  const entries = [
+    { loc: `${SITE}/`, lastmod: buildDate, changefreq: 'daily', priority: '1.0' },
+    { loc: `${SITE}/app/`, lastmod: buildDate, changefreq: 'monthly', priority: '0.8' },
+    { loc: `${SITE}/app-privacy.html`, lastmod: buildDate, changefreq: 'yearly', priority: '0.3' },
+    { loc: `${SITE}/blog/`, lastmod: latestPostDate, changefreq: 'daily', priority: '0.9' },
+    ...posts.map((p) => ({
+      loc: `${SITE}/blog/${p.id}/`,
+      lastmod: postDate(p),
+      changefreq: 'weekly',
+      priority: postPriority[p.id] || '0.8',
+    })),
+  ];
+
+  const rows = entries
+    .map(
+      (e) =>
+        `  <url>\n    <loc>${escapeHtml(e.loc)}</loc>\n    <lastmod>${escapeHtml(e.lastmod)}</lastmod>\n    <changefreq>${e.changefreq}</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`
+    )
+    .join('\n');
+
+  return {
+    xml: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows}\n</urlset>\n`,
+    entries,
+  };
+}
+
+function distFileForUrl(url) {
+  const pathname = new URL(url).pathname;
+  if (pathname.endsWith('/')) return path.resolve(distDir, `.${pathname}index.html`);
+  return path.resolve(distDir, `.${pathname}`);
+}
+
+function writeSitemap(posts) {
+  const { xml, entries } = buildSitemapXml(posts);
+  const missing = entries.map((e) => e.loc).filter((loc) => !fs.existsSync(distFileForUrl(loc)));
+  if (missing.length) {
+    throw new Error(`[SEO Prerender] sitemap에 넣을 페이지의 산출물이 없습니다: ${missing.join(', ')}`);
+  }
+  const outPath = path.resolve(distDir, 'sitemap.xml');
+  fs.writeFileSync(outPath, xml, 'utf-8');
+  console.log(`[SEO Prerender] Generated: dist/sitemap.xml (${entries.length} URLs)`);
+  return entries.length;
 }
 
 /**
@@ -320,6 +529,7 @@ function buildHomeStaticBody(ko, posts) {
             <ul style="margin:0.75rem 0 0 1.2rem; padding-left:0.4rem; line-height:1.8;">
               <li><a href="${escapeHtml(VIP_APP_PLAY_URL)}" target="_blank" rel="noopener noreferrer" style="color:#0d9488; font-weight:600;">Android · Google Play에서 설치</a></li>
               <li><a href="${escapeHtml(VIP_APP_URL)}" target="_blank" rel="noopener noreferrer" style="color:#0d9488; font-weight:600;">iOS·PC 웹앱으로 바로 사용</a> (설치 없이 동일 기능)</li>
+              <li><a href="/app/" style="color:#0d9488; font-weight:600;">파보겔 펫케어 VIP 앱 소개 페이지</a> (기능·설치 안내)</li>
             </ul>
           </section>
 
@@ -394,8 +604,9 @@ export function prerender() {
   const blogListDir = path.resolve(distDir, 'blog');
   fs.mkdirSync(blogListDir, { recursive: true });
 
-  const blogListMetaTitle = '수의학 칼럼 & 회복 사례 | 파보겔(Parvogel) 공식몰';
-  const blogListMetaDesc = '파보겔 학술자문단 수의사 칼럼 및 강아지·고양이·반려조 장 건강 안심 케어 사례 모음. 수의학적 원인 분석과 실전 응급 가이드.';
+  // 목록 페이지 title·description은 BlogList.jsx(CSR Helmet)와 같은 값(seoMeta.js)을 쓴다.
+  const blogListMetaTitle = withBrandSuffix(BLOG_LIST_TITLE);
+  const blogListMetaDesc = BLOG_LIST_DESCRIPTION;
   const blogListUrl = 'https://parvogel.kr/blog/';
 
   const blogListJsonLd = {
@@ -423,15 +634,21 @@ export function prerender() {
     </article>
   `).join('\n');
 
-  let listHtml = baseHtmlWithoutMainSchema
-    .replace(/<title>.*?<\/title>/i, `<title>${escapeHtml(blogListMetaTitle)}</title>`)
-    .replace(/<meta\s+name="description"[\s\S]*?\/>/i, `<meta name="description" content="${escapeHtml(blogListMetaDesc)}" />`)
-    .replace(/<link\s+rel="canonical"[^>]*\/>/i, `<link rel="canonical" href="${blogListUrl}" data-rh="true" />`)
-    .replace(/<meta property="og:title" content=".*?" \/>/i, `<meta property="og:title" content="${escapeHtml(blogListMetaTitle)}" />`)
-    .replace(/<meta\s+property="og:description"[\s\S]*?\/>/i, `<meta property="og:description" content="${escapeHtml(blogListMetaDesc)}" />`)
-    .replace(/<meta property="og:url" content=".*?" \/>/i, `<meta property="og:url" content="${blogListUrl}" />`)
-    .replace(/<meta name="twitter:title" content=".*?" \/>/i, `<meta name="twitter:title" content="${escapeHtml(blogListMetaTitle)}" />`)
-    .replace(/<meta name="twitter:description" content=".*?" \/>/i, `<meta name="twitter:description" content="${escapeHtml(blogListMetaDesc)}" />`)
+  const blogListOgImage = 'https://parvogel.kr/og-image.png';
+  let listHtml = applySeoHead(baseHtmlWithoutMainSchema, {
+    title: blogListMetaTitle,
+    description: blogListMetaDesc,
+    canonical: blogListUrl,
+    ogTitle: blogListMetaTitle,
+    ogDescription: blogListMetaDesc,
+    ogUrl: blogListUrl,
+    ogImage: blogListOgImage,
+    ogType: 'website',
+    twitterTitle: blogListMetaTitle,
+    twitterDescription: blogListMetaDesc,
+    twitterImage: blogListOgImage,
+  });
+  listHtml = listHtml
     .replace('</head>', `\n    <script id="blog-list-schema" type="application/ld+json" data-rh="true">\n    ${JSON.stringify(blogListJsonLd, null, 2)}\n    </script>\n</head>`)
     .replace('<div id="root"></div>', `
       <div id="root">
@@ -445,6 +662,7 @@ export function prerender() {
         </main>
       </div>
     `);
+  assertSeoHead(listHtml, { title: blogListMetaTitle, description: blogListMetaDesc, canonical: blogListUrl }, 'dist/blog/index.html');
 
   fs.writeFileSync(path.resolve(blogListDir, 'index.html'), listHtml, 'utf-8');
   console.log(`[SEO Prerender] Generated: dist/blog/index.html`);
@@ -454,7 +672,8 @@ export function prerender() {
     const postDir = path.resolve(distDir, 'blog', post.id);
     fs.mkdirSync(postDir, { recursive: true });
 
-    const postMetaTitle = `${post.title} | 파보겔 공식몰`;
+    // CSR(BlogPost.jsx → SEO.jsx)와 동일한 제목 규칙: `${post.title} | 파보겔(Parvogel)`
+    const postMetaTitle = withBrandSuffix(post.title);
     const postMetaDesc = post.excerpt || '';
     const postUrl = `https://parvogel.kr/blog/${post.id}/`;
     const postImage = post.image ? (post.image.startsWith('http') ? post.image : `https://parvogel.kr${post.image}`) : 'https://parvogel.kr/og-image.png';
@@ -506,18 +725,19 @@ export function prerender() {
 
     const articleBodyHtml = markdownToSimpleHtml(post.content);
 
-    let postHtml = baseHtmlWithoutMainSchema
-      .replace(/<title>.*?<\/title>/i, `<title>${escapeHtml(postMetaTitle)}</title>`)
-      .replace(/<meta\s+name="description"[\s\S]*?\/>/i, `<meta name="description" content="${escapeHtml(postMetaDesc)}" />`)
-      .replace(/<link\s+rel="canonical"[^>]*\/>/i, `<link rel="canonical" href="${postUrl}" data-rh="true" />`)
-      .replace(/<meta property="og:title" content=".*?" \/>/i, `<meta property="og:title" content="${escapeHtml(postMetaTitle)}" />`)
-      .replace(/<meta\s+property="og:description"[\s\S]*?\/>/i, `<meta property="og:description" content="${escapeHtml(postMetaDesc)}" />`)
-      .replace(/<meta property="og:url" content=".*?" \/>/i, `<meta property="og:url" content="${postUrl}" />`)
-      .replace(/<meta property="og:image" content=".*?" \/>/i, `<meta property="og:image" content="${escapeHtml(postImage)}" />`)
-      .replace(/<meta property="og:type" content=".*?" \/>/i, `<meta property="og:type" content="article" />`)
-      .replace(/<meta name="twitter:title" content=".*?" \/>/i, `<meta name="twitter:title" content="${escapeHtml(postMetaTitle)}" />`)
-      .replace(/<meta name="twitter:description" content=".*?" \/>/i, `<meta name="twitter:description" content="${escapeHtml(postMetaDesc)}" />`)
-      .replace(/<meta name="twitter:image" content=".*?" \/>/i, `<meta name="twitter:image" content="${escapeHtml(postImage)}" />`);
+    let postHtml = applySeoHead(baseHtmlWithoutMainSchema, {
+      title: postMetaTitle,
+      description: postMetaDesc,
+      canonical: postUrl,
+      ogTitle: postMetaTitle,
+      ogDescription: postMetaDesc,
+      ogUrl: postUrl,
+      ogImage: postImage,
+      ogType: 'article',
+      twitterTitle: postMetaTitle,
+      twitterDescription: postMetaDesc,
+      twitterImage: postImage,
+    });
 
     const scriptInsert = `\n    <script id="geo-dynamic-schema" type="application/ld+json" data-rh="true">\n    ${JSON.stringify(articleJsonLd, null, 2)}\n    </script>\n</head>`;
     postHtml = postHtml.replace('</head>', scriptInsert);
@@ -551,6 +771,7 @@ export function prerender() {
     `;
 
     postHtml = postHtml.replace('<div id="root"></div>', injectedBody);
+    assertSeoHead(postHtml, { title: postMetaTitle, description: postMetaDesc, canonical: postUrl }, `dist/blog/${post.id}/index.html`);
 
     fs.writeFileSync(path.resolve(postDir, 'index.html'), postHtml, 'utf-8');
     console.log(`[SEO Prerender] Generated: dist/blog/${post.id}/index.html`);
@@ -562,11 +783,15 @@ export function prerender() {
   if (baseHtml.includes('<div id="root"></div>')) {
     const koLocale = readKoLocale();
     const homeHtml = baseHtml.replace('<div id="root"></div>', buildHomeStaticBody(koLocale, posts));
+    assertSeoHead(homeHtml, { title: HOME_TITLE, description: HOME_DESCRIPTION, canonical: 'https://parvogel.kr/' }, 'dist/index.html');
     fs.writeFileSync(baseHtmlPath, homeHtml, 'utf-8');
     console.log('[SEO Prerender] Generated: dist/index.html (home static body)');
   } else {
     console.warn('[SEO Prerender] dist/index.html에 <div id="root"></div> 플레이스홀더가 없어 홈 프리렌더를 건너뜀니다.');
   }
+
+  // 4. sitemap.xml — posts.json + 공개 정적 페이지에서 매 빌드마다 자동 생성
+  writeSitemap(posts);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
