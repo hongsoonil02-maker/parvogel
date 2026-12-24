@@ -1,42 +1,42 @@
 {
-  "updated_at_utc": "2026-12-23T22:45:32.402015+00:00",
+  "updated_at_utc": "2026-12-24T22:41:20.760871+00:00",
   "ga4": {
     "traffic": [
       {
         "source_medium": "kakao / cpc",
         "utm_content": "bizboard_B_symptom",
-        "sessions": 57,
-        "avg_duration_sec": 75.3
-      },
-      {
-        "source_medium": "kakao / cpc",
-        "utm_content": "bizboard_A_price",
-        "sessions": 54,
-        "avg_duration_sec": 503.6
+        "sessions": 40,
+        "avg_duration_sec": 52.8
       },
       {
         "source_medium": "(direct) / (none)",
         "utm_content": "(not set)",
-        "sessions": 37,
-        "avg_duration_sec": 150.3
+        "sessions": 38,
+        "avg_duration_sec": 146.3
+      },
+      {
+        "source_medium": "kakao / cpc",
+        "utm_content": "bizboard_A_price",
+        "sessions": 35,
+        "avg_duration_sec": 769.2
       },
       {
         "source_medium": "(direct) / (none)",
         "utm_content": "",
+        "sessions": 5,
+        "avg_duration_sec": 4.3
+      },
+      {
+        "source_medium": "m.facebook.com / referral",
+        "utm_content": "",
         "sessions": 4,
-        "avg_duration_sec": 2.9
+        "avg_duration_sec": 9.5
       },
       {
         "source_medium": "facebook_page / auto_factory",
         "utm_content": "dog_emergency_2040",
         "sessions": 2,
         "avg_duration_sec": 19.4
-      },
-      {
-        "source_medium": "facebook_page / auto_factory",
-        "utm_content": "poodle_7day_miracle",
-        "sessions": 2,
-        "avg_duration_sec": 31.9
       },
       {
         "source_medium": "google / organic",
@@ -51,10 +51,22 @@
         "avg_duration_sec": 1539.6
       },
       {
+        "source_medium": "(not set)",
+        "utm_content": "",
+        "sessions": 1,
+        "avg_duration_sec": 0.0
+      },
+      {
         "source_medium": "bing / organic",
         "utm_content": "(not set)",
         "sessions": 1,
         "avg_duration_sec": 16.3
+      },
+      {
+        "source_medium": "facebook.com / referral",
+        "utm_content": "",
+        "sessions": 1,
+        "avg_duration_sec": 56.6
       },
       {
         "source_medium": "ig / social",
@@ -73,12 +85,6 @@
         "utm_content": "(not set)",
         "sessions": 1,
         "avg_duration_sec": 56.8
-      },
-      {
-        "source_medium": "petshop_b2b / auto_factory",
-        "utm_content": "(not set)",
-        "sessions": 1,
-        "avg_duration_sec": 5.5
       },
       {
         "source_medium": "youtube.com / referral",
@@ -138,6 +144,30 @@
       },
       {
         "event_name": "select_item",
+        "source_medium": "m.facebook.com / referral",
+        "utm_content": "",
+        "item_id": "parvogel-100ml",
+        "item_name": "파보겔 (11st)",
+        "outbound_clicks": 1
+      },
+      {
+        "event_name": "select_item",
+        "source_medium": "m.facebook.com / referral",
+        "utm_content": "",
+        "item_id": "parvogel-100ml",
+        "item_name": "파보겔 (gmarket)",
+        "outbound_clicks": 1
+      },
+      {
+        "event_name": "select_item",
+        "source_medium": "m.facebook.com / referral",
+        "utm_content": "",
+        "item_id": "parvogel-100ml",
+        "item_name": "파보겔 (kakao_store)",
+        "outbound_clicks": 1
+      },
+      {
+        "event_name": "select_item",
         "source_medium": "youtube.com / referral",
         "utm_content": "(not set)",
         "item_id": "parvogel-100ml",
@@ -148,6 +178,14 @@
         "event_name": "outbound_market_click",
         "source_medium": "(direct) / (none)",
         "utm_content": "(not set)",
+        "item_id": "(not set)",
+        "item_name": "(not set)",
+        "outbound_clicks": 3
+      },
+      {
+        "event_name": "outbound_market_click",
+        "source_medium": "m.facebook.com / referral",
+        "utm_content": "",
         "item_id": "(not set)",
         "item_name": "(not set)",
         "outbound_clicks": 3
@@ -167,9 +205,9 @@
       "metricName": "DeadClickCount",
       "information": [
         {
-          "sessionsCount": 21,
-          "sessionsWithMetricPercentage": 9.52,
-          "sessionsWithoutMetricPercentage": 90.48,
+          "sessionsCount": 16,
+          "sessionsWithMetricPercentage": 12.5,
+          "sessionsWithoutMetricPercentage": 87.5,
           "pagesViews": 2,
           "subTotal": 5,
           "Url": "https://parvogel.kr/"
@@ -192,11 +230,11 @@
         },
         {
           "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 100,
-          "sessionsWithoutMetricPercentage": 0,
-          "pagesViews": 1,
-          "subTotal": 1,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFIdN8xvZA2duBtH9bBRE0L6OCxgUhzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAaf4yqqiVD1jLdXRq0Q76tfklOHE4FQvkc7jg2lVwuODlLfEbPEb_vnSMknv9w_aem_xuBWmyhplD5kAyIxVmdz-g"
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/blog/puppy-parvo-recovery-case/"
         },
         {
           "sessionsCount": 1,
@@ -220,7 +258,7 @@
       "metricName": "ExcessiveScroll",
       "information": [
         {
-          "sessionsCount": 21,
+          "sessionsCount": 16,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -249,7 +287,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFIdN8xvZA2duBtH9bBRE0L6OCxgUhzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAaf4yqqiVD1jLdXRq0Q76tfklOHE4FQvkc7jg2lVwuODlLfEbPEb_vnSMknv9w_aem_xuBWmyhplD5kAyIxVmdz-g"
+          "Url": "https://parvogel.kr/blog/puppy-parvo-recovery-case/"
         },
         {
           "sessionsCount": 1,
@@ -273,7 +311,7 @@
       "metricName": "RageClickCount",
       "information": [
         {
-          "sessionsCount": 21,
+          "sessionsCount": 16,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -302,7 +340,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFIdN8xvZA2duBtH9bBRE0L6OCxgUhzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAaf4yqqiVD1jLdXRq0Q76tfklOHE4FQvkc7jg2lVwuODlLfEbPEb_vnSMknv9w_aem_xuBWmyhplD5kAyIxVmdz-g"
+          "Url": "https://parvogel.kr/blog/puppy-parvo-recovery-case/"
         },
         {
           "sessionsCount": 1,
@@ -326,7 +364,7 @@
       "metricName": "QuickbackClick",
       "information": [
         {
-          "sessionsCount": 21,
+          "sessionsCount": 16,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -355,7 +393,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFIdN8xvZA2duBtH9bBRE0L6OCxgUhzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAaf4yqqiVD1jLdXRq0Q76tfklOHE4FQvkc7jg2lVwuODlLfEbPEb_vnSMknv9w_aem_xuBWmyhplD5kAyIxVmdz-g"
+          "Url": "https://parvogel.kr/blog/puppy-parvo-recovery-case/"
         },
         {
           "sessionsCount": 1,
@@ -379,7 +417,7 @@
       "metricName": "ScriptErrorCount",
       "information": [
         {
-          "sessionsCount": 21,
+          "sessionsCount": 16,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -408,7 +446,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFIdN8xvZA2duBtH9bBRE0L6OCxgUhzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAaf4yqqiVD1jLdXRq0Q76tfklOHE4FQvkc7jg2lVwuODlLfEbPEb_vnSMknv9w_aem_xuBWmyhplD5kAyIxVmdz-g"
+          "Url": "https://parvogel.kr/blog/puppy-parvo-recovery-case/"
         },
         {
           "sessionsCount": 1,
@@ -432,7 +470,7 @@
       "metricName": "ErrorClickCount",
       "information": [
         {
-          "sessionsCount": 21,
+          "sessionsCount": 16,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -461,7 +499,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFIdN8xvZA2duBtH9bBRE0L6OCxgUhzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAaf4yqqiVD1jLdXRq0Q76tfklOHE4FQvkc7jg2lVwuODlLfEbPEb_vnSMknv9w_aem_xuBWmyhplD5kAyIxVmdz-g"
+          "Url": "https://parvogel.kr/blog/puppy-parvo-recovery-case/"
         },
         {
           "sessionsCount": 1,
@@ -485,7 +523,7 @@
       "metricName": "ScrollDepth",
       "information": [
         {
-          "averageScrollDepth": 26.16,
+          "averageScrollDepth": 27.05,
           "Url": "https://parvogel.kr/"
         },
         {
@@ -497,8 +535,8 @@
           "Url": "https://parvogel.kr/?livecheck=20261222"
         },
         {
-          "averageScrollDepth": 38,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFIdN8xvZA2duBtH9bBRE0L6OCxgUhzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAaf4yqqiVD1jLdXRq0Q76tfklOHE4FQvkc7jg2lVwuODlLfEbPEb_vnSMknv9w_aem_xuBWmyhplD5kAyIxVmdz-g"
+          "averageScrollDepth": 13,
+          "Url": "https://parvogel.kr/blog/puppy-parvo-recovery-case/"
         },
         {
           "averageScrollDepth": 2,
@@ -514,18 +552,11 @@
       "metricName": "Traffic",
       "information": [
         {
-          "totalSessionCount": 21,
-          "totalBotSessionCount": 22,
-          "distinctUserCount": 15,
-          "pagesPerSessionPercentage": 1.2380952380952381,
+          "totalSessionCount": 16,
+          "totalBotSessionCount": 25,
+          "distinctUserCount": 13,
+          "pagesPerSessionPercentage": 1.25,
           "Url": "https://parvogel.kr/"
-        },
-        {
-          "totalSessionCount": 0,
-          "totalBotSessionCount": 1,
-          "distinctUserCount": 0,
-          "pagesPerSessionPercentage": null,
-          "Url": "https://parvogel.kr/?utm_source=facebook_page&utm_medium=auto_factory&utm_campaign=parvogel_b2c_shorts&utm_content=dog_emergency_2040&fbclid=IwZXh0bgNhZW0CMTEAcGRvZgRzcnRjBmFwcF9pZAwyNTYyODEwNDA1NTgAAR8LgQphw0s3gCEY02-dHry6xOeooWmYkenK_0as3raV4uY1XevQTnz6XuLtNg_aem_JCrqrm_e_lMM7ttYVIHBrA"
         },
         {
           "totalSessionCount": 0,
@@ -570,25 +601,18 @@
           "Url": "https://parvogel.kr/?livecheck=20261222"
         },
         {
-          "totalSessionCount": 0,
+          "totalSessionCount": 1,
           "totalBotSessionCount": 1,
-          "distinctUserCount": 0,
-          "pagesPerSessionPercentage": null,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
           "Url": "https://parvogel.kr/blog/puppy-parvo-recovery-case/"
         },
         {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFIdN8xvZA2duBtH9bBRE0L6OCxgUhzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAaf4yqqiVD1jLdXRq0Q76tfklOHE4FQvkc7jg2lVwuODlLfEbPEb_vnSMknv9w_aem_xuBWmyhplD5kAyIxVmdz-g"
-        },
-        {
           "totalSessionCount": 0,
           "totalBotSessionCount": 1,
           "distinctUserCount": 0,
           "pagesPerSessionPercentage": null,
-          "Url": "https://parvogel.kr/?utm_source=facebook_page&utm_medium=auto_factory&utm_campaign=parvogel_b2c_shorts&utm_content=dog_emergency_2040&fbclid=IwZXh0bgNhZW0CMTEAcGRvZgRzcnRjBmFwcF9pZAwyNTYyODEwNDA1NTgAAR9ayJL1oB8L0AVe0lA3Rc0issaYL3x6MSeefSi_LIfQ04V9_HLg-diLCkQPRg_aem_LHEjzx5znOKP9OhNxsX7zg"
+          "Url": "https://parvogel.kr/?fbclid=IwZXh0bgNhZW0CMTEAcGRvZgRzcnRjBmFwcF9pZAwyNTYyODEwNDA1NTgAAR-SUFmOk2FarH9SgFK_VbW1cNzK6Ae2p5CK0NMdRVVw20tfAIeM1RmyWFPDcQ_aem_z1_O1g7YWZTES9xo6SL8CA"
         },
         {
           "totalSessionCount": 1,
@@ -616,6 +640,20 @@
           "totalBotSessionCount": 1,
           "distinctUserCount": 0,
           "pagesPerSessionPercentage": null,
+          "Url": "https://parvogel.kr/?fbclid=IwZXh0bgNhZW0CMTEAcGRvZgRzcnRjBmFwcF9pZAwyNTYyODEwNDA1NTgAAR8k_IBh6skTd2YnsGdNcIqmWIrOJEAvNdL0OA8GmGs4Tp8kT4H3Iwp0kY9GwQ_aem_bKmd01nvqeeGQQouZ8uw-g"
+        },
+        {
+          "totalSessionCount": 0,
+          "totalBotSessionCount": 1,
+          "distinctUserCount": 0,
+          "pagesPerSessionPercentage": null,
+          "Url": "https://parvogel.kr/?fbclid=IwZXh0bgNhZW0CMTEAcGRvZgRzcnRjBmFwcF9pZAwyNTYyODEwNDA1NTgAAR_d5DthVmOaxwc5df8iRXf6nLRfaeYkLmGkNJI1Sl0eE24pMP5VCEsKepfktA_aem_fe7nJ7cztWf_9gLOWgppMQ"
+        },
+        {
+          "totalSessionCount": 0,
+          "totalBotSessionCount": 1,
+          "distinctUserCount": 0,
+          "pagesPerSessionPercentage": null,
           "Url": "https://parvogel.kr/blog/dog-diarrhea-medicine-guide/"
         }
       ]
@@ -624,8 +662,8 @@
       "metricName": "EngagementTime",
       "information": [
         {
-          "totalTime": 217,
-          "activeTime": 132,
+          "totalTime": 164,
+          "activeTime": 71,
           "Url": "https://parvogel.kr/"
         },
         {
@@ -639,9 +677,9 @@
           "Url": "https://parvogel.kr/?livecheck=20261222"
         },
         {
-          "totalTime": 168,
-          "activeTime": 168,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFIdN8xvZA2duBtH9bBRE0L6OCxgUhzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAaf4yqqiVD1jLdXRq0Q76tfklOHE4FQvkc7jg2lVwuODlLfEbPEb_vnSMknv9w_aem_xuBWmyhplD5kAyIxVmdz-g"
+          "totalTime": 547,
+          "activeTime": 547,
+          "Url": "https://parvogel.kr/blog/puppy-parvo-recovery-case/"
         },
         {
           "totalTime": 2,
