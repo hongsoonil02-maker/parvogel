@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>파보겔 펫케어 VIP 앱 — AI 급여 가이드 · 10칸 스탬프 | (주)한국아그로</title>
+  <meta name="description" content="강아지·고양이·반려조 보호자를 위한 파보겔 공식 VIP 멤버십 앱. 체중별 AI 급여량 가이드, 10칸 스탬프 재구매 할인 쿠폰, 펫TV 쇼츠 포인트 리워드. Android 정식 출시 · 아이폰·PC 웹앱 즉시 이용." />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://parvogel.kr/app/" />
+  <link rel="icon" type="image/svg+xml" href="/images/vip-app-icon.svg" />
+  <link rel="alternate icon" href="/favicon.ico" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:url" content="https://parvogel.kr/app/" />
+  <meta property="og:title" content="파보겔 펫케어 VIP 앱 — AI 급여 가이드 · 10칸 스탬프" />
+  <meta property="og:description" content="우리 아이 체중별 1초 펌프 권장 급여량 확인과 10칸 VIP 스탬프 재구매 쿠폰까지 한곳에서! 안드로이드는 Google Play, 아이폰·PC는 설치 없이 웹앱으로 바로 이용하세요." />
+  <meta property="og:image" content="https://parvogel.kr/og-image.png" />
+  <meta property="og:site_name" content="파보겔 (ParvoGel)" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="파보겔 펫케어 VIP 앱 — AI 급여 가이드 · 10칸 스탬프" />
+  <meta name="twitter:description" content="강아지·고양이·반려조 보호자 전용 공식 VIP 앱. Google Play 정식 앱 & 아이폰·PC 웹앱." />
+  <meta name="twitter:image" content="https://parvogel.kr/og-image.png" />
+  <style>
+    :root {
+      --teal: #0f766e;
+      --teal-dark: #115e59;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --ink: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: linear-gradient(180deg, #f0fdfa 0%, var(--bg) 42%, #ffffff 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      line-height: 1.5;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: 28px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 20px 50px rgba(15, 118, 110, 0.10);
+      text-align: center;
+    }
+    .icon {
+      width: 76px;
+      height: 76px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.16);
+      margin: 0 auto 14px;
+      display: block;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+    .lead {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 20px;
+      word-break: keep-all;
+    }
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 800;
+      transition: transform 0.12s ease, background-color 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn-primary {
+      background: var(--teal);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.25);
+    }
+    .btn-primary:hover { background: var(--teal-dark); }
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--teal-dark);
+      border: 1.5px solid #cbd5e1;
+    }
+    .btn-secondary:hover { background: var(--teal-soft); border-color: var(--teal); }
+    .badge-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .badge-link img { height: 50px; width: auto; display: block; }
+    .device-note {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+      border-radius: 10px;
+      padding: 7px 10px;
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+    .features {
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .feat {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 13px;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+    .feat strong { display: block; color: var(--ink); font-size: 13px; margin-bottom: 1px; }
+    .feat-icon { font-size: 16px; line-height: 1.3; flex-shrink: 0; }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .links a { color: var(--muted); text-decoration: none; }
+    .links a:hover { color: var(--teal); text-decoration: underline; }
+    .footer {
+      font-size: 11px;
+      color: var(--subtle);
+      line-height: 1.55;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 12px;
+      word-break: keep-all;
+    }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img src="/images/vip-app-icon.svg" alt="파보겔 펫케어 VIP 앱 아이콘" class="icon" width="76" height="76" />
+    <span class="eyebrow">파보겔 공식 멤버십 앱</span>
+    <h1>파보겔 펫케어 VIP</h1>
+    <p class="lead">
+      우리 아이 체중별 <strong>1초 펌프 권장 급여량</strong> 확인부터<br />
+      <strong>10칸 스탬프 · 재구매 할인 쿠폰</strong>까지 한곳에서 이용하세요.
+    </p>
+
+    <div id="device-note" class="device-note">
+      안드로이드는 Google Play 앱, 아이폰·PC는 웹앱으로 바로 이용할 수 있습니다.
+    </div>
+
+    <div id="cta-stack" class="cta-stack">
+      <a
+        id="btn-play"
+        href="https://play.google.com/store/apps/details?id=kr.parvogel.vip&amp;hl=ko"
+        class="btn btn-primary"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Google Play에서 앱 설치 (Android)
+      </a>
+      <a
+        id="btn-web"
+        href="https://parvogel-petcare-vip.web.app"
+        class="btn btn-secondary"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        설치 없이 웹앱 바로 열기 (아이폰 · PC)
+      </a>
+    </div>
+
+    <div class="features" aria-label="주요 기능">
+      <div class="feat">
+        <span class="feat-icon" aria-hidden="true">🧮</span>
+        <div><strong>AI 맞춤 급여량 가이드</strong>강아지·고양이·반려조 체중과 연령에 맞는 1초 펌프 권장 급여량을 바로 안내합니다.</div>
+      </div>
+      <div class="feat">
+        <span class="feat-icon" aria-hidden="true">🎟️</span>
+        <div><strong>10칸 VIP 스탬프 · 재구매 쿠폰</strong>매일 급여 체크와 공식 판매처 구매 인증으로 스탬프를 모아 할인 쿠폰으로 교환합니다.</div>
+      </div>
+      <div class="feat">
+        <span class="feat-icon" aria-hidden="true">📺</span>
+        <div><strong>펫TV 쇼츠 · 펫포인트 리워드</strong>공식 케어 쇼츠를 시청·공유하면 펫포인트가 적립되고 스탬프로 전환할 수 있습니다.</div>
+      </div>
+    </div>
+
+    <nav class="links" aria-label="공식 채널 바로가기">
+      <a href="https://parvogel.kr/">파보겔 공식몰 홈</a>
+      <a href="https://www.coupang.com/vp/products/9690739565?itemId=28983118193&amp;vendorItemId=95912261090" target="_blank" rel="noopener noreferrer">쿠팡 로켓배송</a>
+      <a href="https://store.kakao.com/agrowellness/products/800840808" target="_blank" rel="noopener noreferrer">카카오 톡스토어</a>
+      <a href="https://item.gmarket.co.kr/Item?goodscode=4876751217" target="_blank" rel="noopener noreferrer">G마켓 공식몰</a>
+    </nav>
+
+    <footer class="footer">
+      운영사: (주)한국아그로 · 대표전화: 02-6949-5708 · 공식: parvogel.kr<br />
+      파보겔은 동물용 정식등록 보조사료이며 질병 치료를 대체하지 않습니다. 혈변·구토·무기력 등 응급 증상 시 가까운 동물병원 진료를 우선 받으세요.
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var ua = navigator.userAgent || '';
+      var isAndroid = /Android/i.test(ua);
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var stack = document.getElementById('cta-stack');
+      var btnPlay = document.getElementById('btn-play');
+      var btnWeb = document.getElementById('btn-web');
+      var note = document.getElementById('device-note');
+
+      if (isIOS) {
+        btnWeb.className = 'btn btn-primary';
+        btnWeb.textContent = '아이폰 웹앱 바로 열기 (설치 불필요)';
+        btnPlay.className = 'btn btn-secondary';
+        btnPlay.textContent = 'Android용 Google Play 보기';
+        stack.insertBefore(btnWeb, btnPlay);
+        note.textContent = '아이폰에서는 별도 설치 없이 사파리 웹앱으로 모든 기능을 바로 이용할 수 있습니다.';
+      } else if (isAndroid) {
+        note.textContent = '안드로이드 기기가 감지되었습니다. 아래 버튼으로 Google Play 정식 앱을 설치하세요.';
+      } else {
+        btnWeb.className = 'btn btn-primary';
+        btnWeb.textContent = 'PC·모바일 웹앱 바로 열기';
+        btnPlay.className = 'btn btn-secondary';
+        stack.insertBefore(btnWeb, btnPlay);
+        note.textContent = 'PC에서는 웹앱으로 바로 이용하거나, 안드로이드 폰에서 Google Play로 설치할 수 있습니다.';
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -430,7 +430,18 @@ class ParvogelStaticPostFactory:
             else "사진 한 장에 핵심만 담았습니다."
         )
         tags = " ".join(self.pick_hashtags(plan))
-        blocks = [f"🐾 {headline}", sub, pain, angle, guide, CTA_LINE, "구매처 링크는 첫 댓글에 정리해 두었습니다.", SOCIAL_DISCLAIMER, tags]
+        blocks = [
+            f"🐾 {headline}",
+            sub,
+            pain,
+            angle,
+            guide,
+            CTA_LINE,
+            "체중별 1초 급여량 AI 가이드와 10칸 VIP 스탬프는 프로필의 '파보겔 VIP 앱'에서 확인하세요.",
+            "구매처 링크는 첫 댓글에 정리해 두었습니다.",
+            SOCIAL_DISCLAIMER,
+            tags,
+        ]
         caption = "\n\n".join(block for block in blocks if block.strip())
         return self._ensure_compliant(caption, context="caption")
 
@@ -442,6 +453,7 @@ class ParvogelStaticPostFactory:
                 "구매처와 급여 정보를 정리해 두었습니다.",
                 "",
                 *lines,
+                "📱 파보겔 VIP 앱 (AI 급여 가이드·10칸 스탬프): https://parvogel.kr/app/",
                 "",
                 self.disclaimer(),
                 "(아이 체온이 떨어지거나 기립이 어려우면 지체 없이 동물병원 응급 진료를 받으세요.)",

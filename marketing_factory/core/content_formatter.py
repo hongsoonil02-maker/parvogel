@@ -239,7 +239,7 @@ class ParvogelContentFormatter:
         
         return {
             "title": title,
-            "description": f"{n.get('subheadline', '')}\n체중별 급여량 확인 👉 https://parvogel.kr/app\n{SOCIAL_DISCLAIMER}".strip(),
+            "description": f"{n.get('subheadline', '')}\n체중별 급여량 확인 👉 https://parvogel.kr/app/\n{SOCIAL_DISCLAIMER}".strip(),
             "hashtags": base_tags.split(),
             "links": links
         }
@@ -593,6 +593,9 @@ Day 1: 혈변 빈도 감소 / Day 3: 사료 자발 섭취 / Day 7: 정상 변·�
 
 프로필 링크에서 실제 회복 기록 및 공식 안내를 확인하세요!
 👉 @parvogel.official | https://parvogel.kr
+
+우리 아이 체중별 1초 급여량 AI 가이드 · 10칸 VIP 스탬프는 '파보겔 VIP 앱'에서!
+📱 https://parvogel.kr/app/
 
 구매처 안내 (공식 온라인 쇼핑몰 입점):
 {self._store_names(links)}에서 '파보겔' 검색!
