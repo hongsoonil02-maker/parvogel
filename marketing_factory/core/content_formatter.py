@@ -644,7 +644,11 @@ Day 1: 혈변 빈도 감소 / Day 3: 사료 자발 섭취 / Day 7: 정상 변·�
 .
 {tags}
 """
-        return {"caption": caption.strip(), "links": links}
+        first_comment = (
+            "💬 카카오 채널 친구 추가하시면 급여량 가이드와 재구매 안내를 받아보실 수 있어요.\n"
+            "👉 https://pf.kakao.com/_rqxnJX"
+        )
+        return {"caption": caption.strip(), "first_comment": first_comment, "links": links}
 
     # 7. 링크드인 (수의학 임상 관찰 브리프 — 드래프트 보관 전용)
     def _format_linkedin(self, n: Dict[str, Any]) -> Dict[str, Any]:

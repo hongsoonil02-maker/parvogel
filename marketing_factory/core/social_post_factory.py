@@ -454,6 +454,7 @@ class ParvogelStaticPostFactory:
                 "",
                 *lines,
                 "📱 파보겔 VIP 앱 (AI 급여 가이드·10칸 스탬프): https://parvogel.kr/app/",
+                "💬 카카오 채널 친구 추가 (급여량 가이드·재구매 안내): https://pf.kakao.com/_rqxnJX",
                 "",
                 self.disclaimer(),
                 "(아이 체온이 떨어지거나 기립이 어려우면 지체 없이 동물병원 응급 진료를 받으세요.)",
