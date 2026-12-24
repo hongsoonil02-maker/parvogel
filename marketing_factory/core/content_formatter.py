@@ -69,6 +69,25 @@ class ParvogelContentFormatter:
         "toss": {"emoji": "🔵", "short": "토스쇼핑 공식", "long": "토스쇼핑 공식스토어"},
     }
 
+
+    # 정보성 콘텐츠 주제 (2026-12-24): 제품 홍보가 아닌 증상 대처 정보로 저장·공유를 유도한다.
+    # 효능 단정 없이 "확인할 것 / 병원 가야 하는 신호" 중심으로만 쓴다.
+    INFO_TOPICS = [
+        ("새끼 강아지가 설사할 때 집에서 먼저 확인할 것", "변 횟수·물 마시는 양·기력을 먼저 기록하세요. 혈변, 반복 구토, 축 늘어짐이 있으면 지체 없이 동물병원으로 가세요."),
+        ("강아지가 토할 때 병원 가야 하는 신호", "하루에 여러 번 토하거나, 물도 못 마시고, 배가 빵빵해지면 응급 신호일 수 있어요. 토한 횟수와 시간을 기록해 병원에 알려주세요."),
+        ("고양이 무른 변, 사료 때문인지 확인하는 법", "사료를 바꾼 시점과 변 상태를 함께 기록하세요. 식욕 저하·구토가 동반되면 병원 진료를 먼저 받으세요."),
+        ("밤에 갑자기 설사가 시작되면", "당황해서 사람 약을 먹이지 마세요. 보온하고, 물은 조금씩 자주, 변 사진과 횟수를 기록해 아침 진료나 야간 병원에 전달하세요."),
+        ("설사할 때 무작정 굶기면 안 되는 이유", "어린 강아지·소형견은 오래 굶으면 저혈당 위험이 커요. 금식 시간은 체중·월령에 따라 다르니 수의사 상담이 먼저예요."),
+        ("변 상태로 보는 우리 아이 컨디션", "변의 형태·색·냄새 변화를 날짜별로 기록하면 진료 때 큰 도움이 돼요. 갑작스러운 변화가 2일 이상 이어지면 검진을 권해요."),
+        ("펫 구급함에 넣어둘 것 체크리스트", "체온계, 전해질 음료, 평소 먹는 사료 소분, 다니는 병원 연락처를 한곳에 모아두세요. 새벽 응급 때 찾는 시간을 줄여줘요."),
+    ]
+    COMMENT_KEYWORD_LINE = "댓글에 '급여량'이라고 남겨주세요. 우리 아이 체중별 급여량은 프로필 링크의 파보겔 VIP 앱에서 바로 확인할 수 있어요."
+
+    def _info_topic_block(self) -> str:
+        now = self._now or datetime.now()
+        title, body = self.INFO_TOPICS[now.weekday() % len(self.INFO_TOPICS)]
+        return f"📌 오늘의 케어 정보: {title}\n{body}\n저장해 두면 새벽에 당황할 때 도움이 돼요."
+
     def __init__(self, now=None):
         self._now = now  # 테스트/시뮬레이션용 기준 시각 (None이면 현재 KST)
         self.config = self._load_json(os.path.join(CONFIG_DIR, "channels_config.json"))
@@ -239,7 +258,7 @@ class ParvogelContentFormatter:
         
         return {
             "title": title,
-            "description": f"{n.get('subheadline', '')}\n체중별 급여량 확인 👉 https://parvogel.kr/app/\n{SOCIAL_DISCLAIMER}".strip(),
+            "description": f"{n.get('subheadline', '')}\n댓글에 '급여량' 남겨주세요. 체중별 급여량은 앱에서 확인 👉 https://parvogel.kr/app/\n{SOCIAL_DISCLAIMER}".strip(),
             "hashtags": base_tags.split(),
             "links": links
         }
@@ -407,8 +426,9 @@ Day 1: 혈변 빈도 감소 / Day 3: 사료 자발 섭취 / Day 7: 정상 변·�
         geo_keyword = n.get("geo_keyword", "강아지 급성 설사 응급처치")
         geo_topic = n.get("geo_topic", "급성 설사 대처 및 파보겔을 활용한 장 점막 보호 관리")
         sub_keywords = n.get("sub_keywords", ["강아지 설사", "파보겔", "몬모릴로나이트"])
-        all_keywords = list(dict.fromkeys([geo_keyword] + sub_keywords + self.keywords.get("search_intent_groups", {}).get("emergency_care", [])[:3]))
-        keywords_str = ", ".join(all_keywords[:6])
+        symptom_keywords = ["강아지 설사", "강아지 구토", "고양이 설사", "고양이 구토", "새끼 강아지 설사"]
+        all_keywords = list(dict.fromkeys([geo_keyword] + symptom_keywords + sub_keywords + self.keywords.get("search_intent_groups", {}).get("emergency_care", [])[:3]))
+        keywords_str = ", ".join(all_keywords[:8])
 
         badge = n.get('badge', '임상 수의학 리포트')
         title = f"[{badge}] {geo_keyword}: {geo_topic}"
@@ -505,7 +525,19 @@ Day 1: 혈변 빈도 감소 / Day 3: 사료 자발 섭취 / Day 7: 정상 변·�
 
 ---
 
-## 5. 💡 핵심 3줄 요약 (네이버 AI 브리핑 스니펫)
+## 5. 증상별 대처 정보: 강아지 설사·강아지 구토·고양이 설사
+보호자분들이 가장 많이 검색하는 증상별로, 집에서 먼저 확인할 것과 병원 진료가 필요한 신호를 정리합니다.
+
+- **강아지 설사**: 변 횟수와 형태, 물 마시는 양, 기력을 기록하세요. 혈변·반복 구토·축 늘어짐이 있으면 지체 없이 동물병원 진료를 받으세요.
+- **강아지 구토**: 토한 횟수와 시간, 마지막으로 먹은 것을 기록하세요. 물도 못 마시거나 배가 빵빵해지면 응급 신호일 수 있습니다.
+- **고양이 설사·고양이 구토**: 사료를 바꾼 시점과 함께 기록하세요. 식욕 저하가 동반되면 병원 검진을 먼저 권합니다.
+- **새끼 강아지 설사**: 어린 강아지는 탈수와 저혈당이 빨리 올 수 있어, 무작정 굶기지 말고 수의사 상담을 먼저 받으세요.
+
+사람 먹는 지사제·소화제를 임의로 먹이는 것은 위험할 수 있습니다. 증상이 이어지면 자가 판단보다 동물병원 진료가 우선입니다.
+
+---
+
+## 6. 💡 핵심 3줄 요약 (네이버 AI 브리핑 스니펫)
 > 1. {geo_keyword} 대처 시 무작정 굶기면 저혈당 쇼크 위험이 있으므로, 탈수 징후를 체크하고 장 점막을 보호하는 1차 응급 대처가 필수적입니다.
 > 2. 파보겔(ParvoGel)은 체내 흡수 0%의 초미세 나노 몬모릴로나이트 복합체로 장벽을 실크 코팅하고 유해 독소를 물리적으로 흡착 배출하는 우리 집 펫 구급함 1순위 응급 상비겔입니다.
 > 3. 출혈성 구토, 저체온, 기립 불능 등 3대 위험 신호가 동반될 경우 지체 없이 동물병원 응급 진료를 병행해야 합니다.
@@ -590,6 +622,10 @@ Day 1: 혈변 빈도 감소 / Day 3: 사료 자발 섭취 / Day 7: 정상 변·�
 {pain_point}
 
 ✨ {video_hl}
+
+{self._info_topic_block()}
+
+{self.COMMENT_KEYWORD_LINE}
 
 프로필 링크에서 실제 회복 기록 및 공식 안내를 확인하세요!
 👉 @parvogel.official | https://parvogel.kr

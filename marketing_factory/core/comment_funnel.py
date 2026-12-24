@@ -32,6 +32,21 @@ class CommentFunnelEngine:
     """댓글 감지 및 D2C 전환 자동화 퍼널 엔진"""
 
     TRIGGERS = {
+        "급여량": {
+            "target": "dosage_guide",
+            "lead_magnet_title": "체중별 급여량 AI 가이드 (파보겔 VIP 앱)",
+            "guide_url": "https://parvogel.kr/app/",
+            "gmarket_url": "https://item.gmarket.co.kr/Item?goodscode=4876751217&utm_source=comment_dm_dosage",
+            "coupang_url": "https://www.coupang.com/vp/products/9690739565?itemId=28983118193&vendorItemId=95912261090&utm_source=comment_dm_dosage",
+            "dm_template": (
+                "안녕하세요 보호자님! 🐾\n"
+                "우리 아이 체중별 급여량은 파보겔 VIP 앱에서 바로 확인할 수 있어요:\n"
+                "👉 {guide_url}\n\n"
+                "앱에서 아이 종류·체중·월령을 입력하면 급여량 가이드를 안내해 드립니다.\n"
+                "*증상이 심하거나 이어지면 동물병원 진료를 먼저 받으세요.*"
+            ),
+            "reply_template": "보호자님, 체중별 급여량 안내는 프로필 링크의 파보겔 VIP 앱에서 바로 확인하실 수 있어요 🐾"
+        },
         "파보": {
             "target": "dog_empathy",
             "lead_magnet_title": "파보겔 1초 골든타임 응급 대처 가이드북",

@@ -150,9 +150,40 @@ EXPERT_TEMPLATES = {
 👉 파보겔 공식 스토어: [스토어링크]
 (100ml 상비용 펌프 병으로 상온 18개월 보관 가능합니다)"""
         }
-    ]
-}
+    ],
+    "Type D": [
+        {
+            "hook_title": "새벽 2시에 강아지가 토하는 소리에 잠에서 깬 보호자님들, 그 마음 다들 아시죠?",
+            "main_post": """새벽 2시에 강아지가 토하는 소리에 잠에서 깬 보호자님들, 그 마음 다들 아시죠?
 
+불 켜고 아이 상태 확인하고, 물그릇 치우고, 검색창에 '강아지 구토'부터 치게 되는 그 밤이요.
+
+그럴 때 제일 먼저 하시는 게 뭐예요? 저는 토한 횟수랑 시간부터 메모해 두는 걸 권해요. 아침에 병원에 갈 때 그 기록이 제일 도움이 되거든요.
+
+여러분은 새벽 응급 때 어떤 걸 먼저 챙기세요? 댓글로 알려주세요.""",
+            "media_recommendation": "텍스트 온리 (공감형 질문 포스팅)",
+            "first_comment": """새벽에 당황하지 않으시라고, 증상별 대처 정보와 상비 안내는 프로필 링크에 정리해 뒀어요.
+
+👉 https://parvogel.kr/app/
+(혈변·반복 구토·축 늘어짐이 있으면 지체 없이 동물병원 진료를 받으세요)"""
+        },
+        {
+            "hook_title": "강아지 설사하면 무조건 굶기는 게 맞을까요?",
+            "main_post": """강아지 설사하면 무조건 굶기는 게 맞을까요?
+
+성견은 반나절 정도 쉬게 해줄 수 있지만, 어린 강아지나 소형견은 오래 굶으면 저혈당 위험이 커져요.
+
+그래서 '굶길지 말지'보다 '월령과 체중이 얼마인지'가 먼저예요.
+
+여러분 아이는 설사할 때 어떻게 대처하세요? 경험담 나눠주세요.""",
+            "media_recommendation": "텍스트 온리 (질문형 포스팅)",
+            "first_comment": """월령·체중별 대처 정보는 프로필 링크에서 확인하실 수 있어요.
+
+👉 https://parvogel.kr/app/
+(증상이 이어지면 자가 판단보다 동물병원 진료가 우선입니다)"""
+        }
+    ],
+}
 
 class ThreadsContentGenerator:
     """스레드 고수익·고도달 바이럴 콘텐츠 생성 엔진"""
@@ -166,7 +197,7 @@ class ThreadsContentGenerator:
         """지정된 타입(Type A, B, C) 또는 4:4:2 가중치로 단일 스레드 생성"""
         if not content_type:
             # 4:4:2 확률 선택
-            content_type = random.choices(["Type A", "Type B", "Type C"], weights=[4, 4, 2], k=1)[0]
+            content_type = random.choices(["Type A", "Type B", "Type C", "Type D"], weights=[3, 3, 2, 2], k=1)[0]
 
         now = datetime.datetime.now()
         content_id = f"thread_{now.strftime('%Y%m%d_%H%M%S')}"
