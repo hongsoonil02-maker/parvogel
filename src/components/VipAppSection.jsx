@@ -104,6 +104,12 @@ export default function VipAppSection() {
                             >
                                 {t('vipApp.webCta', '설치 없이 웹에서 바로 쓰기')}
                             </a>
+                            <a
+                                href="/app/"
+                                className="text-xs sm:text-[13px] font-semibold text-slate-600 underline underline-offset-2 hover:text-teal-900"
+                            >
+                                {t('vipApp.pageLink', '앱 소개 페이지 보기')}
+                            </a>
                             <p className="text-xs text-slate-700 text-center leading-relaxed break-keep">
                                 {t('vipApp.note', 'Android 정식 출시 · 아이폰·PC는 웹앱으로 이용할 수 있습니다')}
                             </p>
