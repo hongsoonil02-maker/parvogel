@@ -572,9 +572,18 @@ class ParvogelMarketingMaster:
         # 2. 전 채널 포맷팅 + 브랜드/정책 가드 검증
         print("\n[STEP 2/5] Formatting content & verifying Brand/Policy Guard...")
         formatted_channels = self.formatter.format_all_channels(narrative)
-        for ch_name, ch_payload in formatted_channels.items():
-            assert_payload_safe(ch_payload, context=f"channel:{ch_name}")
-        print(f"✓ Brand/Policy Guard PASSED across {len(formatted_channels)} channels")
+        # 한 채널의 가드 위반이 전체 파이프라인을 중단시키지 않게 해당 채널만 제외한다.
+        # (2026-12-24: 스레드 템플릿의 금지 표현 하나로 전 채널 발행이 멈춘 사고 재발 방지)
+        blocked_channels = {}
+        for ch_name, ch_payload in list(formatted_channels.items()):
+            try:
+                assert_payload_safe(ch_payload, context=f"channel:{ch_name}")
+            except Exception as guard_exc:
+                print(f"⛔ [GUARD] {ch_name} blocked at formatting stage: {guard_exc}")
+                blocked_channels[ch_name] = f"BLOCKED_COMPLIANCE ({guard_exc})"
+                del formatted_channels[ch_name]
+        print(f"✓ Brand/Policy Guard PASSED across {len(formatted_channels)} channels"
+              + (f" (blocked: {', '.join(blocked_channels)})" if blocked_channels else ""))
 
         # 3. 요일별·주차별 맞춤형 비중복 숏폼 렌더링
         print("\n[STEP 3/5] Rendering day-specific non-duplicate 9:16 Shorts...")
@@ -742,7 +751,7 @@ class ParvogelMarketingMaster:
 
         # 4. 멀티스레드 병렬 배포 및 아카이브 저장
         print("\n[STEP 4/5] Publishing and archiving content...")
-        results: Dict[str, str] = {}
+        results: Dict[str, str] = dict(blocked_channels)
         live_urls: Dict[str, Any] = {}
 
         ledger = self._load_ledger()
@@ -763,7 +772,9 @@ class ParvogelMarketingMaster:
                 publish_mode = ch_cfg.get("publish_mode", "auto")
                 vid = _select_video(adapter.name)
                 cfg_ok = adapter.validate_config()
-                if not enabled or publish_mode == "off":
+                if adapter.name in blocked_channels:
+                    continue  # 포맷 단계 가드 차단 상태 유지
+                elif not enabled or publish_mode == "off":
                     results[adapter.name] = "DISABLED"
                 elif active_day not in ch_cfg.get("publish_days", [active_day]):
                     results[adapter.name] = "SKIPPED_SCHEDULE"
@@ -787,6 +798,8 @@ class ParvogelMarketingMaster:
                     enabled = ch_cfg.get("enabled", True)
                     publish_mode = ch_cfg.get("publish_mode", "auto")
 
+                    if adapter.name in blocked_channels:
+                        continue  # 포맷 단계 가드 차단 상태 유지
                     if not enabled or publish_mode == "off":
                         results[adapter.name] = "DISABLED"
                         continue
