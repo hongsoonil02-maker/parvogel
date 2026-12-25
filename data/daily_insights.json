@@ -1,36 +1,36 @@
 {
-  "updated_at_utc": "2026-12-24T22:41:20.760871+00:00",
+  "updated_at_utc": "2026-12-25T22:41:07.465400+00:00",
   "ga4": {
     "traffic": [
       {
-        "source_medium": "kakao / cpc",
-        "utm_content": "bizboard_B_symptom",
-        "sessions": 40,
-        "avg_duration_sec": 52.8
-      },
-      {
         "source_medium": "(direct) / (none)",
         "utm_content": "(not set)",
-        "sessions": 38,
-        "avg_duration_sec": 146.3
+        "sessions": 42,
+        "avg_duration_sec": 132.6
+      },
+      {
+        "source_medium": "kakao / cpc",
+        "utm_content": "bizboard_B_symptom",
+        "sessions": 21,
+        "avg_duration_sec": 20.2
       },
       {
         "source_medium": "kakao / cpc",
         "utm_content": "bizboard_A_price",
-        "sessions": 35,
-        "avg_duration_sec": 769.2
+        "sessions": 15,
+        "avg_duration_sec": 8.3
       },
       {
-        "source_medium": "(direct) / (none)",
-        "utm_content": "",
+        "source_medium": "ig / social",
+        "utm_content": "link_in_bio",
         "sessions": 5,
-        "avg_duration_sec": 4.3
+        "avg_duration_sec": 41.1
       },
       {
         "source_medium": "m.facebook.com / referral",
-        "utm_content": "",
+        "utm_content": "(not set)",
         "sessions": 4,
-        "avg_duration_sec": 9.5
+        "avg_duration_sec": 13.3
       },
       {
         "source_medium": "facebook_page / auto_factory",
@@ -51,10 +51,10 @@
         "avg_duration_sec": 1539.6
       },
       {
-        "source_medium": "(not set)",
+        "source_medium": "(direct) / (none)",
         "utm_content": "",
         "sessions": 1,
-        "avg_duration_sec": 0.0
+        "avg_duration_sec": 4.7
       },
       {
         "source_medium": "bing / organic",
@@ -64,15 +64,9 @@
       },
       {
         "source_medium": "facebook.com / referral",
-        "utm_content": "",
+        "utm_content": "(not set)",
         "sessions": 1,
         "avg_duration_sec": 56.6
-      },
-      {
-        "source_medium": "ig / social",
-        "utm_content": "link_in_bio",
-        "sessions": 1,
-        "avg_duration_sec": 4.8
       },
       {
         "source_medium": "kakao / display",
@@ -113,14 +107,6 @@
       {
         "event_name": "select_item",
         "source_medium": "kakao / cpc",
-        "utm_content": "bizboard_A_price",
-        "item_id": "parvogel-100ml",
-        "item_name": "파보겔 (gmarket)",
-        "outbound_clicks": 2
-      },
-      {
-        "event_name": "select_item",
-        "source_medium": "kakao / cpc",
         "utm_content": "bizboard_B_symptom",
         "item_id": "parvogel-100ml",
         "item_name": "파보겔 (coupang)",
@@ -145,7 +131,7 @@
       {
         "event_name": "select_item",
         "source_medium": "m.facebook.com / referral",
-        "utm_content": "",
+        "utm_content": "(not set)",
         "item_id": "parvogel-100ml",
         "item_name": "파보겔 (11st)",
         "outbound_clicks": 1
@@ -153,7 +139,7 @@
       {
         "event_name": "select_item",
         "source_medium": "m.facebook.com / referral",
-        "utm_content": "",
+        "utm_content": "(not set)",
         "item_id": "parvogel-100ml",
         "item_name": "파보겔 (gmarket)",
         "outbound_clicks": 1
@@ -161,7 +147,7 @@
       {
         "event_name": "select_item",
         "source_medium": "m.facebook.com / referral",
-        "utm_content": "",
+        "utm_content": "(not set)",
         "item_id": "parvogel-100ml",
         "item_name": "파보겔 (kakao_store)",
         "outbound_clicks": 1
@@ -185,7 +171,7 @@
       {
         "event_name": "outbound_market_click",
         "source_medium": "m.facebook.com / referral",
-        "utm_content": "",
+        "utm_content": "(not set)",
         "item_id": "(not set)",
         "item_name": "(not set)",
         "outbound_clicks": 3
@@ -205,11 +191,11 @@
       "metricName": "DeadClickCount",
       "information": [
         {
-          "sessionsCount": 16,
-          "sessionsWithMetricPercentage": 12.5,
-          "sessionsWithoutMetricPercentage": 87.5,
-          "pagesViews": 2,
-          "subTotal": 5,
+          "sessionsCount": 3,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
           "Url": "https://parvogel.kr/"
         },
         {
@@ -218,7 +204,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=RrZwPsa8VqX1pQm9dnEBbUTWhYvKJVTGvK-JAqdpvaW7jExf6yWte4QsOB62k7yz"
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAadqqcmCUmIqvHxE0dlx0ned1Q-ynAoGq7CQ8bfJaCsVO_oZndXMwR2X6BeCGw_aem_mUUoQ8wLOYSIkSN8Va2row"
         },
         {
           "sessionsCount": 1,
@@ -226,7 +212,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?livecheck=20261222"
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMebmpoO5bCuQRQ-x1nmDzhQLQaK9zcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadb9E1ENthMJ7Fjz2DX4hdsgqOP8hWzrGbY6_6AWqYlmfL4vLrbCoLqALhAMw_aem_LPccA2CKgR_5el3mfanLvQ"
         },
         {
           "sessionsCount": 1,
@@ -242,15 +228,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=EVBxwP2MowToswkI9Bj1QZ1NttuXvHs9hFJF7vIAAPzkygjktbFKbtt9caAP5rOB"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/blog/bird-diarrhea-emergency-care/"
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMrkt46vkBsFT7EpjBo5sc54y39YFzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadzIQKXvK6JTYX97F84SOMXY1P0bctL44_qpvcrsgHHnyEq1Wp_m823IsP19g_aem__qDtYUcWKe6AKbsOKh-1vQ"
         }
       ]
     },
@@ -258,7 +236,7 @@
       "metricName": "ExcessiveScroll",
       "information": [
         {
-          "sessionsCount": 16,
+          "sessionsCount": 3,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -271,7 +249,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=RrZwPsa8VqX1pQm9dnEBbUTWhYvKJVTGvK-JAqdpvaW7jExf6yWte4QsOB62k7yz"
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAadqqcmCUmIqvHxE0dlx0ned1Q-ynAoGq7CQ8bfJaCsVO_oZndXMwR2X6BeCGw_aem_mUUoQ8wLOYSIkSN8Va2row"
         },
         {
           "sessionsCount": 1,
@@ -279,7 +257,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?livecheck=20261222"
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMebmpoO5bCuQRQ-x1nmDzhQLQaK9zcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadb9E1ENthMJ7Fjz2DX4hdsgqOP8hWzrGbY6_6AWqYlmfL4vLrbCoLqALhAMw_aem_LPccA2CKgR_5el3mfanLvQ"
         },
         {
           "sessionsCount": 1,
@@ -295,15 +273,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=EVBxwP2MowToswkI9Bj1QZ1NttuXvHs9hFJF7vIAAPzkygjktbFKbtt9caAP5rOB"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/blog/bird-diarrhea-emergency-care/"
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMrkt46vkBsFT7EpjBo5sc54y39YFzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadzIQKXvK6JTYX97F84SOMXY1P0bctL44_qpvcrsgHHnyEq1Wp_m823IsP19g_aem__qDtYUcWKe6AKbsOKh-1vQ"
         }
       ]
     },
@@ -311,7 +281,7 @@
       "metricName": "RageClickCount",
       "information": [
         {
-          "sessionsCount": 16,
+          "sessionsCount": 3,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -324,7 +294,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=RrZwPsa8VqX1pQm9dnEBbUTWhYvKJVTGvK-JAqdpvaW7jExf6yWte4QsOB62k7yz"
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAadqqcmCUmIqvHxE0dlx0ned1Q-ynAoGq7CQ8bfJaCsVO_oZndXMwR2X6BeCGw_aem_mUUoQ8wLOYSIkSN8Va2row"
         },
         {
           "sessionsCount": 1,
@@ -332,7 +302,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?livecheck=20261222"
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMebmpoO5bCuQRQ-x1nmDzhQLQaK9zcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadb9E1ENthMJ7Fjz2DX4hdsgqOP8hWzrGbY6_6AWqYlmfL4vLrbCoLqALhAMw_aem_LPccA2CKgR_5el3mfanLvQ"
         },
         {
           "sessionsCount": 1,
@@ -348,15 +318,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=EVBxwP2MowToswkI9Bj1QZ1NttuXvHs9hFJF7vIAAPzkygjktbFKbtt9caAP5rOB"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/blog/bird-diarrhea-emergency-care/"
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMrkt46vkBsFT7EpjBo5sc54y39YFzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadzIQKXvK6JTYX97F84SOMXY1P0bctL44_qpvcrsgHHnyEq1Wp_m823IsP19g_aem__qDtYUcWKe6AKbsOKh-1vQ"
         }
       ]
     },
@@ -364,7 +326,7 @@
       "metricName": "QuickbackClick",
       "information": [
         {
-          "sessionsCount": 16,
+          "sessionsCount": 3,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -377,7 +339,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=RrZwPsa8VqX1pQm9dnEBbUTWhYvKJVTGvK-JAqdpvaW7jExf6yWte4QsOB62k7yz"
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAadqqcmCUmIqvHxE0dlx0ned1Q-ynAoGq7CQ8bfJaCsVO_oZndXMwR2X6BeCGw_aem_mUUoQ8wLOYSIkSN8Va2row"
         },
         {
           "sessionsCount": 1,
@@ -385,7 +347,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?livecheck=20261222"
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMebmpoO5bCuQRQ-x1nmDzhQLQaK9zcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadb9E1ENthMJ7Fjz2DX4hdsgqOP8hWzrGbY6_6AWqYlmfL4vLrbCoLqALhAMw_aem_LPccA2CKgR_5el3mfanLvQ"
         },
         {
           "sessionsCount": 1,
@@ -401,15 +363,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=EVBxwP2MowToswkI9Bj1QZ1NttuXvHs9hFJF7vIAAPzkygjktbFKbtt9caAP5rOB"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/blog/bird-diarrhea-emergency-care/"
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMrkt46vkBsFT7EpjBo5sc54y39YFzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadzIQKXvK6JTYX97F84SOMXY1P0bctL44_qpvcrsgHHnyEq1Wp_m823IsP19g_aem__qDtYUcWKe6AKbsOKh-1vQ"
         }
       ]
     },
@@ -417,7 +371,7 @@
       "metricName": "ScriptErrorCount",
       "information": [
         {
-          "sessionsCount": 16,
+          "sessionsCount": 3,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -430,7 +384,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=RrZwPsa8VqX1pQm9dnEBbUTWhYvKJVTGvK-JAqdpvaW7jExf6yWte4QsOB62k7yz"
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAadqqcmCUmIqvHxE0dlx0ned1Q-ynAoGq7CQ8bfJaCsVO_oZndXMwR2X6BeCGw_aem_mUUoQ8wLOYSIkSN8Va2row"
         },
         {
           "sessionsCount": 1,
@@ -438,7 +392,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?livecheck=20261222"
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMebmpoO5bCuQRQ-x1nmDzhQLQaK9zcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadb9E1ENthMJ7Fjz2DX4hdsgqOP8hWzrGbY6_6AWqYlmfL4vLrbCoLqALhAMw_aem_LPccA2CKgR_5el3mfanLvQ"
         },
         {
           "sessionsCount": 1,
@@ -454,15 +408,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=EVBxwP2MowToswkI9Bj1QZ1NttuXvHs9hFJF7vIAAPzkygjktbFKbtt9caAP5rOB"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/blog/bird-diarrhea-emergency-care/"
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMrkt46vkBsFT7EpjBo5sc54y39YFzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadzIQKXvK6JTYX97F84SOMXY1P0bctL44_qpvcrsgHHnyEq1Wp_m823IsP19g_aem__qDtYUcWKe6AKbsOKh-1vQ"
         }
       ]
     },
@@ -470,7 +416,7 @@
       "metricName": "ErrorClickCount",
       "information": [
         {
-          "sessionsCount": 16,
+          "sessionsCount": 3,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -483,7 +429,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=RrZwPsa8VqX1pQm9dnEBbUTWhYvKJVTGvK-JAqdpvaW7jExf6yWte4QsOB62k7yz"
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAadqqcmCUmIqvHxE0dlx0ned1Q-ynAoGq7CQ8bfJaCsVO_oZndXMwR2X6BeCGw_aem_mUUoQ8wLOYSIkSN8Va2row"
         },
         {
           "sessionsCount": 1,
@@ -491,7 +437,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?livecheck=20261222"
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMebmpoO5bCuQRQ-x1nmDzhQLQaK9zcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadb9E1ENthMJ7Fjz2DX4hdsgqOP8hWzrGbY6_6AWqYlmfL4vLrbCoLqALhAMw_aem_LPccA2CKgR_5el3mfanLvQ"
         },
         {
           "sessionsCount": 1,
@@ -507,15 +453,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=EVBxwP2MowToswkI9Bj1QZ1NttuXvHs9hFJF7vIAAPzkygjktbFKbtt9caAP5rOB"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/blog/bird-diarrhea-emergency-care/"
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMrkt46vkBsFT7EpjBo5sc54y39YFzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadzIQKXvK6JTYX97F84SOMXY1P0bctL44_qpvcrsgHHnyEq1Wp_m823IsP19g_aem__qDtYUcWKe6AKbsOKh-1vQ"
         }
       ]
     },
@@ -523,28 +461,24 @@
       "metricName": "ScrollDepth",
       "information": [
         {
-          "averageScrollDepth": 27.05,
+          "averageScrollDepth": 5.67,
           "Url": "https://parvogel.kr/"
         },
         {
-          "averageScrollDepth": 2,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=RrZwPsa8VqX1pQm9dnEBbUTWhYvKJVTGvK-JAqdpvaW7jExf6yWte4QsOB62k7yz"
+          "averageScrollDepth": 44,
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAadqqcmCUmIqvHxE0dlx0ned1Q-ynAoGq7CQ8bfJaCsVO_oZndXMwR2X6BeCGw_aem_mUUoQ8wLOYSIkSN8Va2row"
         },
         {
-          "averageScrollDepth": 15,
-          "Url": "https://parvogel.kr/?livecheck=20261222"
+          "averageScrollDepth": 49,
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMebmpoO5bCuQRQ-x1nmDzhQLQaK9zcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadb9E1ENthMJ7Fjz2DX4hdsgqOP8hWzrGbY6_6AWqYlmfL4vLrbCoLqALhAMw_aem_LPccA2CKgR_5el3mfanLvQ"
         },
         {
           "averageScrollDepth": 13,
           "Url": "https://parvogel.kr/blog/puppy-parvo-recovery-case/"
         },
         {
-          "averageScrollDepth": 2,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=EVBxwP2MowToswkI9Bj1QZ1NttuXvHs9hFJF7vIAAPzkygjktbFKbtt9caAP5rOB"
-        },
-        {
-          "averageScrollDepth": 97,
-          "Url": "https://parvogel.kr/blog/bird-diarrhea-emergency-care/"
+          "averageScrollDepth": 38,
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMrkt46vkBsFT7EpjBo5sc54y39YFzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadzIQKXvK6JTYX97F84SOMXY1P0bctL44_qpvcrsgHHnyEq1Wp_m823IsP19g_aem__qDtYUcWKe6AKbsOKh-1vQ"
         }
       ]
     },
@@ -552,10 +486,10 @@
       "metricName": "Traffic",
       "information": [
         {
-          "totalSessionCount": 16,
-          "totalBotSessionCount": 25,
-          "distinctUserCount": 13,
-          "pagesPerSessionPercentage": 1.25,
+          "totalSessionCount": 3,
+          "totalBotSessionCount": 5,
+          "distinctUserCount": 3,
+          "pagesPerSessionPercentage": 1,
           "Url": "https://parvogel.kr/"
         },
         {
@@ -563,46 +497,25 @@
           "totalBotSessionCount": 1,
           "distinctUserCount": 0,
           "pagesPerSessionPercentage": null,
-          "Url": "https://parvogel.kr/blog/"
+          "Url": "https://parvogel.kr/?utm_source=youtube_shorts&utm_medium=auto_factory&utm_campaign=parvogel_b2c_shorts&utm_content=pump_zero_stress_2040"
         },
         {
           "totalSessionCount": 1,
           "totalBotSessionCount": 0,
           "distinctUserCount": 1,
           "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=RrZwPsa8VqX1pQm9dnEBbUTWhYvKJVTGvK-JAqdpvaW7jExf6yWte4QsOB62k7yz"
-        },
-        {
-          "totalSessionCount": 0,
-          "totalBotSessionCount": 1,
-          "distinctUserCount": 0,
-          "pagesPerSessionPercentage": null,
-          "Url": "https://parvogel.kr/blog/puppy-acute-diarrhea-golden-time/"
-        },
-        {
-          "totalSessionCount": 0,
-          "totalBotSessionCount": 1,
-          "distinctUserCount": 0,
-          "pagesPerSessionPercentage": null,
-          "Url": "https://parvogel.kr/blog/parrot-ggomi-recovery/"
-        },
-        {
-          "totalSessionCount": 0,
-          "totalBotSessionCount": 1,
-          "distinctUserCount": 0,
-          "pagesPerSessionPercentage": null,
-          "Url": "https://parvogel.kr/blog/nanomontmorillonite/"
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAadqqcmCUmIqvHxE0dlx0ned1Q-ynAoGq7CQ8bfJaCsVO_oZndXMwR2X6BeCGw_aem_mUUoQ8wLOYSIkSN8Va2row"
         },
         {
           "totalSessionCount": 1,
           "totalBotSessionCount": 0,
           "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 3,
-          "Url": "https://parvogel.kr/?livecheck=20261222"
+          "pagesPerSessionPercentage": 2,
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMebmpoO5bCuQRQ-x1nmDzhQLQaK9zcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadb9E1ENthMJ7Fjz2DX4hdsgqOP8hWzrGbY6_6AWqYlmfL4vLrbCoLqALhAMw_aem_LPccA2CKgR_5el3mfanLvQ"
         },
         {
           "totalSessionCount": 1,
-          "totalBotSessionCount": 1,
+          "totalBotSessionCount": 0,
           "distinctUserCount": 1,
           "pagesPerSessionPercentage": 1,
           "Url": "https://parvogel.kr/blog/puppy-parvo-recovery-case/"
@@ -619,21 +532,7 @@
           "totalBotSessionCount": 0,
           "distinctUserCount": 1,
           "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=EVBxwP2MowToswkI9Bj1QZ1NttuXvHs9hFJF7vIAAPzkygjktbFKbtt9caAP5rOB"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 1,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/blog/bird-diarrhea-emergency-care/"
-        },
-        {
-          "totalSessionCount": 0,
-          "totalBotSessionCount": 1,
-          "distinctUserCount": 0,
-          "pagesPerSessionPercentage": null,
-          "Url": "https://parvogel.kr/blog/ingredients-lineup/"
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMrkt46vkBsFT7EpjBo5sc54y39YFzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadzIQKXvK6JTYX97F84SOMXY1P0bctL44_qpvcrsgHHnyEq1Wp_m823IsP19g_aem__qDtYUcWKe6AKbsOKh-1vQ"
         },
         {
           "totalSessionCount": 0,
@@ -648,13 +547,6 @@
           "distinctUserCount": 0,
           "pagesPerSessionPercentage": null,
           "Url": "https://parvogel.kr/?fbclid=IwZXh0bgNhZW0CMTEAcGRvZgRzcnRjBmFwcF9pZAwyNTYyODEwNDA1NTgAAR_d5DthVmOaxwc5df8iRXf6nLRfaeYkLmGkNJI1Sl0eE24pMP5VCEsKepfktA_aem_fe7nJ7cztWf_9gLOWgppMQ"
-        },
-        {
-          "totalSessionCount": 0,
-          "totalBotSessionCount": 1,
-          "distinctUserCount": 0,
-          "pagesPerSessionPercentage": null,
-          "Url": "https://parvogel.kr/blog/dog-diarrhea-medicine-guide/"
         }
       ]
     },
@@ -662,19 +554,19 @@
       "metricName": "EngagementTime",
       "information": [
         {
-          "totalTime": 164,
-          "activeTime": 71,
+          "totalTime": 3,
+          "activeTime": 3,
           "Url": "https://parvogel.kr/"
         },
         {
-          "totalTime": 0,
-          "activeTime": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=RrZwPsa8VqX1pQm9dnEBbUTWhYvKJVTGvK-JAqdpvaW7jExf6yWte4QsOB62k7yz"
+          "totalTime": 136,
+          "activeTime": 87,
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAadqqcmCUmIqvHxE0dlx0ned1Q-ynAoGq7CQ8bfJaCsVO_oZndXMwR2X6BeCGw_aem_mUUoQ8wLOYSIkSN8Va2row"
         },
         {
-          "totalTime": 38,
-          "activeTime": 38,
-          "Url": "https://parvogel.kr/?livecheck=20261222"
+          "totalTime": 934,
+          "activeTime": 172,
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMebmpoO5bCuQRQ-x1nmDzhQLQaK9zcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadb9E1ENthMJ7Fjz2DX4hdsgqOP8hWzrGbY6_6AWqYlmfL4vLrbCoLqALhAMw_aem_LPccA2CKgR_5el3mfanLvQ"
         },
         {
           "totalTime": 547,
@@ -682,14 +574,9 @@
           "Url": "https://parvogel.kr/blog/puppy-parvo-recovery-case/"
         },
         {
-          "totalTime": 2,
-          "activeTime": 0,
-          "Url": "https://parvogel.kr/?utm_source=kakao&utm_medium=cpc&utm_content=bizboard_B_symptom&kclid=EVBxwP2MowToswkI9Bj1QZ1NttuXvHs9hFJF7vIAAPzkygjktbFKbtt9caAP5rOB"
-        },
-        {
-          "totalTime": 33,
-          "activeTime": 33,
-          "Url": "https://parvogel.kr/blog/bird-diarrhea-emergency-care/"
+          "totalTime": 221,
+          "activeTime": 205,
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMrkt46vkBsFT7EpjBo5sc54y39YFzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadzIQKXvK6JTYX97F84SOMXY1P0bctL44_qpvcrsgHHnyEq1Wp_m823IsP19g_aem__qDtYUcWKe6AKbsOKh-1vQ"
         }
       ]
     }
