@@ -453,7 +453,7 @@ body {
   background: rgba(255, 255, 255, 0.93);
   border: 0.25mm solid var(--c-lime-border);
   border-radius: 1.5mm;
-  padding: 0.92mm 1.40mm;
+  padding: 0.92mm 0.400mm 0.92mm 2.400mm;
   display: flex;
   flex-direction: column;
   gap: 0.50mm;
@@ -534,7 +534,8 @@ body {
 .bk-rows {
   display: flex;
   flex-direction: column;
-  gap: 0.28mm;
+  gap: 0;
+  flex: none;
 }
 .bk-r {
   display: grid;
@@ -542,11 +543,12 @@ body {
   gap: 0.55mm;
   align-items: stretch;
   border-bottom: 0.14mm solid #e2e8f0;
-  padding-bottom: 0.24mm;
+  padding: 0.265mm 0 0.265mm 0;
+  flex: none;
 }
 .bk-r:last-child {
   border-bottom: none;
-  padding-bottom: 0;
+  padding: 0.265mm 0 0.265mm 0;
 }
 .bk-k {
   background: var(--c-navy);
@@ -728,6 +730,61 @@ body {
   line-height: 1.14;
 }
 
+
+/* === 5군데 여백·정렬 + 푸터 배지 + 사양표 라벨·값 정렬 미세 보정 (2400dpi PDF 실측, PR #37 후속) === */
+/* transform 기반 미세 이동(레이아웃·박스 크기 불변) */
+.pv-volume-t { font-style: normal; display: block; }
+.bk-dose-in, .bk-warn-in { display: block; }
+/* (2) 100 mL 배지 글자 상·하 정중앙 */
+#slotTop .pv-volume-t { transform: translateY(-0.134mm); }
+#slotBottom .pv-volume-t { transform: translateY(-0.002mm); }
+/* (3) 용법 및 용량 박스 내부 텍스트 블록 상·하 정중앙 */
+#slotTop .bk-dose-in { transform: translateY(-0.062mm); }
+#slotBottom .bk-dose-in { transform: translateY(-0.060mm); }
+/* (4) 주의사항 박스 내부 텍스트 블록 상·하 정중앙 */
+#slotTop .bk-warn-in { transform: translateY(0.157mm); }
+#slotBottom .bk-warn-in { transform: translateY(0.157mm); }
+/* (5) 메타 바 텍스트·재활용 삼각형·OTHER 상·하 정중앙 */
+.bk-meta-bar > span:not(.bk-recycle) { transform: translateY(-0.219mm); }
+.bk-meta-bar .bk-recycle svg { transform: translateY(0.072mm); }
+.bk-meta-bar .bk-recycle b { transform: translateY(-0.224mm); }
+/* (6) 공식판매원·제조원 배지 흰 글자 상·하·좌·우 정중앙 (상·하단 PDF 1px 반올림 차이 반영) */
+#slotTop .bkt-s { transform: translate(-0.027mm, 0.201mm); }
+#slotBottom .bkt-s { transform: translate(-0.027mm, -0.064mm); }
+#slotTop .bkt-m { transform: translate(0.106mm, -0.057mm); }
+#slotBottom .bkt-m { transform: translate(0.106mm, -0.068mm); }
+/* (7) 뒷면 사양표 네이비 라벨 6개 흰 글자 상·하·좌·우 정중앙 */
+.bk-k-t { font-style: normal; display: block; }
+#slotTop .bk-k1 { transform: translate(-0.067mm, 0.008mm); }
+#slotTop .bk-k2 { transform: translate(-0.120mm, 0.018mm); }
+#slotTop .bk-k3 { transform: translate(-0.124mm, 0.007mm); }
+#slotTop .bk-k4 { transform: translate(-0.104mm, 0.006mm); }
+#slotTop .bk-k5 { transform: translate(-0.145mm, 0.007mm); }
+#slotTop .bk-k6 { transform: translate(-0.111mm, 0.007mm); }
+#slotBottom .bk-k1 { transform: translate(-0.067mm, 0.145mm); }
+#slotBottom .bk-k2 { transform: translate(-0.120mm, 0.019mm); }
+#slotBottom .bk-k3 { transform: translate(-0.124mm, 0.009mm); }
+#slotBottom .bk-k4 { transform: translate(-0.104mm, 0.278mm); }
+#slotBottom .bk-k5 { transform: translate(-0.145mm, 0.139mm); }
+#slotBottom .bk-k6 { transform: translate(-0.111mm, -0.120mm); }
+/* (8) 뒷면 사양표 값(.bk-v) 수직 중심선 정렬 */
+.bk-v-t { font-style: normal; display: block; }
+#slotTop .bk-v1 { transform: translate(0.000mm, 0.301mm); }
+#slotTop .bk-v2 { transform: translate(0.000mm, 0.037mm); }
+#slotTop .bk-v3 { transform: translate(0.000mm, 0.186mm); }
+#slotTop .bk-v4 { transform: translate(0.000mm, 0.063mm); }
+#slotTop .bk-v5 { transform: translate(0.000mm, 0.159mm); }
+#slotTop .bk-v6 { transform: translate(0.000mm, 0.037mm); }
+#slotBottom .bk-v1 { transform: translate(0.000mm, 0.170mm); }
+#slotBottom .bk-v2 { transform: translate(0.000mm, 0.302mm); }
+#slotBottom .bk-v3 { transform: translate(0.000mm, 0.185mm); }
+#slotBottom .bk-v4 { transform: translate(0.000mm, 0.064mm); }
+#slotBottom .bk-v5 { transform: translate(0.000mm, 0.159mm); }
+#slotBottom .bk-v6 { transform: translate(0.000mm, 0.169mm); }
+/* (10) 사양표 1행: 헤더 구분선~1행 구분선 사이 정중앙 (상·하단 동일 여백) */
+#slotTop .bk-r:first-child { margin-top: -2.646mm; padding-top: 1.323mm; padding-bottom: 1.323mm; }
+#slotBottom .bk-r:first-child { margin-top: -2.645mm; padding-top: 1.323mm; padding-bottom: 1.323mm; }
+
 @page {
   size: A4 portrait;
   margin: 0;
@@ -829,7 +886,7 @@ body {
     </div>
   </div>
   <div class="pv-foot">
-    <span class="pv-volume">100 mL</span>
+    <span class="pv-volume"><i class="pv-volume-t">100 mL</i></span>
   </div>
 </section>
     <div class="glue glue-m"></div>
@@ -841,23 +898,27 @@ body {
     </div>
   </div>
   <div class="bk-rows">
-    <div class="bk-r"><span class="bk-k">종류 및 명칭</span><span class="bk-v">보조사료 / 미생물제 / 바실러스 서브틸리스</span></div>
-    <div class="bk-r"><span class="bk-k">형태 및 용도</span><span class="bk-v">액상 / 반려동물용</span></div>
-    <div class="bk-r"><span class="bk-k">등록성분량</span><span class="bk-v">바실러스 서브틸리스 1.0 × 10⁷ CFU/g 이상, 부형제: 정제수</span></div>
-    <div class="bk-r"><span class="bk-k">사용한 원료</span><span class="bk-v">바실러스 서브틸리스, 비타민 A, 아세트산나트륨, 프로피온산나트륨, 포도당, 몬모릴로나이트, 정제수</span></div>
-    <div class="bk-r"><span class="bk-k">대상</span><span class="bk-v">모든 반려동물, 송아지, 갓난돼지, 새끼 염소, 새끼 양, 망아지 등</span></div>
-    <div class="bk-r"><span class="bk-k">주요 성분</span><span class="bk-v">DNJ (1-deoxynojirimycin) · 특허균주<br/>Bacillus subtilis MORI (Patent No. 201180042602.8)</span></div>
+    <div class="bk-r"><span class="bk-k"><i class="bk-k-t bk-k1">종류 및 명칭</i></span><span class="bk-v"><i class="bk-v-t bk-v1">보조사료 / 미생물제 / 바실러스 서브틸리스</i></span></div>
+    <div class="bk-r"><span class="bk-k"><i class="bk-k-t bk-k2">형태 및 용도</i></span><span class="bk-v"><i class="bk-v-t bk-v2">액상 / 반려동물용</i></span></div>
+    <div class="bk-r"><span class="bk-k"><i class="bk-k-t bk-k3">등록성분량</i></span><span class="bk-v"><i class="bk-v-t bk-v3">바실러스 서브틸리스 1.0 × 10⁷ CFU/g 이상,<br/>부형제: 정제수</i></span></div>
+    <div class="bk-r"><span class="bk-k"><i class="bk-k-t bk-k4">사용한 원료</i></span><span class="bk-v"><i class="bk-v-t bk-v4">바실러스 서브틸리스, 비타민 A, 아세트산나트륨, 프로피온산나트륨, 포도당, 몬모릴로나이트, 정제수</i></span></div>
+    <div class="bk-r"><span class="bk-k"><i class="bk-k-t bk-k5">대상</i></span><span class="bk-v"><i class="bk-v-t bk-v5">모든 반려동물, 송아지, 갓난돼지, 새끼 염소, 새끼 양, 망아지 등</i></span></div>
+    <div class="bk-r"><span class="bk-k"><i class="bk-k-t bk-k6">주요 성분</i></span><span class="bk-v"><i class="bk-v-t bk-v6">DNJ (1-deoxynojirimycin) · 특허균주<br/>Bacillus subtilis MORI (Patent No. 201180042602.8)</i></span></div>
   </div>
   <div class="bk-dose">
+    <div class="bk-dose-in">
     <div class="bk-dose-ttl">용법 및 용량</div>
     <div class="bk-dose-main">1일 2~3회 · 1회 2 mL (1 mL 펌프 2회 / 2 mL 펌프 1회)<br/>5 kg 기준 <span class="bk-dose-sub">· ※ 증상에 따라 조절 가능</span></div>
+    </div>
   </div>
   <div class="bk-warn">
+    <div class="bk-warn-in">
     <div class="bk-warn-ttl">▲ 주의사항</div>
     <div class="bk-warn-txt">
       1) 직사광선을 피해 건조하고 서늘한 곳에 보관하십시오.<br/>
       2) 사용 전 <b>반드시 흔들어 사용</b>하십시오.<br/>
       3) 문의: 제조원 또는 공식판매원
+    </div>
     </div>
   </div>
   <div class="bk-meta-bar">
@@ -923,7 +984,7 @@ body {
     </div>
   </div>
   <div class="pv-foot">
-    <span class="pv-volume">100 mL</span>
+    <span class="pv-volume"><i class="pv-volume-t">100 mL</i></span>
   </div>
 </section>
     <div class="glue glue-m"></div>
@@ -935,23 +996,27 @@ body {
     </div>
   </div>
   <div class="bk-rows">
-    <div class="bk-r"><span class="bk-k">종류 및 명칭</span><span class="bk-v">보조사료 / 미생물제 / 바실러스 서브틸리스</span></div>
-    <div class="bk-r"><span class="bk-k">형태 및 용도</span><span class="bk-v">액상 / 반려동물용</span></div>
-    <div class="bk-r"><span class="bk-k">등록성분량</span><span class="bk-v">바실러스 서브틸리스 1.0 × 10⁷ CFU/g 이상, 부형제: 정제수</span></div>
-    <div class="bk-r"><span class="bk-k">사용한 원료</span><span class="bk-v">바실러스 서브틸리스, 비타민 A, 아세트산나트륨, 프로피온산나트륨, 포도당, 몬모릴로나이트, 정제수</span></div>
-    <div class="bk-r"><span class="bk-k">대상</span><span class="bk-v">모든 반려동물, 송아지, 갓난돼지, 새끼 염소, 새끼 양, 망아지 등</span></div>
-    <div class="bk-r"><span class="bk-k">주요 성분</span><span class="bk-v">DNJ (1-deoxynojirimycin) · 특허균주<br/>Bacillus subtilis MORI (Patent No. 201180042602.8)</span></div>
+    <div class="bk-r"><span class="bk-k"><i class="bk-k-t bk-k1">종류 및 명칭</i></span><span class="bk-v"><i class="bk-v-t bk-v1">보조사료 / 미생물제 / 바실러스 서브틸리스</i></span></div>
+    <div class="bk-r"><span class="bk-k"><i class="bk-k-t bk-k2">형태 및 용도</i></span><span class="bk-v"><i class="bk-v-t bk-v2">액상 / 반려동물용</i></span></div>
+    <div class="bk-r"><span class="bk-k"><i class="bk-k-t bk-k3">등록성분량</i></span><span class="bk-v"><i class="bk-v-t bk-v3">바실러스 서브틸리스 1.0 × 10⁷ CFU/g 이상,<br/>부형제: 정제수</i></span></div>
+    <div class="bk-r"><span class="bk-k"><i class="bk-k-t bk-k4">사용한 원료</i></span><span class="bk-v"><i class="bk-v-t bk-v4">바실러스 서브틸리스, 비타민 A, 아세트산나트륨, 프로피온산나트륨, 포도당, 몬모릴로나이트, 정제수</i></span></div>
+    <div class="bk-r"><span class="bk-k"><i class="bk-k-t bk-k5">대상</i></span><span class="bk-v"><i class="bk-v-t bk-v5">모든 반려동물, 송아지, 갓난돼지, 새끼 염소, 새끼 양, 망아지 등</i></span></div>
+    <div class="bk-r"><span class="bk-k"><i class="bk-k-t bk-k6">주요 성분</i></span><span class="bk-v"><i class="bk-v-t bk-v6">DNJ (1-deoxynojirimycin) · 특허균주<br/>Bacillus subtilis MORI (Patent No. 201180042602.8)</i></span></div>
   </div>
   <div class="bk-dose">
+    <div class="bk-dose-in">
     <div class="bk-dose-ttl">용법 및 용량</div>
     <div class="bk-dose-main">1일 2~3회 · 1회 2 mL (1 mL 펌프 2회 / 2 mL 펌프 1회)<br/>5 kg 기준 <span class="bk-dose-sub">· ※ 증상에 따라 조절 가능</span></div>
+    </div>
   </div>
   <div class="bk-warn">
+    <div class="bk-warn-in">
     <div class="bk-warn-ttl">▲ 주의사항</div>
     <div class="bk-warn-txt">
       1) 직사광선을 피해 건조하고 서늘한 곳에 보관하십시오.<br/>
       2) 사용 전 <b>반드시 흔들어 사용</b>하십시오.<br/>
       3) 문의: 제조원 또는 공식판매원
+    </div>
     </div>
   </div>
   <div class="bk-meta-bar">
