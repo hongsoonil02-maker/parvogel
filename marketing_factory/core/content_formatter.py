@@ -229,8 +229,8 @@ class ParvogelContentFormatter:
 
 {n.get('subheadline')}
 
-✅ 우리 집 펫 구급함 1순위 응급 상비겔 · 1초 원터치 펌프 급여
-✅ 1-deoxinojirimycin 특허성분 + 천연 나노 몬모릴로나이트 장 점막 실크 코팅 (체내 흡수 0%)
+✅ 우리 집 펫 구급함 상비용 보조사료 겔 · 1초 원터치 펌프 급여
+✅ 1-deoxinojirimycin(DNJ) 배합 + 나노 몬모릴로나이트 장 점막 물리적 코팅 보조 (비흡수성 원료 설계)
 ✅ 실온 18개월 보관 · 100ml 주력 표준 용량
 
 📹 실제 진료실 회복 영상 & 공식 안내: {links['landing']}
@@ -241,7 +241,7 @@ class ParvogelContentFormatter:
 
 {tags}"""
         return {
-            "title": n.get('headline', '파보겔 1초 펌프 응급 상비겔'),
+            "title": n.get('headline', '파보겔 1초 펌프 상비용 보조사료 겔'),
             "caption": text,
             "text": text,
             "links": links
