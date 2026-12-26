@@ -69,6 +69,7 @@
 ## 주요 페이지
 
 - 홈: https://parvogel.kr/
+- 반품·환불 정책: https://parvogel.kr/policy/returns/
 - 수의학 칼럼·회복 사례: https://parvogel.kr/blog/
 - 55일령 자견 파보 장염 회복 관찰: https://parvogel.kr/blog/puppy-parvo-recovery-case/
 - 신생 자견 급성 설사 골든타임 가이드: https://parvogel.kr/blog/puppy-acute-diarrhea-golden-time/
