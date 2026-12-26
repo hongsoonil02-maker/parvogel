@@ -2115,9 +2115,10 @@ const Landing = () => {
                             <p className="text-slate-700 text-sm">
                                 {t('footer.copyright')}
                             </p>
-                            <div className="flex gap-6 text-sm text-slate-700">
+                            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-slate-700">
                                 <button onClick={() => setLegalType('privacy')} className="hover:text-slate-800 transition-colors">{t('footer.privacy')}</button>
                                 <button onClick={() => setLegalType('terms')} className="hover:text-slate-800 transition-colors">{t('footer.terms')}</button>
+                                <a href="/policy/returns/" className="hover:text-slate-800 transition-colors">{t('footer.returns', '반품·환불 정책')}</a>
                                 <button onClick={() => setLegalType('business')} className="hover:text-slate-800 transition-colors">{t('footer.business')}</button>
                             </div>
                         </div>

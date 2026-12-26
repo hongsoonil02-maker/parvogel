@@ -195,6 +195,7 @@ function buildSitemapXml(posts) {
     { loc: `${SITE}/`, lastmod: buildDate, changefreq: 'daily', priority: '1.0' },
     { loc: `${SITE}/app/`, lastmod: buildDate, changefreq: 'monthly', priority: '0.8' },
     { loc: `${SITE}/app-privacy.html`, lastmod: buildDate, changefreq: 'yearly', priority: '0.3' },
+    { loc: `${SITE}/policy/returns/`, lastmod: buildDate, changefreq: 'monthly', priority: '0.4' },
     { loc: `${SITE}/blog/`, lastmod: latestPostDate, changefreq: 'daily', priority: '0.9' },
     ...posts.map((p) => ({
       loc: `${SITE}/blog/${p.id}/`,
@@ -543,7 +544,7 @@ function buildHomeStaticBody(ko, posts) {
           </ul>
 
           <p style="margin-top:2rem; padding-top:1rem; border-top:1px solid #e2e8f0; color:#64748b; font-size:0.9rem; line-height:1.7;">
-            (주)한국아그로 · 서울특별시 마포구 큰우물로 75 1506호 (도화동, 성지빌딩) · 고객센터 02-6949-5708 · 이메일 name_hyosun@naver.com<br />
+            (주)한국아그로 · 서울특별시 마포구 큰우물로 75 1506호 (도화동, 성지빌딩) · 고객센터 02-6949-5708 · 이메일 name_hyosun@naver.com · <a href="/policy/returns/" style="color:#0284c7; font-weight:600;">반품·환불 정책</a><br />
             파보겔은 동물용 보조사료이며 의약품이 아닙니다. 증상이 지속되거나 중증이면 수의사 진료를 받으세요.
           </p>
         </main>
