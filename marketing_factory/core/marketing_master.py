@@ -914,11 +914,19 @@ class ParvogelMarketingMaster:
                         results[ad_name] = f"ERROR: {e}"
 
         # 4-2. 원고 drafts/ 보관
+        draft_files: Dict[str, str] = {}
         for ch_name, ch_content in formatted_channels.items():
             draft_path = self.draft_adapter.publish_draft(ch_name, ch_content, date_str)
+            draft_basename = os.path.basename(draft_path)
+            draft_files[ch_name] = f"marketing_factory/drafts/{draft_basename}"
             ch_cfg = self.formatter.config.get("channels", {}).get(ch_name, {})
             if ch_cfg.get("publish_mode") == "draft_only" or ch_name not in results:
-                results[ch_name] = f"ARCHIVED_DRAFT: {os.path.basename(draft_path)}"
+                results[ch_name] = f"ARCHIVED_DRAFT: {draft_basename}"
+            if ch_name == "Naver_Blog":
+                print(
+                    f"📝 [NAVER DRAFT READY] Compliance PASSED -> {draft_files[ch_name]} "
+                    "(화·금 버드 임시저장 루틴 전달용)"
+                )
 
         # 5. 배포 장부 업데이트 (상대경로 사용, 리눅스/윈도우 호환)
         rel_rendered = None
@@ -945,6 +953,7 @@ class ParvogelMarketingMaster:
             "rendered_ranking_video": os.path.basename(rendered_ranking) if rendered_ranking else None,
             "rendered_pump_video": os.path.basename(rendered_pump) if rendered_pump else None,
             "live_urls": live_urls,
+            "naver_draft_file": draft_files.get("Naver_Blog"),
             "static_post": self._static_ledger_entry(static_plan, static_package, static_hosting, static_note),
             "publish_results": results,
         }
@@ -1021,12 +1030,20 @@ class ParvogelMarketingMaster:
             print(f"❌ [STRICT FAIL] Primary channel YouTube_Shorts did not succeed: {yt_status}")
             sys.exit(1)
 
-        # 핵심 영상 채널 중 2개 미만 성공이면 녹색으로 끝내지 않는다.
+        # 핵심 영상 채널 중 실행 대상(휴식일/비활성 제외)의 최소 2개(대상 < 2이면 전원) 성공해야 녹색 종료.
+        # TikTok INBOX_DRAFT(정상 드래프트 업로드)도 성공으로 간주한다.
         if not dry_run and os.getenv("GITHUB_ACTIONS") == "true":
             core_video = ("YouTube_Shorts", "Instagram_Reels", "TikTok", "Facebook_Page")
-            core_ok = sum(1 for k in core_video if str(results.get(k, "")).startswith("SUCCESS"))
-            if core_ok < 2:
-                print(f"❌ [STRICT FAIL] Core video channels succeeded: {core_ok}/4 { {k: results.get(k) for k in core_video} }")
+            skip_prefixes = ("SKIPPED_REST_DAY", "SKIPPED_SCHEDULE", "DISABLED", "SKIPPED_DRAFT_ONLY")
+            eligible_core = [k for k in core_video if not str(results.get(k, "")).startswith(skip_prefixes)]
+            ok_prefixes = ("SUCCESS", "INBOX_DRAFT")
+            core_ok = sum(1 for k in eligible_core if str(results.get(k, "")).startswith(ok_prefixes))
+            required_ok = min(2, len(eligible_core))
+            if required_ok > 0 and core_ok < required_ok:
+                print(
+                    f"❌ [STRICT FAIL] Core video channels succeeded: {core_ok}/{len(eligible_core)} "
+                    f"(required={required_ok}) { {k: results.get(k) for k in core_video} }"
+                )
                 sys.exit(1)
 
         return ledger_entry

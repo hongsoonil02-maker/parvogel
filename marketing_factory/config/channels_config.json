@@ -56,9 +56,9 @@
     },
     "Naver_Blog": {
       "enabled": true,
-      "publish_mode": "auto",
+      "publish_mode": "draft_only",
       "type": "seo_longform",
-      "description": "네이버 블로그 / 카페 정보성 SEO 아티클",
+      "description": "네이버 블로그 정보성 SEO 아티클 (원고 생성·규정 검증 전용 — 화·금 임시저장·발행은 버드 전담)",
       "publish_days": [
         "Monday",
         "Tuesday",
