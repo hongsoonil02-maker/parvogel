@@ -196,3 +196,26 @@ jobs:
           name: marketing-drafts-${{ github.run_number }}
           path: marketing_factory/drafts/
           retention-days: 7
+
+      - name: Summarize Naver Blog draft handoff (for Bird Tue/Fri routine)
+        if: always()
+        run: |
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          DAY_NAME="$(date '+%A')"
+          TODAY="$(date '+%Y-%m-%d')"
+          DRAFT_FILE="marketing_factory/drafts/Naver_Blog_${TODAY}.md"
+          {
+            echo "## 📝 Naver Blog Draft Handoff (버드 임시저장 루틴용)"
+            echo "- 실행 일시(KST): $(date '+%Y-%m-%d %H:%M:%S %Z') (${DAY_NAME})"
+            echo "- 발행 모드: \`draft_only\` (원고 생성·규정 검증 전용, 로컬 자동발행 워커 비활성)"
+            if [ -f "$DRAFT_FILE" ]; then
+              echo "- 규정 검증 통과 원고: \`${DRAFT_FILE}\` ✅"
+            else
+              echo "- 규정 검증 통과 원고: 없음 (가드 차단 또는 실행 중단 확인 필요) ⚠️"
+            fi
+            echo "- 아티팩트: \`marketing-drafts-${{ github.run_number }}\`"
+            echo "- 실행 링크: ${RUN_URL}"
+            if [ "$DAY_NAME" = "Tuesday" ] || [ "$DAY_NAME" = "Friday" ]; then
+              echo "- 전달 안내: 오늘(${DAY_NAME})은 **버드 화·금 임시저장 루틴** 대상일입니다. 위 아티팩트의 \`Naver_Blog_${TODAY}.md\` 본문을 공용 작업 허브에 연결해 임시저장 후 승인대기로 전환하세요."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

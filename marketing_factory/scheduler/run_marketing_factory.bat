@@ -18,11 +18,16 @@ echo [1/3] Scanning external shorts drop folder... >> "%LOG_FILE%" 2>&1
 if errorlevel 1 set "WATCHER_EXIT=%ERRORLEVEL%"
 if errorlevel 1 echo [WARN] external_shorts_watcher.py failed (exit %ERRORLEVEL%) >> "%LOG_FILE%" 2>&1
 
-REM [2/3] Local Playwright Naver Blog Hybrid Queue worker (requires active local Naver session)
-echo [2/3] Running local Naver Blog hybrid queue worker... >> "%LOG_FILE%" 2>&1
-"%PYTHON_EXE%" marketing_factory\run_local_naver_worker.py >> "%LOG_FILE%" 2>&1
-set "NAVER_EXIT=%ERRORLEVEL%"
-if not "%NAVER_EXIT%"=="0" echo [FAIL] run_local_naver_worker.py exited with %NAVER_EXIT% >> "%LOG_FILE%" 2>&1
+REM [2/3] Local Playwright Naver Blog Hybrid Queue worker (disabled by default: Bird owns Naver Blog draft/publish)
+set "NAVER_EXIT=0"
+if /i "%ENABLE_LOCAL_NAVER_WORKER%"=="1" (
+  echo [2/3] Running local Naver Blog hybrid queue worker... >> "%LOG_FILE%" 2>&1
+  "%PYTHON_EXE%" marketing_factory\run_local_naver_worker.py >> "%LOG_FILE%" 2>&1
+  set "NAVER_EXIT=%ERRORLEVEL%"
+  if not "%NAVER_EXIT%"=="0" echo [FAIL] run_local_naver_worker.py exited with %NAVER_EXIT% >> "%LOG_FILE%" 2>&1
+) else (
+  echo [2/3] SKIPPED local Naver worker (ENABLE_LOCAL_NAVER_WORKER!=1; Bird handles Naver Blog draft/publish) >> "%LOG_FILE%" 2>&1
+)
 
 REM NOTE (1A Architecture): YouTube Shorts / Instagram Reels / TikTok / Facebook / Bluesky
 REM are dispatched exclusively by GitHub Actions (.github/workflows/marketing-factory.yml)

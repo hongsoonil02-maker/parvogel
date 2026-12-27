@@ -1,5 +1,10 @@
 # 네이버 블로그 Firestore 대기열(`naver_queue`) + 로컬 워커 운영 가이드
 
+> **2026-12-27 운영 변경 안내:** 네이버 블로그 임시저장·발행은 **버드(Bird)** 전담으로 이관되었습니다.
+> `marketing_factory/config/channels_config.json`의 `Naver_Blog.publish_mode`는 `"draft_only"`로 전환되었으며,
+> 기존 파이프라인은 **원고 생성·규정 검증 후 `marketing_factory/drafts/Naver_Blog_YYYY-MM-DD.md` 아티팩트 생성**만 담당합니다.
+> 로컬 자동발행 워커(`run_local_naver_worker.py`)는 기본 비활성 상태(`ENABLE_LOCAL_NAVER_WORKER=1`일 때만 수동 실행)입니다.
+
 P0-1 작업으로 네이버 블로그 발행 대기열이 **로컬 파일 + Firestore** 두 곳에 유지됩니다.
 클라우드(GitHub Actions)가 원고를 만들고, 로컬 Windows PC의 로그인된 네이버 세션이 실제 발행을 담당하는
 하이브리드 구조를 안정적으로 굴리기 위한 문서입니다.
