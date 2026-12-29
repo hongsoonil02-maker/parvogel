@@ -22,6 +22,9 @@ const ParvogelNanoActionStory = lazy(() => import('../components/ParvogelNanoAct
 const Chatbot = lazy(() => import('../components/Chatbot'))
 const QrCode = lazy(() => import('../components/QrCode'))
 
+// 푸터 저작권 연도 — 매년 자동 갱신
+const COPYRIGHT_YEAR = new Date().getFullYear();
+
 // 공식 판매처 6곳 (2026-12-22 검증) 중 대표 3곳(쿠팡·G마켓·톡스토어) 뒤를 잇는 입점 오픈마켓 3곳.
 // storeLinks.js OFFICIAL_STORES와 같은 순서·링크를 씁니다.
 const EXTRA_MALLS = [
@@ -962,7 +965,7 @@ const Landing = () => {
                             {/* 모바일 첫 화면(Above-the-Fold): 실물 제품 썸네일 + 핵심 문구 + 가격 한눈에 */}
                             <div className="sm:hidden flex items-center gap-3 text-start mb-3 p-2.5 rounded-2xl bg-white/95 border border-slate-200/80 shadow-xs pointer-events-none select-none">
                                 <img
-                                    src={`${import.meta.env.BASE_URL}images/bottle_front.png`}
+                                    src={`${import.meta.env.BASE_URL}images/bottle_front.webp`}
                                     alt={t('heroV2.cardImgAlt', '파보겔 100ml (ParvoGel) 반려동물 1초 펌프 응급 장 케어 보조사료')}
                                     width="72"
                                     height="92"
@@ -974,10 +977,10 @@ const Landing = () => {
                                     <span className="block text-rose-800 text-xs font-extrabold mb-0.5">
                                         {t('heroV3.eyebrow', '한밤중 응급 상비겔')}
                                     </span>
-                                    <h1 className="text-[1.18rem] font-black tracking-tight leading-[1.24] text-slate-900 break-keep">
+                                    <p role="heading" aria-level="1" className="text-[1.18rem] font-black tracking-tight leading-[1.24] text-slate-900 break-keep">
                                         {t('heroV3.mobileH1', '한밤중 강아지·고양이 설사·구토,')}<br />
                                         {t('heroV3.mobileH1b', '주사기 없이 1초 펌프')} <span className="text-primary-700">{t('heroV3.mobileBrand', '파보겔')}</span>
-                                    </h1>
+                                    </p>
                                     <p className="mt-1 text-[13px] font-black text-primary-800 break-keep">
                                         {t('heroV3.mobilePrice', '100ml 18,000원 무료배송')}
                                     </p>
@@ -1143,7 +1146,7 @@ const Landing = () => {
 
                                     <div className="relative aspect-[4/4] max-h-64 sm:max-h-76 mx-auto flex items-center justify-center pointer-events-none select-none">
                                         <img
-                                            src={`${import.meta.env.BASE_URL}images/bottle_front.png`}
+                                            src={`${import.meta.env.BASE_URL}images/bottle_front.webp`}
                                             alt={t('heroV2.cardImgAlt', '파보겔 100ml (ParvoGel) 반려동물 1초 펌프 응급 장 케어 보조사료')}
                                             width="600"
                                             height="600"
@@ -1414,7 +1417,7 @@ const Landing = () => {
                                             muted
                                             playsInline
                                             preload="metadata"
-                                            poster={`${import.meta.env.BASE_URL}images/bottle_front.png`}
+                                            poster={`${import.meta.env.BASE_URL}images/bottle_front.webp`}
                                             aria-label={t('a11y.productVideo', '파보겔 제품 소개 영상')}
                                             className="w-full h-full object-cover"
                                             src={`${import.meta.env.BASE_URL}assets/video.mp4`}
@@ -1426,7 +1429,7 @@ const Landing = () => {
                                             className="w-full h-full relative group focus:outline-none"
                                             aria-label={t('a11y.playProductVideo', '제품 영상 재생')}
                                         >
-                                            <img src={`${import.meta.env.BASE_URL}images/bottle_front.png`} alt={t('a11y.productPhoto', '파보겔 제품 사진')} className="w-full h-full object-cover" loading="lazy" decoding="async" />
+                                            <img src={`${import.meta.env.BASE_URL}images/bottle_front.webp`} alt={t('a11y.productPhoto', '파보겔 제품 사진')} className="w-full h-full object-cover" loading="lazy" decoding="async" />
                                             <span className="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/35 transition-colors">
                                                 <span className="w-16 h-16 rounded-full bg-white/95 flex items-center justify-center shadow-xl text-slate-900 text-2xl">▶</span>
                                             </span>
@@ -1455,7 +1458,7 @@ const Landing = () => {
                                         }`}
                                     onClick={() => { setShouldLoadVideo(true); setActiveMedia('video'); }}
                                 >
-                                    <img src={`${import.meta.env.BASE_URL}images/bottle_front.png`} alt="" className="w-full h-full object-cover opacity-80" loading="lazy" decoding="async" />
+                                    <img src={`${import.meta.env.BASE_URL}images/bottle_front.webp`} alt="" className="w-full h-full object-cover opacity-80" loading="lazy" decoding="async" />
                                     <div className="absolute inset-0 flex items-center justify-center bg-black/40">
                                         <svg className="w-8 h-8 text-white drop-shadow" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                                             <path d="M4.5 3a.5.5 0 00-.5.5v13a.5.5 0 00.757.429l11-6.5a.5.5 0 000-.858l-11-6.5A.5.5 0 004.5 3z" />
@@ -1464,9 +1467,9 @@ const Landing = () => {
                                 </button>
                                 {/* Photo Thumbnails */}
                                 {[
-                                    { src: `${import.meta.env.BASE_URL}images/bottle_group.png`, alt: t('a11y.bottleGroup', '파보겔 라인업 단체컷') },
-                                    { src: `${import.meta.env.BASE_URL}images/bottle_front.png`, alt: t('a11y.bottleFront', '파보겔 5가지 복합제 전면') },
-                                    { src: `${import.meta.env.BASE_URL}images/bottle_back.png`, alt: t('a11y.bottleBack', '파보겔 후면 성분표') }
+                                    { src: `${import.meta.env.BASE_URL}images/bottle_group.webp`, alt: t('a11y.bottleGroup', '파보겔 라인업 단체컷') },
+                                    { src: `${import.meta.env.BASE_URL}images/bottle_front.webp`, alt: t('a11y.bottleFront', '파보겔 5가지 복합제 전면') },
+                                    { src: `${import.meta.env.BASE_URL}images/bottle_back.webp`, alt: t('a11y.bottleBack', '파보겔 후면 성분표') }
                                 ].map((img) => (
                                     <button
                                         key={img.src}
@@ -1666,7 +1669,7 @@ const Landing = () => {
                     {/* Product Lineup Image */}
                     <div className="max-w-2xl mx-auto mt-4 mb-6 sm:mb-8 rounded-3xl shadow-xl border border-slate-100 bg-white p-4 sm:p-6 flex items-center justify-center overflow-hidden">
                         <img
-                            src={`${import.meta.env.BASE_URL}images/bottle_group.png`}
+                            src={`${import.meta.env.BASE_URL}images/bottle_group.webp`}
                             alt={t('a11y.bottleGroup', '파보겔 100ml, 200ml, 500ml 용량별 라인업')}
                             width="1086"
                             height="1448"
@@ -1803,7 +1806,7 @@ const Landing = () => {
 
                     {/* 가격·배송 고지 — "무료배송" 단정 문구 대신 판매처별 조건 차이를 명시 */}
                     <p className="max-w-3xl mx-auto mt-4 mb-2 text-center text-[13px] text-slate-700 leading-relaxed break-keep">
-                        {t('products.priceNote', '※ 표시 가격은 부가세 포함 직영 기준이며, 판매처(쿠팡·G마켓·톡스토어·네이버 등)별 판매가·할인·배송비는 다를 수 있습니다.')}
+                        {t('products.priceNote', '※ 표시 가격은 부가세 포함 직영 기준이며, 판매처(쿠팡·G마켓·톡스토어·토스쇼핑·옥션·11번가)별 판매가·할인·배송비는 다를 수 있습니다.')}
                     </p>
 
                     {/* Online Store Links — 공식 입점 쇼핑몰 7곳 통합 안내 (용량 선택 바로 아래 배치) */}
@@ -2113,7 +2116,7 @@ const Landing = () => {
                     <div className="border-t border-slate-200/90 pt-8">
                         <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-4">
                             <p className="text-slate-700 text-sm">
-                                {t('footer.copyright')}
+                                {t('footer.copyright', { year: COPYRIGHT_YEAR })}
                             </p>
                             <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-slate-700">
                                 <button onClick={() => setLegalType('privacy')} className="hover:text-slate-800 transition-colors">{t('footer.privacy')}</button>

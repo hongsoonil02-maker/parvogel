@@ -441,7 +441,7 @@
     "businessNo": "通信販売業申告: 2017-ソウル麻浦-1483 | 事業者登録番号: 312-86-14852",
     "address": "ソウル特別市麻浦区クヌロ75 聖地ビル1506号",
     "tel": "電話: 02-6949-5708",
-    "copyright": "© 2025 パルボゲル(Parvogel). All rights reserved.",
+    "copyright": "© {{year}} パルボゲル(Parvogel). All rights reserved.",
     "privacy": "個人情報処理方針",
     "terms": "利用規約",
     "business": "事業者情報確認",

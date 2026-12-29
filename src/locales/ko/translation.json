@@ -264,7 +264,7 @@
     "best": "한정 재고 · 단종 예정",
     "largeVolume": "한정 재고 · 단종 예정",
     "vatShippingIncluded": "부가세 포함 · 배송비는 판매처별 상이",
-    "priceNote": "※ 표시 가격은 부가세 포함 직영 기준이며, 판매처(쿠팡·G마켓·톡스토어·네이버 등)별 판매가·할인·배송비는 다를 수 있습니다.",
+    "priceNote": "※ 표시 가격은 부가세 포함 직영 기준이며, 판매처(쿠팡·G마켓·톡스토어·토스쇼핑·옥션·11번가)별 판매가·할인·배송비는 다를 수 있습니다.",
     "bottle": "병",
     "limitedBadge": "한정 재고 · 소진 시 단종 예정",
     "limitedNote": "※ 보유 재고 소진 후 재생산 예정 없음"
@@ -391,7 +391,7 @@
     "businessNo": "통신판매업 신고: 2017-서울마포-1483 | 사업자등록번호: 312-86-14852",
     "address": "서울특별시 마포구 큰우물로 75 1506호 (도화동, 성지빌딩)",
     "tel": "전화: 02-6949-5708 | 이메일: name_hyosun@naver.com",
-    "copyright": "© 2025 파보겔 (Parvogel). All rights reserved.",
+    "copyright": "© {{year}} 파보겔 (Parvogel). All rights reserved.",
     "privacy": "개인정보처리방침",
     "terms": "이용약관",
     "returns": "반품·환불 정책",

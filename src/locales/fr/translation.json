@@ -441,7 +441,7 @@
     "businessNo": "Enregistrement vente par correspondance : 2017-Séoul Mapo-1483 | N° entreprise : 312-86-14852",
     "address": "1506, Seongji Building, 75 Keunuro-mal, Mapo-gu, Séoul",
     "tel": "Tél : 02-6949-5708",
-    "copyright": "© 2025 Parvogel. Tous droits réservés.",
+    "copyright": "© {{year}} Parvogel. Tous droits réservés.",
     "privacy": "Politique de confidentialité",
     "terms": "Conditions d'utilisation",
     "business": "Infos entreprise",

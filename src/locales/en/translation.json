@@ -462,7 +462,7 @@
     "businessNo": "Mail Order Registration: 2017-Seoul Mapo-1483 | Business No: 312-86-14852",
     "address": "1506, Seongji Building, 75 Keunuro-mal, Mapo-gu, Seoul",
     "tel": "Tel: 02-6949-5708",
-    "copyright": "© 2025 Parvogel. All rights reserved.",
+    "copyright": "© {{year}} Parvogel. All rights reserved.",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
     "returns": "Returns & Refunds",
