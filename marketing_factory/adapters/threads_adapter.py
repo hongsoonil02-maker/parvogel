@@ -14,6 +14,19 @@ import requests
 from typing import Dict, Any
 from .base_adapter import BaseMarketingAdapter
 
+try:
+    from core.threads_generator import (
+        build_parvogel_threads_url,
+        sanitize_threads_reply,
+        strip_urls_from_main_post,
+    )
+except ImportError:  # pragma: no cover
+    from ..core.threads_generator import (
+        build_parvogel_threads_url,
+        sanitize_threads_reply,
+        strip_urls_from_main_post,
+    )
+
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 FACTORY_DIR = os.path.dirname(CURRENT_DIR)
 DRAFTS_DIR = os.path.join(FACTORY_DIR, "drafts", "threads")
@@ -26,6 +39,7 @@ class ThreadsAdapter(BaseMarketingAdapter):
     def __init__(self):
         os.makedirs(DRAFTS_DIR, exist_ok=True)
         os.makedirs(DATA_DIR, exist_ok=True)
+        self.last_result: Dict[str, Any] = {}
 
     def validate_config(self) -> bool:
         """Threads API 설정 여부 확인 (미설정 시에도 로컬 드래프트/큐 아카이빙은 100% 정상 작동)"""
@@ -34,20 +48,38 @@ class ThreadsAdapter(BaseMarketingAdapter):
         )
 
     def publish(self, content_data: Dict[str, Any]) -> bool:
-        """스레드 본문 및 지연 첫 댓글 타래 배포 실행"""
+        """스레드 본문(링크 0개) 및 지연 첫 댓글(답글 링크) 타래 배포 실행"""
         content_id = content_data.get("content_id", f"thread_{int(time.time())}")
-        main_post = content_data.get("main_post", "").strip()
-        first_comment = content_data.get("first_comment", "").strip()
+        raw_main = (content_data.get("main_post") or "").strip()
+        raw_reply = (content_data.get("first_comment") or "").strip()
         delay_seconds = content_data.get("delay_seconds", 90)
+
+        main_post = strip_urls_from_main_post(raw_main)
+        if main_post != raw_main:
+            print("[WARN] [Threads] MKT-009: main_post에서 외부 URL을 자동 제거했습니다.")
 
         if not main_post:
             print("[FAIL] Threads main post content is empty.")
             return False
 
+        fallback_url = content_data.get("reply_url") or build_parvogel_threads_url(
+            theme_id=content_data.get("content_id", "daily")
+        )
+        first_comment = (
+            sanitize_threads_reply(raw_reply, fallback_url=fallback_url)
+            if raw_reply
+            else ""
+        )
+
+        # 원본 딕셔너리의 다른 키는 보존하고 정화된 본문/답글만 드래프트에 기록
+        sanitized_data = dict(content_data)
+        sanitized_data["main_post"] = main_post
+        sanitized_data["first_comment"] = first_comment
+
         # 1. 아카이브 드래프트 파일 저장 (항상 저장하여 기록 보존)
         draft_file = os.path.join(DRAFTS_DIR, f"{content_id}.json")
         with open(draft_file, "w", encoding="utf-8") as f:
-            json.dump(content_data, f, ensure_ascii=False, indent=2)
+            json.dump(sanitized_data, f, ensure_ascii=False, indent=2)
 
         # 2. Threads API 연동 여부 확인
         if self.validate_config():
@@ -78,7 +110,7 @@ class ThreadsAdapter(BaseMarketingAdapter):
             if res.status_code not in [200, 201]:
                 print(f"[FAIL] Threads container creation failed: {res.text}")
                 return False
-            
+
             creation_id = res.json().get("id")
 
             # 2. 본문 게시
@@ -90,8 +122,9 @@ class ThreadsAdapter(BaseMarketingAdapter):
             if pub_res.status_code not in [200, 201]:
                 print(f"[FAIL] Threads main post publish failed: {pub_res.text}")
                 return False
-            
+
             published_thread_id = pub_res.json().get("id")
+            reply_published_id = None
             print(f"✓ [Threads] Main post published (ID: {published_thread_id})")
 
             # 3. 딜레이 후 첫 댓글 타래 게시 (first_comment가 존재할 경우)
@@ -116,12 +149,14 @@ class ThreadsAdapter(BaseMarketingAdapter):
                         "access_token": access_token
                     }, timeout=15)
                     if pub_rep_res.status_code in [200, 201]:
-                        print(f"✓ [Threads] Delayed first comment published (ID: {pub_rep_res.json().get('id')})")
+                        reply_published_id = pub_rep_res.json().get("id")
+                        print(f"✓ [Threads] Delayed first comment published (ID: {reply_published_id})")
                     else:
                         print(f"[WARN] Threads reply publish failed: {pub_rep_res.text}")
                 else:
                     print(f"[WARN] Threads reply container creation failed: {rep_res.text}")
 
+            self.last_result = {"id": published_thread_id, "reply_id": reply_published_id}
             self._update_queue_status(content_id, "PUBLISHED", published_id=published_thread_id)
             return True
 

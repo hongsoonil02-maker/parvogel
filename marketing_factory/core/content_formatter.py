@@ -263,81 +263,89 @@ class ParvogelContentFormatter:
             "links": links
         }
 
-    # Threads(스레드) 포맷팅 — 링크 없는 본문 + 90초 지연 첫댓글 전환 타래 (채널 전략 반영)
+    # Threads(스레드) 포맷팅 — 본문 링크 0개 + 3줄 질문형 + 답글에만 parvogel.kr UTM 1개 (MKT-009)
     def _format_threads(self, n: Dict[str, Any]) -> Dict[str, Any]:
-        links = self._build_utm_links("threads", n.get("theme_id", "daily"))
-        
+        theme_id = n.get("theme_id", "daily")
+        links = self._build_utm_links("threads", theme_id)
+        try:
+            from .threads_generator import (
+                build_parvogel_threads_url,
+                sanitize_threads_reply,
+                strip_urls_from_main_post,
+            )
+        except (ImportError, ValueError):
+            from core.threads_generator import (
+                build_parvogel_threads_url,
+                sanitize_threads_reply,
+                strip_urls_from_main_post,
+            )
+
+        reply_url = build_parvogel_threads_url(theme_id=theme_id, now=self._now)
+
         # 채널 전략에서 콘텐츠 필라 가져오기
         th_strategy = self.channel_strategy.get("platformStrategies", {}).get("threads", {})
         content_pillars = th_strategy.get("contentPillars", [])
-        
+
         try:
             gen = ThreadsContentGenerator(now=self._now)
-            thread_data = gen.generate_single_thread()
+            thread_data = gen.generate_single_thread(theme_id=theme_id)
             if thread_data:
-                main_post = str(thread_data.get("main_post") or "").rstrip()
+                main_post = strip_urls_from_main_post(str(thread_data.get("main_post") or ""))
                 if SOCIAL_DISCLAIMER not in main_post:
-                    thread_data["main_post"] = f"{main_post}\n\n{SOCIAL_DISCLAIMER}".strip()
+                    main_post = f"{main_post}\n\n{SOCIAL_DISCLAIMER}".strip()
+                thread_data["main_post"] = main_post
+                thread_data["first_comment"] = sanitize_threads_reply(
+                    str(thread_data.get("first_comment") or ""),
+                    fallback_url=reply_url,
+                    now=self._now,
+                )
+                thread_data["reply_url"] = reply_url
                 thread_data["links"] = links
                 return thread_data
         except Exception:
             pass
 
-        # 콘텐츠 필라에 따라 다른 스레드 생성
+        # 콘텐츠 필라에 따라 다른 스레드 생성 (3줄 공식 + 질문형 마무리, 본문 링크 0개)
         pillar = content_pillars[0] if content_pillars else "임상 실화 스레드"
-        
+
         if "임상" in pillar:
-            headline = n.get("headline", "수의사도 안락사 권유했던 0.6kg 아기 푸들, 7일 뒤 걸어 나갔습니다.")
+            headline = n.get("headline", "생후 55일 0.6kg 아기 푸들의 7일 기록, 보호자님들도 기억하실까요?")
             main_post = f"""{headline}
 
-생후 55일, 몸무게 600g. 파보장염으로 혈변·구토·허탈 상태 내원.
+수액 라인 잡기도 버거웠던 작은 체구라, 수의사 진료와 병행하며 입가에 1초 펌프로 덜어주는 나노 몬모릴로나이트 보조사료 관리를 이어갔습니다.
 
-수액 라인 잡기조차 힘든 체구. 김동준 원장(하남 사랑동물병원) 결정: "수의사 진료와 병행한 파보겔 집중 케어 보조"
-
-1초 펌프로 입가 톡. 체내 흡수 0% 나노 몬모릴로나이트가 장 점막만 코팅, 독소만 배출.
-
-Day 1: 혈변 빈도 감소 / Day 3: 사료 자발 섭취 / Day 7: 정상 변·활력 회복 관찰 후 퇴원 🎉
-
-이게 가능한 이유: 화학 약물처럼 간·신장 대사 NO. 장관만 쓸고 내려가는 천연 유래 나노 몬모릴로나이트."""
+아픈 아이를 돌보면서 가장 먼저 기록해 두게 된 변화는 무엇이었나요?"""
         elif "수의사" in pillar:
-            headline = n.get("headline", "강아지 설사한다고 사람 지사제 먹이면 장이 더 망가집니다.")
+            headline = n.get("headline", "강아지 설사에 사람 지사제를 먼저 찾으시면 오히려 주의가 필요합니다.")
             main_post = f"""{headline}
 
-로페라마이드 등 화학 지사제는 장 운동을 강제로 멈춰 장내 독소를 가둡니다.
-파보겔은 나노 몬모릴로나이트로 독소만 자석처럼 흡착 배출.
+장 운동을 억지로 멈추기보다 수분·전해질과 배변 상태를 살피고, 필요하면 비흡수성 원료의 보조사료로 장 점막 보호를 보조하는 게 우선입니다.
 
-체내 흡수 0%라 간·신장 부담 없고, 연령·체중에 맞춰 급여.
-
-주사기 없이 1초 펌프로 아이도 보호자도 스트레스 제로."""
+혹시 급한 상황에서 먼저 확인하시는 아이의 컨디션 기준이 있으신가요?"""
         else:
-            headline = n.get("headline", "새끼 강아지 설사한다고 무작정 굶기는 집사들, 제발 멈춰라.")
+            headline = n.get("headline", "어린 강아지가 설사를 시작했다고 무작정 오래 굶기면 조심해야 합니다.")
             main_post = f"""{headline}
 
-성견이야 반나절 금식이 장을 쉬게 해줄 수 있지만, 2~3개월 새끼나 소형견은 12시간만 굶어도 저혈당 쇼크로 위험해질 수 있습니다.
+2~3개월령 자견이나 소형견은 금식이 길어지면 저혈당 위험이 커지므로, 월령·체중을 먼저 확인하고 수의사 상담을 받는 게 안전합니다.
 
-장벽을 부드럽게 코팅해주면서 장내 유해 독소만 물리적으로 흡착 배출해주는 응급 상비겔 케어가 필수입니다.
+우리 아이가 속이 불편할 때 집에서 가장 먼저 챙겨두시는 체크 항목은 무엇인가요?"""
 
-월령별 안심 가이드와 우리 집 펫 구급함 상비 정보는 아래 첫 댓글에 남겨둘게요."""
+        first_comment = f"""증상별 기본 체크와 파보겔 공식 안내는 아래 페이지에 정리되어 있습니다.
 
-        first_comment = f"""DM 문의가 많아서 바로 보실 수 있게 남겨둡니다.
+👉 공식 안내: {reply_url}
+(혈변·반복 구토·무기력이 동반되면 지체 없이 동물병원 진료를 받으세요.)"""
 
-간·신장 부담 없이 장 점막 보호를 돕는 초미세 나노 몬모릴로나이트 응급 상비겔(파보겔)입니다.
-
-{chr(10).join(self._store_lines(links, keys=["kakao", "smartstore"]))}
-(아이 체온이 떨어지거나 기립이 어려우면 지체 없이 동물병원 응급 진료를 받으셔야 합니다.)
-
-자세한 건 프로필 링크에서 👉 https://parvogel.kr"""
-
-        main_post = main_post.strip()
+        main_post = strip_urls_from_main_post(main_post)
         if SOCIAL_DISCLAIMER not in main_post:
             main_post = f"{main_post}\n\n{SOCIAL_DISCLAIMER}"
 
         return {
             "content_id": f"thread_{datetime.now().strftime('%Y%m%d_%H%M%S')}",
             "main_post": main_post,
-            "first_comment": first_comment.strip(),
+            "first_comment": sanitize_threads_reply(first_comment, fallback_url=reply_url, now=self._now),
+            "reply_url": reply_url,
             "delay_seconds": 90,
-            "links": links
+            "links": links,
         }
 
     # 1. 텔레그램 (내부 공지용)
