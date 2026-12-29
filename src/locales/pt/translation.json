@@ -441,7 +441,7 @@
     "businessNo": "Registro de venda postal: 2017-Seul Mapo-1483 | CNPJ: 312-86-14852",
     "address": "1506, Seongji Building, 75 Keunuro-mal, Mapo-gu, Seul",
     "tel": "Tel: 02-6949-5708",
-    "copyright": "© 2025 Parvogel. Todos os direitos reservados.",
+    "copyright": "© {{year}} Parvogel. Todos os direitos reservados.",
     "privacy": "Política de privacidade",
     "terms": "Termos de serviço",
     "business": "Info da empresa",

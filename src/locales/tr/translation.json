@@ -441,7 +441,7 @@
     "businessNo": "Posta satış kaydı: 2017-Seoul Mapo-1483 | Vergi no: 312-86-14852",
     "address": "1506, Seongji Building, 75 Keunuro-mal, Mapo-gu, Seul",
     "tel": "Tel: 02-6949-5708",
-    "copyright": "© 2025 Parvogel. Tüm hakları saklıdır.",
+    "copyright": "© {{year}} Parvogel. Tüm hakları saklıdır.",
     "privacy": "Gizlilik politikası",
     "terms": "Hizmet şartları",
     "business": "Şirket bilgisi",

@@ -441,7 +441,7 @@
     "businessNo": "通信销售申报: 2017-首尔麻浦-1483 | 事业者登录号: 312-86-14852",
     "address": "首尔特别市麻浦区大井路75号1506室 (道花洞，圣地大厦)",
     "tel": "电话: 02-6949-5708",
-    "copyright": "© 2025 帕博格尔(Parvogel). All rights reserved.",
+    "copyright": "© {{year}} 帕博格尔(Parvogel). All rights reserved.",
     "privacy": "个人信息处理方针",
     "terms": "使用条款",
     "business": "事业者信息确认",

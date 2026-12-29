@@ -441,7 +441,7 @@
     "businessNo": "Регистрация почтовой продажи: 2017-Seoul Mapo-1483 | ИНН: 312-86-14852",
     "address": "1506, Seongji Building, 75 Keunuro-mal, Mapo-gu, Seoul",
     "tel": "Тел: 02-6949-5708",
-    "copyright": "© 2025 Parvogel. Все права защищены.",
+    "copyright": "© {{year}} Parvogel. Все права защищены.",
     "privacy": "Политика конфиденциальности",
     "terms": "Условия",
     "business": "Информация о компании",

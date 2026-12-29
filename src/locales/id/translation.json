@@ -441,7 +441,7 @@
     "businessNo": "Daftar jual pos: 2017-Seoul Mapo-1483 | NIB: 312-86-14852",
     "address": "1506, Seongji Building, 75 Keunuro-mal, Mapo-gu, Seoul",
     "tel": "Telp: 02-6949-5708",
-    "copyright": "© 2025 Parvogel. Hak cipta dilindungi.",
+    "copyright": "© {{year}} Parvogel. Hak cipta dilindungi.",
     "privacy": "Kebijakan privasi",
     "terms": "Syarat layanan",
     "business": "Info bisnis",

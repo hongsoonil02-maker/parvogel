@@ -441,7 +441,7 @@
     "businessNo": "Versandhandelsregistrierung: 2017-Seoul Mapo-1483 | Unternehmensnr: 312-86-14852",
     "address": "1506, Seongji Building, 75 Keunuro-mal, Mapo-gu, Seoul",
     "tel": "Tel: 02-6949-5708",
-    "copyright": "© 2025 Parvogel. Alle Rechte vorbehalten.",
+    "copyright": "© {{year}} Parvogel. Alle Rechte vorbehalten.",
     "privacy": "Datenschutz",
     "terms": "Nutzungsbedingungen",
     "business": "Unternehmensinfo",

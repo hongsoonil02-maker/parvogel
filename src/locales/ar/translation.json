@@ -441,7 +441,7 @@
     "businessNo": "تسجيل بيع بريدي: 2017-Seoul Mapo-1483 | رقم الشركة: 312-86-14852",
     "address": "1506, Seongji Building, 75 Keunuro-mal, Mapo-gu, Seoul",
     "tel": "هاتف: 02-6949-5708",
-    "copyright": "© 2025 Parvogel. جميع الحقوق محفوظة.",
+    "copyright": "© {{year}} Parvogel. جميع الحقوق محفوظة.",
     "privacy": "سياسة الخصوصية",
     "terms": "الشروط",
     "business": "معلومات الشركة",
