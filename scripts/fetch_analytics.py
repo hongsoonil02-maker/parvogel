@@ -1,7 +1,8 @@
-﻿import os
+import os
 import json
 import datetime
 import requests
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from dotenv import load_dotenv
 from google.oauth2 import service_account
 from google.analytics.data_v1beta import BetaAnalyticsDataClient
@@ -124,6 +125,33 @@ def fetch_ga4_data():
     return {"traffic": traffic_rows, "conversions": conv_rows}
 
 
+def sanitize_clarity_url(raw_url):
+    """Clarity Url 값에서 utm_* 파라미터만 남기고 mcp_token·fbclid 등 추적 파라미터를 제거."""
+    if not isinstance(raw_url, str) or "?" not in raw_url:
+        return raw_url
+    parts = urlsplit(raw_url)
+    if parts.scheme not in ("http", "https"):
+        return raw_url
+    utm_params = [
+        (k, v)
+        for k, v in parse_qsl(parts.query, keep_blank_values=False)
+        if k.lower().startswith("utm_")
+    ]
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(utm_params), parts.fragment))
+
+
+def sanitize_clarity_data(obj):
+    """Clarity 응답 내 모든 Url/url 필드의 쿼리스트링을 정규화."""
+    if isinstance(obj, dict):
+        return {
+            k: (sanitize_clarity_url(v) if k.lower() == "url" else sanitize_clarity_data(v))
+            for k, v in obj.items()
+        }
+    if isinstance(obj, list):
+        return [sanitize_clarity_data(item) for item in obj]
+    return obj
+
+
 def fetch_clarity_data():
     if not CLARITY_API_TOKEN:
         return {"error": "Missing CLARITY_API_TOKEN"}
@@ -135,7 +163,7 @@ def fetch_clarity_data():
     try:
         res = requests.get(url, headers=headers, params=params, timeout=30)
         res.raise_for_status()
-        return res.json()
+        return sanitize_clarity_data(res.json())
     except Exception as e:
         return {"error": str(e)}
 
