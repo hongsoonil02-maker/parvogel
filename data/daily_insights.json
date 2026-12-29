@@ -1,24 +1,30 @@
 {
-  "updated_at_utc": "2026-12-27T22:01:40.023153+00:00",
+  "updated_at_utc": "2026-12-29T01:41:29.990355+00:00",
   "ga4": {
     "traffic": [
       {
         "source_medium": "(direct) / (none)",
         "utm_content": "(not set)",
-        "sessions": 37,
-        "avg_duration_sec": 148.6
+        "sessions": 41,
+        "avg_duration_sec": 193.1
       },
       {
         "source_medium": "ig / social",
         "utm_content": "link_in_bio",
-        "sessions": 8,
-        "avg_duration_sec": 39.4
+        "sessions": 9,
+        "avg_duration_sec": 35.5
       },
       {
         "source_medium": "(direct) / (none)",
         "utm_content": "",
-        "sessions": 7,
-        "avg_duration_sec": 18.5
+        "sessions": 6,
+        "avg_duration_sec": 46.9
+      },
+      {
+        "source_medium": "google / organic",
+        "utm_content": "",
+        "sessions": 4,
+        "avg_duration_sec": 125.7
       },
       {
         "source_medium": "m.facebook.com / referral",
@@ -27,22 +33,22 @@
         "avg_duration_sec": 13.3
       },
       {
-        "source_medium": "kakao / cpc",
-        "utm_content": "bizboard_B_symptom",
-        "sessions": 3,
-        "avg_duration_sec": 3.6
-      },
-      {
-        "source_medium": "facebook_page / auto_factory",
-        "utm_content": "dog_emergency_2040",
-        "sessions": 2,
-        "avg_duration_sec": 19.4
-      },
-      {
         "source_medium": "google / organic",
         "utm_content": "(not set)",
         "sessions": 2,
         "avg_duration_sec": 320.7
+      },
+      {
+        "source_medium": "instagram / dm",
+        "utm_content": "",
+        "sessions": 2,
+        "avg_duration_sec": 13.9
+      },
+      {
+        "source_medium": "kakao / cpc",
+        "utm_content": "bizboard_B_symptom",
+        "sessions": 2,
+        "avg_duration_sec": 5.4
       },
       {
         "source_medium": "m.search.naver.com / referral",
@@ -54,7 +60,7 @@
         "source_medium": "(not set)",
         "utm_content": "",
         "sessions": 1,
-        "avg_duration_sec": 889.0
+        "avg_duration_sec": 1334.1
       },
       {
         "source_medium": "bing / organic",
@@ -81,13 +87,29 @@
         "avg_duration_sec": 56.8
       },
       {
-        "source_medium": "youtube.com / referral",
-        "utm_content": "(not set)",
+        "source_medium": "m.search.naver.com / referral",
+        "utm_content": "",
         "sessions": 1,
-        "avg_duration_sec": 258.0
+        "avg_duration_sec": 35.4
       }
     ],
     "conversions": [
+      {
+        "event_name": "select_item",
+        "source_medium": "(not set)",
+        "utm_content": "",
+        "item_id": "parvogel-100ml",
+        "item_name": "파보겔 (11st)",
+        "outbound_clicks": 2
+      },
+      {
+        "event_name": "select_item",
+        "source_medium": "google / organic",
+        "utm_content": "",
+        "item_id": "parvogel-100ml",
+        "item_name": "파보겔 (gmarket)",
+        "outbound_clicks": 2
+      },
       {
         "event_name": "select_item",
         "source_medium": "ig / social",
@@ -102,6 +124,38 @@
         "utm_content": "(not set)",
         "item_id": "parvogel-100ml-mid-cta",
         "item_name": "파보겔 (coupang)",
+        "outbound_clicks": 1
+      },
+      {
+        "event_name": "select_item",
+        "source_medium": "(not set)",
+        "utm_content": "",
+        "item_id": "parvogel-100ml",
+        "item_name": "파보겔 (auction)",
+        "outbound_clicks": 1
+      },
+      {
+        "event_name": "select_item",
+        "source_medium": "(not set)",
+        "utm_content": "",
+        "item_id": "parvogel-100ml",
+        "item_name": "파보겔 (gmarket)",
+        "outbound_clicks": 1
+      },
+      {
+        "event_name": "select_item",
+        "source_medium": "(not set)",
+        "utm_content": "",
+        "item_id": "parvogel-100ml",
+        "item_name": "파보겔 (kakao_store)",
+        "outbound_clicks": 1
+      },
+      {
+        "event_name": "select_item",
+        "source_medium": "(not set)",
+        "utm_content": "",
+        "item_id": "parvogel-100ml",
+        "item_name": "파보겔 (toss)",
         "outbound_clicks": 1
       },
       {
@@ -137,12 +191,12 @@
         "outbound_clicks": 1
       },
       {
-        "event_name": "select_item",
-        "source_medium": "youtube.com / referral",
-        "utm_content": "(not set)",
-        "item_id": "parvogel-100ml",
-        "item_name": "파보겔 (kakao_store)",
-        "outbound_clicks": 1
+        "event_name": "outbound_market_click",
+        "source_medium": "(not set)",
+        "utm_content": "",
+        "item_id": "(not set)",
+        "item_name": "(not set)",
+        "outbound_clicks": 6
       },
       {
         "event_name": "outbound_market_click",
@@ -162,15 +216,15 @@
       },
       {
         "event_name": "outbound_market_click",
-        "source_medium": "(direct) / (none)",
-        "utm_content": "(not set)",
+        "source_medium": "google / organic",
+        "utm_content": "",
         "item_id": "(not set)",
         "item_name": "(not set)",
-        "outbound_clicks": 1
+        "outbound_clicks": 2
       },
       {
         "event_name": "outbound_market_click",
-        "source_medium": "youtube.com / referral",
+        "source_medium": "(direct) / (none)",
         "utm_content": "(not set)",
         "item_id": "(not set)",
         "item_name": "(not set)",
@@ -183,12 +237,36 @@
       "metricName": "DeadClickCount",
       "information": [
         {
-          "sessionsCount": 11,
+          "sessionsCount": 20,
+          "sessionsWithMetricPercentage": 10,
+          "sessionsWithoutMetricPercentage": 90,
+          "pagesViews": 2,
+          "subTotal": 26,
+          "Url": "https://parvogel.kr/"
+        },
+        {
+          "sessionsCount": 1,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/"
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=dm&utm_campaign=reels_autodm"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/blog/"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=dm&utm_campaign=reels_autodm&mcp_token=eyJwaWQiOjYyMTg1NTcsInNpZCI6MjAxODU2NjY5LCJheCI6IjI0MTdjOTc1NWEwNzU3ZjAxN2FiNjVkMmZiY2VlNWI2IiwidHMiOjE3OTg0NjM4OTksImV4cCI6MTgwMDg4MzA5OX0.x22Gyo7wOO0xrQjtxfgFTUs5j9RPrLjq1RguAjW9WQ4"
         },
         {
           "sessionsCount": 1,
@@ -205,22 +283,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFOG0UH8fTqTmfvHEBWDXwVcSCnwylzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAacrR6ZmRqmdCy9nGSnjBP74s9rKBjsRz7MK6FGD78L6HFg21HL2UoQe9tPWdw_aem_IaW1NnfBwEFNiXajiwsb0g"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAadqqcmCUmIqvHxE0dlx0ned1Q-ynAoGq7CQ8bfJaCsVO_oZndXMwR2X6BeCGw_aem_mUUoQ8wLOYSIkSN8Va2row"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMebmpoO5bCuQRQ-x1nmDzhQLQaK9zcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadb9E1ENthMJ7Fjz2DX4hdsgqOP8hWzrGbY6_6AWqYlmfL4vLrbCoLqALhAMw_aem_LPccA2CKgR_5el3mfanLvQ"
         },
         {
           "sessionsCount": 1,
@@ -236,7 +298,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMrkt46vkBsFT7EpjBo5sc54y39YFzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadzIQKXvK6JTYX97F84SOMXY1P0bctL44_qpvcrsgHHnyEq1Wp_m823IsP19g_aem__qDtYUcWKe6AKbsOKh-1vQ"
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAaetPEu6i3tZyrEHQWXNZ7xjHAx1YwDUnTZX7xlQUY4DvmErdi0c1bQ7FVwZjA_aem_xeU3NeQOaTaIQqfl-dxnOw"
         }
       ]
     },
@@ -244,12 +306,36 @@
       "metricName": "ExcessiveScroll",
       "information": [
         {
-          "sessionsCount": 11,
+          "sessionsCount": 20,
+          "sessionsWithMetricPercentage": 5,
+          "sessionsWithoutMetricPercentage": 95,
+          "pagesViews": 1,
+          "subTotal": 1,
+          "Url": "https://parvogel.kr/"
+        },
+        {
+          "sessionsCount": 1,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/"
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=dm&utm_campaign=reels_autodm"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/blog/"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=dm&utm_campaign=reels_autodm&mcp_token=eyJwaWQiOjYyMTg1NTcsInNpZCI6MjAxODU2NjY5LCJheCI6IjI0MTdjOTc1NWEwNzU3ZjAxN2FiNjVkMmZiY2VlNWI2IiwidHMiOjE3OTg0NjM4OTksImV4cCI6MTgwMDg4MzA5OX0.x22Gyo7wOO0xrQjtxfgFTUs5j9RPrLjq1RguAjW9WQ4"
         },
         {
           "sessionsCount": 1,
@@ -273,22 +359,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAadqqcmCUmIqvHxE0dlx0ned1Q-ynAoGq7CQ8bfJaCsVO_oZndXMwR2X6BeCGw_aem_mUUoQ8wLOYSIkSN8Va2row"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMebmpoO5bCuQRQ-x1nmDzhQLQaK9zcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadb9E1ENthMJ7Fjz2DX4hdsgqOP8hWzrGbY6_6AWqYlmfL4vLrbCoLqALhAMw_aem_LPccA2CKgR_5el3mfanLvQ"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFOU-4Xzcf04S__N3HCPZx79s1kteFzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAaed98IC9Y3l9MWEBIqhIgTIRqdERZlG-VvyXdJ86F4wglksl6knRUK3Jigv6w_aem_JbOvLxvjiBFiA6kjKL0GAw"
         },
         {
@@ -297,7 +367,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMrkt46vkBsFT7EpjBo5sc54y39YFzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadzIQKXvK6JTYX97F84SOMXY1P0bctL44_qpvcrsgHHnyEq1Wp_m823IsP19g_aem__qDtYUcWKe6AKbsOKh-1vQ"
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAaetPEu6i3tZyrEHQWXNZ7xjHAx1YwDUnTZX7xlQUY4DvmErdi0c1bQ7FVwZjA_aem_xeU3NeQOaTaIQqfl-dxnOw"
         }
       ]
     },
@@ -305,12 +375,36 @@
       "metricName": "RageClickCount",
       "information": [
         {
-          "sessionsCount": 11,
+          "sessionsCount": 20,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=dm&utm_campaign=reels_autodm"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/blog/"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=dm&utm_campaign=reels_autodm&mcp_token=eyJwaWQiOjYyMTg1NTcsInNpZCI6MjAxODU2NjY5LCJheCI6IjI0MTdjOTc1NWEwNzU3ZjAxN2FiNjVkMmZiY2VlNWI2IiwidHMiOjE3OTg0NjM4OTksImV4cCI6MTgwMDg4MzA5OX0.x22Gyo7wOO0xrQjtxfgFTUs5j9RPrLjq1RguAjW9WQ4"
         },
         {
           "sessionsCount": 1,
@@ -334,22 +428,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAadqqcmCUmIqvHxE0dlx0ned1Q-ynAoGq7CQ8bfJaCsVO_oZndXMwR2X6BeCGw_aem_mUUoQ8wLOYSIkSN8Va2row"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMebmpoO5bCuQRQ-x1nmDzhQLQaK9zcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadb9E1ENthMJ7Fjz2DX4hdsgqOP8hWzrGbY6_6AWqYlmfL4vLrbCoLqALhAMw_aem_LPccA2CKgR_5el3mfanLvQ"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFOU-4Xzcf04S__N3HCPZx79s1kteFzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAaed98IC9Y3l9MWEBIqhIgTIRqdERZlG-VvyXdJ86F4wglksl6knRUK3Jigv6w_aem_JbOvLxvjiBFiA6kjKL0GAw"
         },
         {
@@ -358,7 +436,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMrkt46vkBsFT7EpjBo5sc54y39YFzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadzIQKXvK6JTYX97F84SOMXY1P0bctL44_qpvcrsgHHnyEq1Wp_m823IsP19g_aem__qDtYUcWKe6AKbsOKh-1vQ"
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAaetPEu6i3tZyrEHQWXNZ7xjHAx1YwDUnTZX7xlQUY4DvmErdi0c1bQ7FVwZjA_aem_xeU3NeQOaTaIQqfl-dxnOw"
         }
       ]
     },
@@ -366,12 +444,36 @@
       "metricName": "QuickbackClick",
       "information": [
         {
-          "sessionsCount": 11,
+          "sessionsCount": 20,
+          "sessionsWithMetricPercentage": 5,
+          "sessionsWithoutMetricPercentage": 95,
+          "pagesViews": 2,
+          "subTotal": 2,
+          "Url": "https://parvogel.kr/"
+        },
+        {
+          "sessionsCount": 1,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/"
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=dm&utm_campaign=reels_autodm"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/blog/"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=dm&utm_campaign=reels_autodm&mcp_token=eyJwaWQiOjYyMTg1NTcsInNpZCI6MjAxODU2NjY5LCJheCI6IjI0MTdjOTc1NWEwNzU3ZjAxN2FiNjVkMmZiY2VlNWI2IiwidHMiOjE3OTg0NjM4OTksImV4cCI6MTgwMDg4MzA5OX0.x22Gyo7wOO0xrQjtxfgFTUs5j9RPrLjq1RguAjW9WQ4"
         },
         {
           "sessionsCount": 1,
@@ -395,22 +497,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAadqqcmCUmIqvHxE0dlx0ned1Q-ynAoGq7CQ8bfJaCsVO_oZndXMwR2X6BeCGw_aem_mUUoQ8wLOYSIkSN8Va2row"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMebmpoO5bCuQRQ-x1nmDzhQLQaK9zcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadb9E1ENthMJ7Fjz2DX4hdsgqOP8hWzrGbY6_6AWqYlmfL4vLrbCoLqALhAMw_aem_LPccA2CKgR_5el3mfanLvQ"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFOU-4Xzcf04S__N3HCPZx79s1kteFzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAaed98IC9Y3l9MWEBIqhIgTIRqdERZlG-VvyXdJ86F4wglksl6knRUK3Jigv6w_aem_JbOvLxvjiBFiA6kjKL0GAw"
         },
         {
@@ -419,7 +505,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMrkt46vkBsFT7EpjBo5sc54y39YFzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadzIQKXvK6JTYX97F84SOMXY1P0bctL44_qpvcrsgHHnyEq1Wp_m823IsP19g_aem__qDtYUcWKe6AKbsOKh-1vQ"
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAaetPEu6i3tZyrEHQWXNZ7xjHAx1YwDUnTZX7xlQUY4DvmErdi0c1bQ7FVwZjA_aem_xeU3NeQOaTaIQqfl-dxnOw"
         }
       ]
     },
@@ -427,12 +513,36 @@
       "metricName": "ScriptErrorCount",
       "information": [
         {
-          "sessionsCount": 11,
+          "sessionsCount": 20,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=dm&utm_campaign=reels_autodm"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/blog/"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=dm&utm_campaign=reels_autodm&mcp_token=eyJwaWQiOjYyMTg1NTcsInNpZCI6MjAxODU2NjY5LCJheCI6IjI0MTdjOTc1NWEwNzU3ZjAxN2FiNjVkMmZiY2VlNWI2IiwidHMiOjE3OTg0NjM4OTksImV4cCI6MTgwMDg4MzA5OX0.x22Gyo7wOO0xrQjtxfgFTUs5j9RPrLjq1RguAjW9WQ4"
         },
         {
           "sessionsCount": 1,
@@ -456,31 +566,15 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAadqqcmCUmIqvHxE0dlx0ned1Q-ynAoGq7CQ8bfJaCsVO_oZndXMwR2X6BeCGw_aem_mUUoQ8wLOYSIkSN8Va2row"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMebmpoO5bCuQRQ-x1nmDzhQLQaK9zcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadb9E1ENthMJ7Fjz2DX4hdsgqOP8hWzrGbY6_6AWqYlmfL4vLrbCoLqALhAMw_aem_LPccA2CKgR_5el3mfanLvQ"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFOU-4Xzcf04S__N3HCPZx79s1kteFzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAaed98IC9Y3l9MWEBIqhIgTIRqdERZlG-VvyXdJ86F4wglksl6knRUK3Jigv6w_aem_JbOvLxvjiBFiA6kjKL0GAw"
         },
         {
           "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMrkt46vkBsFT7EpjBo5sc54y39YFzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadzIQKXvK6JTYX97F84SOMXY1P0bctL44_qpvcrsgHHnyEq1Wp_m823IsP19g_aem__qDtYUcWKe6AKbsOKh-1vQ"
+          "sessionsWithMetricPercentage": 100,
+          "sessionsWithoutMetricPercentage": 0,
+          "pagesViews": 1,
+          "subTotal": 1,
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAaetPEu6i3tZyrEHQWXNZ7xjHAx1YwDUnTZX7xlQUY4DvmErdi0c1bQ7FVwZjA_aem_xeU3NeQOaTaIQqfl-dxnOw"
         }
       ]
     },
@@ -488,12 +582,36 @@
       "metricName": "ErrorClickCount",
       "information": [
         {
-          "sessionsCount": 11,
+          "sessionsCount": 20,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=dm&utm_campaign=reels_autodm"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/blog/"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=dm&utm_campaign=reels_autodm&mcp_token=eyJwaWQiOjYyMTg1NTcsInNpZCI6MjAxODU2NjY5LCJheCI6IjI0MTdjOTc1NWEwNzU3ZjAxN2FiNjVkMmZiY2VlNWI2IiwidHMiOjE3OTg0NjM4OTksImV4cCI6MTgwMDg4MzA5OX0.x22Gyo7wOO0xrQjtxfgFTUs5j9RPrLjq1RguAjW9WQ4"
         },
         {
           "sessionsCount": 1,
@@ -517,22 +635,6 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAadqqcmCUmIqvHxE0dlx0ned1Q-ynAoGq7CQ8bfJaCsVO_oZndXMwR2X6BeCGw_aem_mUUoQ8wLOYSIkSN8Va2row"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMebmpoO5bCuQRQ-x1nmDzhQLQaK9zcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadb9E1ENthMJ7Fjz2DX4hdsgqOP8hWzrGbY6_6AWqYlmfL4vLrbCoLqALhAMw_aem_LPccA2CKgR_5el3mfanLvQ"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFOU-4Xzcf04S__N3HCPZx79s1kteFzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAaed98IC9Y3l9MWEBIqhIgTIRqdERZlG-VvyXdJ86F4wglksl6knRUK3Jigv6w_aem_JbOvLxvjiBFiA6kjKL0GAw"
         },
         {
@@ -541,7 +643,7 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMrkt46vkBsFT7EpjBo5sc54y39YFzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadzIQKXvK6JTYX97F84SOMXY1P0bctL44_qpvcrsgHHnyEq1Wp_m823IsP19g_aem__qDtYUcWKe6AKbsOKh-1vQ"
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAaetPEu6i3tZyrEHQWXNZ7xjHAx1YwDUnTZX7xlQUY4DvmErdi0c1bQ7FVwZjA_aem_xeU3NeQOaTaIQqfl-dxnOw"
         }
       ]
     },
@@ -549,8 +651,20 @@
       "metricName": "ScrollDepth",
       "information": [
         {
-          "averageScrollDepth": 10.33,
+          "averageScrollDepth": 31.64,
           "Url": "https://parvogel.kr/"
+        },
+        {
+          "averageScrollDepth": 2,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=dm&utm_campaign=reels_autodm"
+        },
+        {
+          "averageScrollDepth": 100,
+          "Url": "https://parvogel.kr/blog/"
+        },
+        {
+          "averageScrollDepth": 4,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=dm&utm_campaign=reels_autodm&mcp_token=eyJwaWQiOjYyMTg1NTcsInNpZCI6MjAxODU2NjY5LCJheCI6IjI0MTdjOTc1NWEwNzU3ZjAxN2FiNjVkMmZiY2VlNWI2IiwidHMiOjE3OTg0NjM4OTksImV4cCI6MTgwMDg4MzA5OX0.x22Gyo7wOO0xrQjtxfgFTUs5j9RPrLjq1RguAjW9WQ4"
         },
         {
           "averageScrollDepth": 3,
@@ -561,20 +675,12 @@
           "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFOG0UH8fTqTmfvHEBWDXwVcSCnwylzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAacrR6ZmRqmdCy9nGSnjBP74s9rKBjsRz7MK6FGD78L6HFg21HL2UoQe9tPWdw_aem_IaW1NnfBwEFNiXajiwsb0g"
         },
         {
-          "averageScrollDepth": 44,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAadqqcmCUmIqvHxE0dlx0ned1Q-ynAoGq7CQ8bfJaCsVO_oZndXMwR2X6BeCGw_aem_mUUoQ8wLOYSIkSN8Va2row"
-        },
-        {
-          "averageScrollDepth": 49,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMebmpoO5bCuQRQ-x1nmDzhQLQaK9zcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadb9E1ENthMJ7Fjz2DX4hdsgqOP8hWzrGbY6_6AWqYlmfL4vLrbCoLqALhAMw_aem_LPccA2CKgR_5el3mfanLvQ"
-        },
-        {
           "averageScrollDepth": 42,
           "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFOU-4Xzcf04S__N3HCPZx79s1kteFzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAaed98IC9Y3l9MWEBIqhIgTIRqdERZlG-VvyXdJ86F4wglksl6knRUK3Jigv6w_aem_JbOvLxvjiBFiA6kjKL0GAw"
         },
         {
-          "averageScrollDepth": 38,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMrkt46vkBsFT7EpjBo5sc54y39YFzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadzIQKXvK6JTYX97F84SOMXY1P0bctL44_qpvcrsgHHnyEq1Wp_m823IsP19g_aem__qDtYUcWKe6AKbsOKh-1vQ"
+          "averageScrollDepth": 14,
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAaetPEu6i3tZyrEHQWXNZ7xjHAx1YwDUnTZX7xlQUY4DvmErdi0c1bQ7FVwZjA_aem_xeU3NeQOaTaIQqfl-dxnOw"
         }
       ]
     },
@@ -582,18 +688,32 @@
       "metricName": "Traffic",
       "information": [
         {
-          "totalSessionCount": 11,
-          "totalBotSessionCount": 11,
-          "distinctUserCount": 11,
-          "pagesPerSessionPercentage": 1.0909090909090908,
+          "totalSessionCount": 20,
+          "totalBotSessionCount": 19,
+          "distinctUserCount": 19,
+          "pagesPerSessionPercentage": 1.3,
           "Url": "https://parvogel.kr/"
         },
         {
-          "totalSessionCount": 0,
-          "totalBotSessionCount": 1,
-          "distinctUserCount": 0,
-          "pagesPerSessionPercentage": null,
-          "Url": "https://parvogel.kr/?utm_source=youtube_shorts&utm_medium=auto_factory&utm_campaign=parvogel_b2c_shorts&utm_content=pump_zero_stress_2040"
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=dm&utm_campaign=reels_autodm"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 2,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 6,
+          "Url": "https://parvogel.kr/blog/"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=dm&utm_campaign=reels_autodm&mcp_token=eyJwaWQiOjYyMTg1NTcsInNpZCI6MjAxODU2NjY5LCJheCI6IjI0MTdjOTc1NWEwNzU3ZjAxN2FiNjVkMmZiY2VlNWI2IiwidHMiOjE3OTg0NjM4OTksImV4cCI6MTgwMDg4MzA5OX0.x22Gyo7wOO0xrQjtxfgFTUs5j9RPrLjq1RguAjW9WQ4"
         },
         {
           "totalSessionCount": 1,
@@ -610,18 +730,11 @@
           "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFOG0UH8fTqTmfvHEBWDXwVcSCnwylzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAacrR6ZmRqmdCy9nGSnjBP74s9rKBjsRz7MK6FGD78L6HFg21HL2UoQe9tPWdw_aem_IaW1NnfBwEFNiXajiwsb0g"
         },
         {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAadqqcmCUmIqvHxE0dlx0ned1Q-ynAoGq7CQ8bfJaCsVO_oZndXMwR2X6BeCGw_aem_mUUoQ8wLOYSIkSN8Va2row"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 2,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMebmpoO5bCuQRQ-x1nmDzhQLQaK9zcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadb9E1ENthMJ7Fjz2DX4hdsgqOP8hWzrGbY6_6AWqYlmfL4vLrbCoLqALhAMw_aem_LPccA2CKgR_5el3mfanLvQ"
+          "totalSessionCount": 0,
+          "totalBotSessionCount": 2,
+          "distinctUserCount": 0,
+          "pagesPerSessionPercentage": null,
+          "Url": "https://parvogel.kr/blog/puppy-parvo-recovery-case/"
         },
         {
           "totalSessionCount": 1,
@@ -631,18 +744,18 @@
           "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFOU-4Xzcf04S__N3HCPZx79s1kteFzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAaed98IC9Y3l9MWEBIqhIgTIRqdERZlG-VvyXdJ86F4wglksl6knRUK3Jigv6w_aem_JbOvLxvjiBFiA6kjKL0GAw"
         },
         {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMrkt46vkBsFT7EpjBo5sc54y39YFzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadzIQKXvK6JTYX97F84SOMXY1P0bctL44_qpvcrsgHHnyEq1Wp_m823IsP19g_aem__qDtYUcWKe6AKbsOKh-1vQ"
-        },
-        {
           "totalSessionCount": 0,
           "totalBotSessionCount": 1,
           "distinctUserCount": 0,
           "pagesPerSessionPercentage": null,
           "Url": "https://parvogel.kr/policy/returns/**"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAaetPEu6i3tZyrEHQWXNZ7xjHAx1YwDUnTZX7xlQUY4DvmErdi0c1bQ7FVwZjA_aem_xeU3NeQOaTaIQqfl-dxnOw"
         }
       ]
     },
@@ -650,9 +763,24 @@
       "metricName": "EngagementTime",
       "information": [
         {
-          "totalTime": 26,
-          "activeTime": 26,
+          "totalTime": 156,
+          "activeTime": 54,
           "Url": "https://parvogel.kr/"
+        },
+        {
+          "totalTime": 22,
+          "activeTime": 22,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=dm&utm_campaign=reels_autodm"
+        },
+        {
+          "totalTime": 3,
+          "activeTime": 3,
+          "Url": "https://parvogel.kr/blog/"
+        },
+        {
+          "totalTime": 8,
+          "activeTime": 3,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=dm&utm_campaign=reels_autodm&mcp_token=eyJwaWQiOjYyMTg1NTcsInNpZCI6MjAxODU2NjY5LCJheCI6IjI0MTdjOTc1NWEwNzU3ZjAxN2FiNjVkMmZiY2VlNWI2IiwidHMiOjE3OTg0NjM4OTksImV4cCI6MTgwMDg4MzA5OX0.x22Gyo7wOO0xrQjtxfgFTUs5j9RPrLjq1RguAjW9WQ4"
         },
         {
           "totalTime": 19,
@@ -665,24 +793,14 @@
           "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFOG0UH8fTqTmfvHEBWDXwVcSCnwylzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAacrR6ZmRqmdCy9nGSnjBP74s9rKBjsRz7MK6FGD78L6HFg21HL2UoQe9tPWdw_aem_IaW1NnfBwEFNiXajiwsb0g"
         },
         {
-          "totalTime": 136,
-          "activeTime": 87,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAadqqcmCUmIqvHxE0dlx0ned1Q-ynAoGq7CQ8bfJaCsVO_oZndXMwR2X6BeCGw_aem_mUUoQ8wLOYSIkSN8Va2row"
-        },
-        {
-          "totalTime": 934,
-          "activeTime": 172,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMebmpoO5bCuQRQ-x1nmDzhQLQaK9zcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadb9E1ENthMJ7Fjz2DX4hdsgqOP8hWzrGbY6_6AWqYlmfL4vLrbCoLqALhAMw_aem_LPccA2CKgR_5el3mfanLvQ"
-        },
-        {
           "totalTime": 70,
           "activeTime": 70,
           "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFOU-4Xzcf04S__N3HCPZx79s1kteFzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAaed98IC9Y3l9MWEBIqhIgTIRqdERZlG-VvyXdJ86F4wglksl6knRUK3Jigv6w_aem_JbOvLxvjiBFiA6kjKL0GAw"
         },
         {
-          "totalTime": 221,
-          "activeTime": 205,
-          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJmZGlkFlFMrkt46vkBsFT7EpjBo5sc54y39YFzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadzIQKXvK6JTYX97F84SOMXY1P0bctL44_qpvcrsgHHnyEq1Wp_m823IsP19g_aem__qDtYUcWKe6AKbsOKh-1vQ"
+          "totalTime": 53,
+          "activeTime": 23,
+          "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAaetPEu6i3tZyrEHQWXNZ7xjHAx1YwDUnTZX7xlQUY4DvmErdi0c1bQ7FVwZjA_aem_xeU3NeQOaTaIQqfl-dxnOw"
         }
       ]
     }
