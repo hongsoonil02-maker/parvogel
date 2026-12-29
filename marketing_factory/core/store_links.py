@@ -25,6 +25,7 @@ CONFIG_PATH = os.path.join(FACTORY_DIR, "config", "channels_config.json")
 
 KST = datetime.timezone(datetime.timedelta(hours=9))
 NAVER_PAUSE_START_KST = datetime.datetime(2026, 12, 14, 0, 0, 0, tzinfo=KST)
+NAVER_REOPEN_DATE_KST = datetime.datetime(2027, 1, 15, 0, 0, 0, tzinfo=KST)
 
 # (key, 표시 이름, channels_config 키) — 노출 순서
 STORE_CHANNELS: Tuple[Tuple[str, str, str], ...] = (
@@ -64,12 +65,36 @@ def load_channels_config(path: Optional[str] = None) -> Dict[str, Any]:
         return json.load(f)
 
 
-def is_naver_store_paused(now: Optional[datetime.datetime] = None) -> bool:
-    """src/config/storeLinks.js의 isNaverStorePaused와 동일한 판정."""
+def is_before_smartstore_reopen(now: Optional[datetime.datetime] = None) -> bool:
+    """스마트스토어 재오픈 예정일(2027-01-15 00:00 KST) 이전인지 판정한다."""
     current = now or datetime.datetime.now(KST)
     if current.tzinfo is None:
         current = current.replace(tzinfo=KST)
-    return current >= NAVER_PAUSE_START_KST
+    return current < NAVER_REOPEN_DATE_KST
+
+
+def is_smartstore_url(text: str) -> bool:
+    """문자열에 스마트스토어 URL 또는 표기가 포함되어 있는지 판정한다."""
+    lowered = (text or "").lower()
+    return any(marker.lower() in lowered for marker in PAUSED_STORE_TEXT_MARKERS)
+
+
+def is_naver_store_paused(
+    now: Optional[datetime.datetime] = None,
+    path: Optional[str] = None,
+) -> bool:
+    """src/config/storeLinks.js의 isNaverStorePaused와 동일한 판정 + 2027-01-15 재오픈 가드."""
+    current = now or datetime.datetime.now(KST)
+    if current.tzinfo is None:
+        current = current.replace(tzinfo=KST)
+    if current < NAVER_PAUSE_START_KST:
+        return False
+    if current < NAVER_REOPEN_DATE_KST:
+        return True
+    try:
+        return not bool(get_store_links(path).get("smartstore"))
+    except Exception:
+        return True
 
 
 def get_store_links(path: Optional[str] = None) -> Dict[str, str]:

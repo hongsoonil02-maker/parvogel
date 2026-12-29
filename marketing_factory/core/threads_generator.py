@@ -2,20 +2,22 @@
 """
 Threads Content Generator Engine for Parvogel (파보겔)
 - 페르소나: 한국아그로 수의학 학술팀 & 김동준 원장(파보겔 학술자문위원) 임상 팩트 기반 안심 케어 노트
-- 스레드 알고리즘 최적화:
-  1) 첫 줄 0.5초 스크롤 스토퍼 후킹
-  2) 본문 3~5줄 담백한 임상 팩트 (외부 링크 0개, 마지막 문장은 첫 댓글 확인 유도)
-  3) 첫 댓글 타래: 1~3분 지연 게시 (자연스러운 전환, [스토어링크] 치환)
-- 콘텐츠 믹스: Type A(40%) / Type B(40%) / Type C(20%)
+- MKT-009 스레드 운영 기준 반영:
+  1) 3줄 공식: 1줄 훅 / 2줄 핵심 케어 팩트 / 3줄 질문형 마무리(?).
+  2) 본문 외부 링크 0개 (알고리즘 페널티 방지 및 스하리/참여 유도 문구 금지).
+  3) 이어지는 답글(first_comment)에만 parvogel.kr UTM 링크 1개 배치 (스마트스토어 2027-01-15 재오픈 전 제외).
+  4) 콘텐츠 믹스 7:3 — 일상·정보(Type A 35% + Type D 35% = 70%) / 제품 소개(Type B 15% + Type C 15% = 30%).
 """
 
 import os
+import re
 import sys
 import json
 import random
 import datetime
 import requests
-from typing import Dict, Any, List
+from urllib.parse import urlparse, parse_qsl, urlencode, urlunparse
+from typing import Dict, Any, List, Optional
 
 # UTF-8 출력 보장
 if hasattr(sys.stdout, 'reconfigure'):
@@ -33,174 +35,273 @@ try:
 except ImportError:
     pass
 
-# 스토어 링크 — store_links.py(단일 소스)를 따르며, 스마트스토어 일시중지 기간에는 카카오 쇼핑하기로 대체된다.
+try:
+    from . import store_links as _store_links
+except (ImportError, ValueError):
+    from core import store_links as _store_links
+
+try:
+    from .content_compliance import find_rule_violations, load_compliance_rules
+except (ImportError, ValueError):
+    from core.content_compliance import find_rule_violations, load_compliance_rules
+
+PARVOGEL_THREADS_BASE_URL = "https://parvogel.kr/"
 DEFAULT_STORE_URL = os.environ.get("PARVOGEL_STORE_URL", "").strip()
 
+_URL_RE = re.compile(
+    r"(?:https?://\S+|www\.\S+|\b(?:parvogel\.kr|smartstore\.naver\.com|coupang\.com|item\.gmarket\.co\.kr|store\.kakao\.com|toss\.shopping|m\.11st\.co\.kr|itempage3\.auction\.co\.kr)(?:/\S*)?)",
+    re.IGNORECASE,
+)
 
-def resolve_store_url(now=None) -> str:
-    """현재 살아 있는 기본 구매처 URL을 돌려준다(스마트스토어 일시중지 자동 반영)."""
-    if DEFAULT_STORE_URL:
-        return DEFAULT_STORE_URL
-    try:
+
+def _slugify_utm_content(value: str) -> str:
+    slug = re.sub(r"[^a-z0-9_-]+", "_", (value or "").strip().lower()).strip("_")
+    return slug or "daily"
+
+
+def build_parvogel_threads_url(
+    content_type: str = "",
+    theme_id: str = "daily",
+    now=None,
+) -> str:
+    """스레드 답글 전용 단일 parvogel.kr UTM 링크를 생성한다.
+
+    - PARVOGEL_STORE_URL 환경변수가 있더라도 host가 parvogel.kr / www.parvogel.kr 이고
+      스마트스토어/타 몰/폐기 URL이 아닌 경우에만 베이스 URL로 사용한다.
+    - 스마트스토어는 2027-01-15 재오픈 전까지 어떤 경우에도 사용하지 않는다.
+    """
+    env_url = os.environ.get("PARVOGEL_STORE_URL", DEFAULT_STORE_URL).strip()
+    base = PARVOGEL_THREADS_BASE_URL
+    if env_url:
         try:
-            from . import store_links as _store_links
-        except (ImportError, ValueError):
-            from core import store_links as _store_links
+            parsed_env = urlparse(env_url)
+            host = (parsed_env.netloc or "").lower()
+            is_dead = any(tok in env_url for tok in _store_links.LEGACY_DEAD_URL_TOKENS)
+            if (
+                parsed_env.scheme in ("http", "https")
+                and host in ("parvogel.kr", "www.parvogel.kr")
+                and not _store_links.is_smartstore_url(env_url)
+                and not is_dead
+            ):
+                base = env_url
+        except Exception:
+            base = PARVOGEL_THREADS_BASE_URL
 
-        if not _store_links.is_naver_store_paused(now):
-            smartstore = _store_links.get_store_links().get("smartstore") or ""
-            if smartstore:
-                return smartstore
-        channels = _store_links.default_purchase_channels(now=now)
-        if channels:
-            return channels[0][2]
-        return _store_links.get_store_links().get("site") or "https://parvogel.kr/"
-    except Exception:
-        return "https://parvogel.kr/"
+    parsed = urlparse(base)
+    qs = dict(parse_qsl(parsed.query))
+    content_slug = _slugify_utm_content(theme_id or content_type or "daily")
+    qs.update({
+        "utm_source": "threads",
+        "utm_medium": "social",
+        "utm_campaign": "mkt009_threads",
+        "utm_content": content_slug,
+    })
+    new_query = urlencode(qs)
+    return urlunparse((parsed.scheme, parsed.netloc, parsed.path or "/", parsed.params, new_query, parsed.fragment))
 
-# 큐레이션된 수의학 임상 팩트베이스 (김동준 원장 감수 기반 템플릿 풀)
+
+def resolve_store_url(now=None, theme_id: str = "daily", content_type: str = "") -> str:
+    """스레드 답글에 넣을 parvogel.kr UTM 링크를 반환한다(스마트스토어·외부몰 나열 차단)."""
+    return build_parvogel_threads_url(content_type=content_type, theme_id=theme_id, now=now)
+
+
+def strip_urls_from_main_post(text: str) -> str:
+    """스레드 본문에서 URL·도메인 및 링크 전용 화살표 라인을 제거한다."""
+    if not text:
+        return ""
+    cleaned_lines: List[str] = []
+    for line in str(text).splitlines():
+        if not line.strip():
+            cleaned_lines.append("")
+            continue
+        without_url = _URL_RE.sub("", line).strip()
+        # URL을 지웠더니 이모지/구두점/화살표만 남은 줄은 통째로 제거한다.
+        stripped_markers = re.sub(r"[👉🎬🔗▶•·:\-\s]+", "", without_url)
+        if not stripped_markers:
+            continue
+        # '자세한 건:' 처럼 콜론만 끝에 남은 경우도 정리한다.
+        without_url = re.sub(r"\s{2,}", " ", without_url).rstrip(" :")
+        if without_url:
+            cleaned_lines.append(without_url)
+
+    # 연속 빈 줄을 최대 1개로 축소
+    out: List[str] = []
+    prev_blank = True
+    for line in cleaned_lines:
+        if line == "":
+            if not prev_blank:
+                out.append("")
+            prev_blank = True
+        else:
+            out.append(line)
+            prev_blank = False
+    return "\n".join(out).strip()
+
+
+def sanitize_threads_reply(text: str, fallback_url: str, now=None) -> str:
+    """답글에서 재오픈 전 스마트스토어 흔적을 제거하고, 링크가 비면 단일 공식 링크를 보충한다."""
+    raw = (text or "").strip()
+    if _store_links.is_before_smartstore_reopen(now) or _store_links.is_naver_store_paused(now):
+        lines = [
+            line
+            for line in raw.splitlines()
+            if not _store_links.is_smartstore_url(line)
+        ]
+        raw = "\n".join(lines).strip()
+
+    if fallback_url and not re.search(r"https?://\S+", raw):
+        raw = f"{raw}\n\n👉 공식 안내: {fallback_url}".strip()
+    return raw
+
+
+# 큐레이션된 수의학 임상 팩트베이스 (MKT-009: 3줄 공식 + 질문형 마무리, 준법 표현 준수)
+# - Type A(35%) / Type D(35%): 일상·정보 70% (제품 직접 홍보 배제)
+# - Type B(15%) / Type C(15%): 제품·상비 케어 소개 30%
 EXPERT_TEMPLATES = {
     "Type A": [
         {
-            "hook_title": "동물병원 진료실에서 강아지 묽은 변 볼 때 사람 약 먹이는 집사님들 보면 진짜 안타깝습니다.",
-            "main_post": """진료실에서 강아지 설사한다고 사람 먹는 화학 지사제 임의로 먹이는 보호자님들 보면 정말 가슴이 철렁합니다.
+            "hook_title": "강아지가 묽은 변을 볼 때 사람 먹는 지사제를 먼저 찾으시는 보호자님이 의외로 많습니다.",
+            "main_post": """강아지가 묽은 변을 볼 때 사람 먹는 지사제를 먼저 찾으시는 보호자님이 의외로 많습니다.
 
-설사는 몸이 장내 유해 물질과 독소를 밖으로 비워내려고 버티는 자연스러운 생체 방어 기전인데, 장 운동을 억지로 멈춰버리면 그 독소가 장 안에 갇혀서 장벽을 더 무너뜨릴 수 있습니다.
+설사는 장 안의 유해 물질을 비워내는 과정이라, 임의로 장 운동을 멈추면 오히려 회복을 늦출 수 있고 수분·전해질 균형부터 확인하는 게 우선입니다.
 
-설사를 억지로 틀어막는 게 아니라 '손상된 장 점막을 감싸주고 독소만 물리적으로 흡착해서 빼주는 것'과 '탈수 방지' 딱 두 가지만 기억해 주세요.
+혹시 급할 때 집에서 먼저 챙기시는 배변 기록이나 케어 루틴이 있으신가요?""",
+            "media_recommendation": "텍스트 온리 (정보성 케어 노트)",
+            "first_comment": """상황별 기본 체크리스트와 가정에서 참고할 만한 장 케어 안내는 아래 페이지에 정리해 두었습니다.
 
-아이들 변 상태별 안심 대처법과 비상 겔 정보는 아래 첫 댓글에 남겨둘게요.""",
-            "media_recommendation": "진료실 책상 위 강아지 차트 또는 텍스트 온리",
-            "first_comment": """쪽지로 어떤 보조제를 챙겨둬야 하냐고 물어보시는 분들이 많아 남겨둡니다.
-
-화학 성분이 아닌 체내 흡수율 0% 천연 나노 몬모릴로나이트 겔(파보겔)처럼 독소만 자석처럼 끌고 나오는 제형으로 먹이셔야 간·신장 부담이 없습니다.
-
-👉 파보겔 공식 스토어: [스토어링크]
-(본 정보는 수의학적 상식 공유이며, 구토·무기력이 동반될 경우 즉시 동물병원 진료를 받으세요)"""
+👉 공식 안내: [공식링크]
+(혈변·반복 구토·무기력이 동반되면 지체 없이 동물병원 진료를 받으세요.)"""
         },
         {
-            "hook_title": "새끼 강아지 설사한다고 무작정 굶기는 집사들, 제발 멈춰라.",
-            "main_post": """새끼 강아지 설사한다고 무작정 하루 종일 굶기는 집사들, 제발 멈춰라.
+            "hook_title": "어린 강아지가 설사를 시작했다고 무작정 하루 종일 굶기는 건 조심해야 합니다.",
+            "main_post": """어린 강아지가 설사를 시작했다고 무작정 하루 종일 굶기는 건 조심해야 합니다.
 
-성견이야 반나절 금식이 장을 쉬게 해줄 수 있지만, 2~3개월 새끼나 3kg 미만 소형견은 12시간만 굶어도 저혈당 쇼크로 위험해질 수 있다.
+성견과 달리 2~3개월령 자견이나 소형견은 금식이 길어지면 저혈당 위험이 커지므로, 월령·체중을 먼저 확인하고 수의사 상담을 받는 게 안전합니다.
 
-장 점막이 헐어 있는 상태에서 영양 공급이 끊기면 회복이 더뎌진다. 장벽을 부드럽게 코팅해주면서 전해질과 포도당부터 채워줘야 기력을 유지할 수 있다.
+우리 아이가 속이 불편해 보일 때 가장 먼저 체크하는 변화는 무엇인가요?""",
+            "media_recommendation": "텍스트 온리 (정보성 케어 노트)",
+            "first_comment": """월령·체중별로 확인해야 할 초기 체크 항목은 공식 페이지에 모아두었습니다.
 
-월령별 안심 금식 가이드와 응급 상비 정보는 첫 댓글에 정리해 둘게.""",
-            "media_recommendation": "수의사 가운 착용 진료실 배경 10초 영상 또는 텍스트",
-            "first_comment": """DM 문의가 많아서 바로 보실 수 있게 남겨둡니다.
-
-어린 아이들은 무작정 굶기지 마시고, 간·신장 부담 없이 전해질 보충과 장 점막 보호를 돕는 겔 제형(파보겔)을 1초만 잇몸에 발라주세요.
-
-👉 파보겔 공식 스토어: [스토어링크]
-*아이 체온이 떨어지거나 기립이 어려우면 지체 없이 응급 병원으로 가셔야 합니다."""
+👉 공식 안내: [공식링크]
+(체온 저하나 기립 곤란이 보이면 바로 응급 동물병원으로 이동하세요.)"""
         }
     ],
     "Type B": [
         {
-            "hook_title": "새벽에 애들 피설사 쏟고 응급실 50만 원 깨지기 전에 집에 무조건 둬야 하는 비상템.",
-            "main_post": """새벽에 애들 붉은 변 쏟아내고 응급실 50만 원 깨지기 전에 집에 무조건 둬야 하는 비상템 하나 알려준다.
+            "hook_title": "새벽에 갑자기 묽은 변과 구토가 시작되면, 병원 문이 열릴 때까지의 시간이 정말 길게 느껴집니다.",
+            "main_post": """새벽에 갑자기 묽은 변과 구토가 시작되면, 병원 문이 열릴 때까지의 시간이 정말 길게 느껴집니다.
 
-밤 2시에 갑자기 물설사 쏟아내면 집사들은 패닉 와서 손 벌벌 떨린다. 야간 병원 찾고 이동하는 데만 1~2시간 골든타임 다 지나가거든.
+야간 응급 대비용으로 체온계·병원 연락처와 함께 비흡수성 나노 몬모릴로나이트 원료의 파보겔 같은 보조사료를 구비해 두시는 보호자님들이 많습니다.
 
-수액 바늘 잡기도 힘들던 0.6kg 젖먹이 푸들도 이 겔 하나 잇몸에 1초 만에 발라주며 고비 넘긴 임상 사례가 있다. 주사기 실랑이 없이 스스로 핥아먹는 천연 나노 스펀지 겔이다.
+반려동물 구급함을 점검하실 때 가장 먼저 챙겨두는 필수 품목은 무엇인가요?""",
+            "media_recommendation": "우리 집 펫 구급함 파우치 사진 또는 텍스트 온리",
+            "first_comment": """새벽 응급 상황 대비 가이드와 파보겔 기본 정보는 아래 공식 안내에서 보실 수 있습니다.
 
-새벽 응급 상황 대처 수칙이랑 상비 제품 정보는 첫 댓글에 남겨둘게.""",
-            "media_recommendation": "우리 집 펫 구급함 파우치 속 파보겔 10초 직찍 영상",
-            "first_comment": """새벽에 발만 동동 구르지 마시라고 댓글로 정보 남깁니다.
-
-장염이나 급성 설사 의심 시 병원 이동 전 체온 유지하며 잇몸에 1초 만에 발라주는 응급 장 점막 코팅 겔(파보겔)입니다.
-
-👉 파보겔 공식 스토어: [스토어링크]
-(가정 상비용으로 구비해 두시면 새벽 긴급 상황에서 가장 든든한 1초가 됩니다)"""
+👉 공식 안내: [공식링크]
+(보조사료는 질병의 예방·케어를 돕는 의약품이 아니며, 증상이 심하면 동물병원 진료가 우선입니다.)"""
         },
         {
-            "hook_title": "장염 겪어본 집사들은 알 거다. 애가 물만 마셔도 왈칵 뿜어낼 때 그 절망감...",
-            "main_post": """장염 겪어본 집사들은 알 거다. 애가 물만 마셔도 왈칵 뿜어낼 때 그 절망감...
+            "hook_title": "물이든 사료든 거부하는 아이를 볼 때 보호자 마음이 가장 먼저 조급해집니다.",
+            "main_post": """물이든 사료든 거부하는 아이를 볼 때 보호자 마음이 가장 먼저 조급해집니다.
 
-위장이 뒤집혀서 주사기로 물 한 방울만 억지로 쏴줘도 거품 물고 토해낸다. 이때 억지로 물 들이붓다 기도로 넘어가면 흡인성 폐렴 위험이 있다.
+억지로 물을 떠먹이면 사레나 구토 반사를 키울 수 있어 안정과 소량 확인이 우선이고, 수의사 진료와 병행해 장 점막 보호를 보조하는 파보겔 같은 겔 제형을 참고하는 경우가 있습니다.
 
-절대 물을 억지로 먹이지 말고, 위산 완충해주면서 혀에 닿자마자 스스로 핥아먹는 부드러운 점착성 겔을 잇몸에 살짝 발라줘야 점막이 코팅되고 구토 반사가 잦아든다.
+아이가 입맛을 잃었을 때 억지로 먹이지 않고 상태를 살피시는 나만의 요령이 있나요?""",
+            "media_recommendation": "텍스트 온리 또는 급여 전후 안내 이미지",
+            "first_comment": """부담을 줄여 급여하는 방법과 파보겔 성분·보관 안내는 공식 페이지에서 확인하실 수 있습니다.
 
-구토 잦아들게 돕는 수의학적 프로토콜은 아래 첫 댓글 확인해 줘.""",
-            "media_recommendation": "지쳐 누워있는 강아지 옆 파보겔 펌핑 10초 영상",
-            "first_comment": """물도 못 삼키는 위급 상황에서 쓰이는 수의학 기반 안심 포뮬러 공유합니다.
-
-주사기 거부감 없이 혀 뒤편에 1초 펌프로 급여하는 고기호성 파보겔(나노 몬모릴로나이트 겔)입니다. 위산 완충과 유해 물질 흡착을 돕습니다.
-
-👉 파보겔 공식 스토어: [스토어링크]
-(응급 시 1회 펌프 후 30분간 안정시키고 배변 상태를 확인하세요)"""
+👉 공식 안내: [공식링크]
+(반복 구토·혈변·축 늘어짐이 있으면 지체 없이 동물병원 진료를 받으세요.)"""
         }
     ],
     "Type C": [
         {
-            "hook_title": "가루약 먹이다가 애 입에 거품 물고 물림 사고까지 났던 집사들 주목.",
-            "main_post": """가루약 먹이다가 애 입에 거품 물고 물림 사고까지 났던 집사들 주목.
+            "hook_title": "가루약을 먹이다가 아이도 보호자도 지쳐버린 경험, 한 번쯤 있으실 겁니다.",
+            "main_post": """가루약을 먹이다가 아이도 보호자도 지쳐버린 경험, 한 번쯤 있으실 겁니다.
 
-강아지 소화기 약 지어오면 쓴맛 때문에 사료에 섞어도 귀신같이 뱉어내고, 캡슐 억지로 목구멍에 밀어 넣다가 피 본 집사들 수없이 봤다.
+투약 스트레스를 줄이는 게 컨디션 관리에 중요한 만큼, 파보겔은 원터치 펌프로 입가에 덜어 스스로 핥아먹도록 돕는 보조사료 겔 제형으로 설계했습니다.
 
-아픈 아이한테 투약 스트레스 주는 게 면역력 떨어뜨리는 주범이다. 파보겔은 펌프로 잇몸에 툭 짜주면 자기가 알아서 촵촵 핥아먹는다.
+우리 아이에게 영양제나 보조제를 먹일 때 가장 힘들었던 순간은 언제였나요?""",
+            "media_recommendation": "파보겔 1초 펌프 제형 컷 또는 텍스트 온리",
+            "first_comment": """100ml 펌프 급여 방법과 상온 보관 기준은 아래 공식 안내 페이지에 정리되어 있습니다.
 
-약 먹이기 전쟁 끝내는 초간단 급여법이랑 제품 정보는 첫 댓글에 남겨둘게.""",
-            "media_recommendation": "강아지가 파보겔을 맛있게 핥아먹는 10초 리얼 먹방 릴스",
-            "first_comment": """약 먹이기 힘들어하셨던 집사님들께 진심으로 권해드립니다.
+👉 공식 안내: [공식링크]
+(개체별 기호성과 반응에는 차이가 있을 수 있으며, 증상이 이어지면 수의사 상담을 권장합니다.)"""
+        },
+        {
+            "hook_title": "주사기 급여를 싫어하는 아이는 소리만 들려도 숨어버리기 일쑤입니다.",
+            "main_post": """주사기 급여를 싫어하는 아이는 소리만 들려도 숨어버리기 일쑤입니다.
 
-가루 날림이나 주사기 실랑이 없이 1초 만에 쏙 급여하는 천연 유래 원료의 고기호성 파보겔입니다.
+파보겔은 강제로 밀어 넣는 주사기 대신 정량을 펌핑해 입가에 발라주는 방식이라, 예민한 아이와 보호자 모두 부담을 줄일 수 있도록 고안했습니다.
 
-👉 파보겔 공식 스토어: [스토어링크]
-(100ml 상비용 펌프 병으로 상온 18개월 보관 가능합니다)"""
+집에서 보조제를 줄 때 아이가 거부감을 덜 느끼게 만드는 팁이 있으신가요?""",
+            "media_recommendation": "파보겔 정품 보틀 펌프 사진 또는 텍스트 온리",
+            "first_comment": """체중별 권장 급여량 확인과 제품 상세 안내는 아래 공식 링크에서 살펴보실 수 있습니다.
+
+👉 공식 안내: [공식링크]
+(본 제품은 동물용 정식등록 보조사료이며, 응급 증상은 동물병원 진료가 우선입니다.)"""
         }
     ],
     "Type D": [
         {
-            "hook_title": "새벽 2시에 강아지가 토하는 소리에 잠에서 깬 보호자님들, 그 마음 다들 아시죠?",
-            "main_post": """새벽 2시에 강아지가 토하는 소리에 잠에서 깬 보호자님들, 그 마음 다들 아시죠?
+            "hook_title": "새벽 2시에 아이가 토하는 소리로 깨 본 보호자님은 그 긴장감을 바로 아실 겁니다.",
+            "main_post": """새벽 2시에 아이가 토하는 소리로 깨 본 보호자님은 그 긴장감을 바로 아실 겁니다.
 
-불 켜고 아이 상태 확인하고, 물그릇 치우고, 검색창에 '강아지 구토'부터 치게 되는 그 밤이요.
+당황해서 검색부터 하기보다 토한 횟수와 시간, 물 섭취 여부를 짧게 메모해 두면 다음 날 병원 진료 때 훨씬 정확한 도움이 됩니다.
 
-그럴 때 제일 먼저 하시는 게 뭐예요? 저는 토한 횟수랑 시간부터 메모해 두는 걸 권해요. 아침에 병원에 갈 때 그 기록이 제일 도움이 되거든요.
-
-여러분은 새벽 응급 때 어떤 걸 먼저 챙기세요? 댓글로 알려주세요.""",
+비슷한 밤을 겪어보셨을 때, 가장 먼저 확인하게 되는 신호는 어떤 것인가요?""",
             "media_recommendation": "텍스트 온리 (공감형 질문 포스팅)",
-            "first_comment": """새벽에 당황하지 않으시라고, 증상별 대처 정보와 상비 안내는 프로필 링크에 정리해 뒀어요.
+            "first_comment": """증상별 기록 항목과 응급 내원 기준을 한눈에 볼 수 있도록 공식 페이지에 정리해 뒀습니다.
 
-👉 https://parvogel.kr/app/
-(혈변·반복 구토·축 늘어짐이 있으면 지체 없이 동물병원 진료를 받으세요)"""
+👉 공식 안내: [공식링크]
+(혈변·반복 구토·축 늘어짐이 있으면 지체 없이 동물병원 진료를 받으세요.)"""
         },
         {
-            "hook_title": "강아지 설사하면 무조건 굶기는 게 맞을까요?",
-            "main_post": """강아지 설사하면 무조건 굶기는 게 맞을까요?
+            "hook_title": "강아지나 고양이의 무른 변이 사료 때문인지 컨디션 때문인지 헷갈릴 때가 있습니다.",
+            "main_post": """강아지나 고양이의 무른 변이 사료 때문인지 컨디션 때문인지 헷갈릴 때가 있습니다.
 
-성견은 반나절 정도 쉬게 해줄 수 있지만, 어린 강아지나 소형견은 오래 굶으면 저혈당 위험이 커져요.
+최근 사료·간식을 바꾼 시점과 변의 형태·색을 날짜별로 기록해 두면, 일시적 변화인지 진료가 필요한 신호인지 구분하기 쉬워집니다.
 
-그래서 '굶길지 말지'보다 '월령과 체중이 얼마인지'가 먼저예요.
-
-여러분 아이는 설사할 때 어떻게 대처하세요? 경험담 나눠주세요.""",
+아이 컨디션을 살펴볼 때 평소보다 유독 꼼꼼히 기록하시는 부분이 있으신가요?""",
             "media_recommendation": "텍스트 온리 (질문형 포스팅)",
-            "first_comment": """월령·체중별 대처 정보는 프로필 링크에서 확인하실 수 있어요.
+            "first_comment": """배변 상태 체크 가이드와 월령·체중별 기본 케어 정보는 아래 공식 안내에서 보실 수 있습니다.
 
-👉 https://parvogel.kr/app/
-(증상이 이어지면 자가 판단보다 동물병원 진료가 우선입니다)"""
+👉 공식 안내: [공식링크]
+(변화가 2일 이상 이어지거나 식욕 저하가 동반되면 동물병원 진료를 권장합니다.)"""
         }
     ],
 }
 
+
 class ThreadsContentGenerator:
-    """스레드 고수익·고도달 바이럴 콘텐츠 생성 엔진"""
+    """스레드 운영 기준(MKT-009) 준수 콘텐츠 생성 엔진"""
+
+    # 일상·정보 70%(Type A 35% + Type D 35%) : 제품 소개 30%(Type B 15% + Type C 15%)
+    CONTENT_TYPE_CHOICES = ["Type A", "Type B", "Type C", "Type D"]
+    CONTENT_TYPE_WEIGHTS = [35, 15, 15, 35]
 
     def __init__(self, now=None):
         self.gemini_api_key = os.environ.get("GEMINI_API_KEY", "")
         self._now = now  # 테스트/시뮬레이션용 기준 시각 (None이면 현재 KST)
-        self.store_url = resolve_store_url(now)
+        self.store_url = resolve_store_url(now=self._now)
 
-    def generate_single_thread(self, content_type: str = None) -> Dict[str, Any]:
-        """지정된 타입(Type A, B, C) 또는 4:4:2 가중치로 단일 스레드 생성"""
+    def generate_single_thread(
+        self,
+        content_type: str = None,
+        theme_id: str = None,
+    ) -> Dict[str, Any]:
+        """지정된 타입(Type A~D) 또는 정보 70 : 제품 30 비율로 단일 스레드 생성"""
         if not content_type:
-            # 4:4:2 확률 선택
-            content_type = random.choices(["Type A", "Type B", "Type C", "Type D"], weights=[3, 3, 2, 2], k=1)[0]
+            content_type = random.choices(
+                ["Type A", "Type B", "Type C", "Type D"],
+                weights=self.CONTENT_TYPE_WEIGHTS,
+                k=1,
+            )[0]
 
-        now = datetime.datetime.now()
+        now = self._now or datetime.datetime.now()
         content_id = f"thread_{now.strftime('%Y%m%d_%H%M%S')}"
+        utm_content = theme_id or content_type.lower().replace(" ", "_")
+        reply_url = resolve_store_url(now=self._now, theme_id=utm_content, content_type=content_type)
 
         # 1. Gemini API 시도
         generated = self._generate_with_gemini(content_type)
@@ -208,58 +309,90 @@ class ThreadsContentGenerator:
             # 2. 고품질 큐레이션 전문가 템플릿 풀에서 생성
             generated = self._generate_from_expert_templates(content_type)
 
-        # [스토어링크] 실제 URL 치환
-        first_comment = generated.get("first_comment", "").replace("[스토어링크]", self.store_url)
+        # 본문: 외부 링크 0개 보장
+        main_post = strip_urls_from_main_post(generated.get("main_post", ""))
+
+        # 답글: 단일 parvogel.kr UTM 링크 치환 + 재오픈 전 스마트스토어 제거
+        raw_reply = (
+            generated.get("first_comment", "")
+            .replace("[공식링크]", reply_url)
+            .replace("[스토어링크]", reply_url)
+        )
+        first_comment = sanitize_threads_reply(raw_reply, fallback_url=reply_url, now=self._now)
 
         thread_obj = {
             "content_id": content_id,
             "type": content_type,
+            "category_ratio_bucket": "info" if content_type in ("Type A", "Type D") else "product",
             "hook_title": generated.get("hook_title", ""),
-            "main_post": generated.get("main_post", "").strip(),
-            "media_recommendation": generated.get("media_recommendation", "10초 직찍 영상 또는 텍스트 온리"),
-            "first_comment": first_comment.strip(),
+            "main_post": main_post,
+            "media_recommendation": generated.get("media_recommendation", "텍스트 온리"),
+            "first_comment": first_comment,
             "delay_seconds": generated.get("delay_seconds", 90),
+            "reply_url": reply_url,
             "created_at": now.strftime("%Y-%m-%d %H:%M:%S"),
-            "status": "PENDING_REVIEW"
+            "status": "PENDING_REVIEW",
         }
 
         return thread_obj
 
-    def _generate_with_gemini(self, content_type: str) -> Dict[str, Any]:
-        """Gemini REST API를 호출하여 스레드 규격에 맞는 JSON 생성"""
+    def _is_valid_gemini_output(self, res_json: Dict[str, Any]) -> bool:
+        if not isinstance(res_json, dict):
+            return False
+        main_post = strip_urls_from_main_post(str(res_json.get("main_post") or ""))
+        if not main_post:
+            return False
+        paragraphs = [p.strip() for p in main_post.split("\n\n") if p.strip()]
+        if len(paragraphs) != 3 or not paragraphs[-1].endswith("?"):
+            return False
+        banned_engagement = ("스하리", "댓글로 알려", "첫 댓글", "팔로우", "좋아요")
+        if any(tok in main_post for tok in banned_engagement):
+            return False
+        try:
+            rules = load_compliance_rules()
+            if find_rule_violations(json.dumps(res_json, ensure_ascii=False), rules):
+                return False
+        except Exception:
+            return False
+        return True
+
+    def _generate_with_gemini(self, content_type: str) -> Optional[Dict[str, Any]]:
+        """Gemini REST API를 호출하여 MKT-009 규격 JSON 생성"""
         if not self.gemini_api_key:
             return None
 
-        prompt = f"""너는 30년 차 서울대 수의대 출신 김동준 수의사(하남 사랑동물병원 원장 / 파보겔 학술자문위원)다.
-스레드(Threads)에서 반려동물(강아지/고양이) 장 건강 케어 보조사료인 '파보겔(Parvogel)'을 인바운드로 바이럴시킬 고수익·고도달 스레드 원고를 작성하라.
+        prompt = f"""너는 30년 차 수의학 임상 자료를 바탕으로 글을 쓰는 (주)한국아그로 파보겔 케어 노트 에디터다.
+스레드(Threads) 원고를 작성하라.
 
 [콘텐츠 카테고리]: {content_type}
-- Type A: 상식/주의사항 (보호자가 흔히 하는 장 건강 실수: 사람 지사제 남용 위험, 잘못된 장시간 절식 등)
-- Type B: 응급 대응/노하우 (혈변, 수양성 설사 발생 시 골든타임 대처 및 비상 상비 겔 활용법)
-- Type C: 실전 활용 (1초 펌프 겔 제형 장점, 흡착 배출 원리, 스트레스 없는 급여 팁)
+- Type A (정보 35%): 보호자가 흔히 헷갈리는 장 건강 상식/주의사항 (제품 홍보 제외)
+- Type D (일상/공감 35%): 보호자 공감·관찰 체크리스트 질문 (제품 홍보 제외)
+- Type B (제품 15%): 새벽 응급 대비 펫 구급함 맥락에서 파보겔을 담백하게 소개
+- Type C (제품 15%): 1초 펌프 급여 방식 등 파보겔 실전 활용 팁
 
-[엄격한 스레드 작성 규칙]:
-1. 톤앤매너: 전단지 말투 절대 금지. 30년 차 진료실 원장으로서 후배 집사에게 툭 털어놓는 솔직한 반말/독백체 ("나 30년 차 수의사 김동준인데...", "...집사들 보면 진짜 가슴 찢어진다").
-2. 법률 준수: '완치', '치료약' 단정적 표현 금지. 장 점막 보호 및 독소 흡착 배출을 돕는 보조사료 관점으로 서술.
-3. 첫 줄 후킹 (hook_title): 0.5초 만에 스크롤을 멈추게 만드는 강렬한 수치, 호기심, 업계 비밀 폭로형 카피.
-4. 본문 (main_post): 
-   - 3~5줄 이내 담백한 임상 팩트와 원인 분석 (300자 이내).
-   - 절대 본문에 링크(URL)나 연락처 넣지 말 것 (알고리즘 페널티 방지).
-   - 마지막 줄은 항상 다음 타래(첫 댓글)를 확인하도록 유도 ("자세한 대처법이랑 상비 겔 정보는 아래 첫 댓글에 남겨둘게.")
-5. 첫 댓글 타래 (first_comment):
-   - 본문 배포 후 90초 뒤 지연 게시될 전환용 댓글.
-   - 쪽지 문의가 많아 남겨둔다는 뉘앙스.
-   - 파보겔(초미세 천연 나노 몬모릴로나이트 겔, 간/신장 부담 0%, 1초 펌프) 소개 한 줄 + [스토어링크] 포함 + 필수 안내 문구.
+[엄격한 MKT-009 작성 규칙]:
+1. 3줄 공식 필수 (빈 줄 \\n\\n 로 구분된 정확히 3문단):
+   - 1줄: 스크롤을 멈추는 담백한 상황/팩트 훅
+   - 2줄: 핵심 케어 팩트 1~2문장
+   - 3줄: 자연스러운 오픈 질문형 마무리 (반드시 '?'로 종료)
+2. 본문(main_post) 금지 사항:
+   - 외부 링크(URL)·도메인·전화번호 절대 0개
+   - '첫 댓글', '스하리', '댓글로 알려주세요', '팔로우', '좋아요' 등 참여 유도 문구 금지
+3. 법률 준수(사료관리법):
+   - '완치', '치료', '처방', '기적', '100% 천연', '체내 흡수 0%', '1순위 응급 상비겔', '상비약', '특허성분' 금지
+   - 질병을 고친다는 단정 금지, 보조사료 관점 유지
+4. 첫 댓글 타래(first_comment):
+   - [공식링크] 자리표시자 1개만 포함 (외부 쇼핑몰/스마트스토어 나열 금지)
+   - 증상 심화 시 동물병원 진료 권장 문구 1줄 포함
 
 반드시 오직 아래 JSON 포맷으로만 응답하라 (추가 설명 금지):
 {{
-  "hook_title": "첫 줄 후킹 문장",
-  "main_post": "본문 전체 텍스트 (줄바꿈 포함, 300자 이내)",
-  "media_recommendation": "10초 직찍 영상 또는 텍스트 온리 여부 지침",
-  "first_comment": "첫 번째 댓글 텍스트 및 [스토어링크]",
+  "hook_title": "첫 줄 훅 문장",
+  "main_post": "1문단\\n\\n2문단\\n\\n3문단(?)",
+  "media_recommendation": "텍스트 온리 또는 권장 이미지",
+  "first_comment": "짧은 안내 문구\\n\\n👉 공식 안내: [공식링크]\\n(동물병원 진료 권장 안내)",
   "delay_seconds": 90
 }}"""
-
 
         url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={self.gemini_api_key}"
         headers = {"Content-Type": "application/json"}
@@ -278,9 +411,9 @@ class ThreadsContentGenerator:
                 elif "```" in text:
                     text = text.split("```")[1].split("```")[0].strip()
                 res_json = json.loads(text)
-                return res_json
-        except Exception as e:
-            # 실패 시 폴백
+                if self._is_valid_gemini_output(res_json):
+                    return res_json
+        except Exception:
             pass
 
         return None
@@ -291,8 +424,8 @@ class ThreadsContentGenerator:
         return random.choice(pool).copy()
 
     def generate_batch(self, count: int = 3) -> List[Dict[str, Any]]:
-        """검증용 배치(Type A, Type B, Type C 각 1개씩 또는 지정 개수) 생성"""
-        types = ["Type A", "Type B", "Type C"]
+        """검증용 배치 생성"""
+        types = ["Type A", "Type D", "Type B", "Type C"]
         results = []
         for i in range(count):
             c_type = types[i % len(types)]
@@ -304,9 +437,9 @@ class ThreadsContentGenerator:
         """threads_queue.json에 저장 (중복 방지 및 누적)"""
         if not queue_path:
             queue_path = os.path.join(DATA_DIR, "threads_queue.json")
-        
+
         os.makedirs(os.path.dirname(queue_path), exist_ok=True)
-        
+
         existing = []
         if os.path.exists(queue_path):
             try:
@@ -329,17 +462,17 @@ class ThreadsContentGenerator:
 if __name__ == "__main__":
     generator = ThreadsContentGenerator()
     print("=" * 65)
-    print("🐾 [PARVOGEL] 스레드 바이럴 콘텐츠 생성 테스트 (Type A, B, C)")
+    print("🐾 [PARVOGEL] 스레드 MKT-009 콘텐츠 생성 테스트")
     print("=" * 65)
-    sample_batch = generator.generate_batch(3)
+    sample_batch = generator.generate_batch(4)
     for idx, item in enumerate(sample_batch, 1):
-        print(f"\n[{idx}/3] 카테고리: {item['type']} (ID: {item['content_id']})")
-        print(f"📌 [첫 줄 후킹]: {item['hook_title']}")
+        print(f"\n[{idx}/4] 카테고리: {item['type']} ({item['category_ratio_bucket']}) (ID: {item['content_id']})")
+        print(f"📌 [첫 줄 훅]: {item['hook_title']}")
         print("-" * 50)
-        print(f"📝 [본문 (Main Post - 링크 0개)]:\n{item['main_post']}")
+        print(f"📝 [본문 (Main Post - 링크 0개 / 3줄 질문형)]:\n{item['main_post']}")
         print("-" * 50)
-        print(f"💬 [첫 댓글 타래 (지연 {item['delay_seconds']}초 뒤 게시)]:\n{item['first_comment']}")
+        print(f"💬 [첫 댓글 답글 (지연 {item['delay_seconds']}초 뒤 게시)]:\n{item['first_comment']}")
         print("=" * 65)
-    
+
     saved_path = generator.save_to_queue(sample_batch)
     print(f"\n✓ 검수용 큐 파일 저장 완료: {saved_path}")

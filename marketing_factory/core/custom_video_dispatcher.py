@@ -431,26 +431,24 @@ def dispatch_campaign(campaign: Dict[str, Any], live: bool = False, force: bool 
         })
         results["Discord"] = "SUCCESS" if ok else "FAILED"
 
-    # STEP 3.5: Threads (API live if THREADS_ACCESS_TOKEN & THREADS_USER_ID exist, otherwise archive+queue ready draft)
+    # STEP 3.5: Threads (MKT-009: 본문 링크 0개 + 3줄 질문형 + 답글에만 parvogel.kr UTM 1개)
     if "Threads" in prev_success:
         results["Threads"] = "SUCCESS (PREVIOUS)"
     else:
+        from core.content_compliance import SOCIAL_DISCLAIMER
+        from core.threads_generator import build_parvogel_threads_url
+
+        th_reply_url = build_parvogel_threads_url(theme_id="golden_time_35s")
         th_main = (
-            "🚨 한밤중 갑자기 강아지가 물설사와 구토를 시작했는데 병원 문은 이미 닫혀있을 때…\n\n"
-            "응급실 가기 전 1분 1초가 소중한 골든타임!\n"
-            "체내 흡수 0% 나노 몬모릴로나이트로 장 점막을 코팅하고 독소만 흡착해 배출하는 우리 집 펫 구급함 1순위 응급 상비겔 '파보겔' 실제 진료실 기록을 공개합니다.\n\n"
-            f"🎬 28초 진료실 다큐 바로보기: {yt_url}\n"
-            "#파보겔 #응급상비겔 #강아지설사 #강아지혈변 #펫구급함"
+            "한밤중 갑자기 강아지가 물설사와 구토를 시작했는데 병원 문이 닫혀 있으면 정말 당황스럽습니다.\n\n"
+            "병원 이동 전에는 변 횟수·시간·기력을 먼저 기록하고, 가정 상비용 보조사료 파보겔 같은 기본 구급함 구성을 미리 점검해 두시는 보호자님들이 많습니다.\n\n"
+            "우리 집 펫 구급함에서 새벽 대비로 가장 먼저 챙겨두시는 항목은 무엇인가요?\n\n"
+            f"{SOCIAL_DISCLAIMER}"
         )
         th_reply = (
-            f"🐾 파보겔 공식 안내((주)한국아그로): {OFFICIAL_LINKS['landing']}\n"
-            f"🚀 쿠팡 로켓배송: {OFFICIAL_LINKS['coupang']}\n"
-            f"🟡 G마켓 공식: {OFFICIAL_LINKS['gmarket']}\n"
-            f"🟠 옥션 공식: {OFFICIAL_LINKS['auction']}\n"
-            f"🔴 11번가 공식: {OFFICIAL_LINKS['elevenst']}\n"
-            f"💬 카카오 쇼핑하기: {OFFICIAL_LINKS['kakao_store']}\n"
-            f"🔵 토스쇼핑: {OFFICIAL_LINKS['toss']}\n"
-            "☎ 문의: 02-6949-5708"
+            "28초 진료실 기록 안내와 파보겔 공식 정보는 아래 페이지에서 확인하실 수 있습니다.\n\n"
+            f"👉 공식 안내: {th_reply_url}\n"
+            "(혈변·반복 구토·무기력이 동반되면 지체 없이 동물병원 진료를 받으세요.)"
         )
         assert_brand_isolation(th_main + "\n" + th_reply, "Threads payload")
         th_ok = th.publish({
@@ -458,7 +456,7 @@ def dispatch_campaign(campaign: Dict[str, Any], live: bool = False, force: bool 
             "main_post": th_main,
             "first_comment": th_reply,
             "delay_seconds": 90,
-            "links": OFFICIAL_LINKS,
+            "links": {"landing": th_reply_url},
         })
         if configs["Threads"]:
             results["Threads"] = "SUCCESS" if th_ok else "FAILED"
