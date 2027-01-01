@@ -1,12 +1,12 @@
 {
-  "updated_at_utc": "2026-12-31T23:22:06.135726+00:00",
+  "updated_at_utc": "2027-01-01T23:26:57.646679+00:00",
   "ga4": {
     "traffic": [
       {
         "source_medium": "instagram / paid_social",
         "utm_content": "christmas_reel_v3",
-        "sessions": 29,
-        "avg_duration_sec": 15.5
+        "sessions": 56,
+        "avg_duration_sec": 11.8
       },
       {
         "source_medium": "(direct) / (none)",
@@ -15,28 +15,28 @@
         "avg_duration_sec": 265.5
       },
       {
-        "source_medium": "ig / social",
-        "utm_content": "link_in_bio",
-        "sessions": 10,
-        "avg_duration_sec": 34.0
-      },
-      {
         "source_medium": "google / organic",
         "utm_content": "(not set)",
         "sessions": 7,
         "avg_duration_sec": 307.0
       },
       {
+        "source_medium": "(direct) / (none)",
+        "utm_content": "",
+        "sessions": 6,
+        "avg_duration_sec": 34.6
+      },
+      {
+        "source_medium": "ig / social",
+        "utm_content": "link_in_bio",
+        "sessions": 6,
+        "avg_duration_sec": 23.2
+      },
+      {
         "source_medium": "threads / social",
         "utm_content": "...`",
         "sessions": 4,
         "avg_duration_sec": 7.7
-      },
-      {
-        "source_medium": "(direct) / (none)",
-        "utm_content": "",
-        "sessions": 2,
-        "avg_duration_sec": 57.9
       },
       {
         "source_medium": "instagram / dm",
@@ -67,6 +67,12 @@
         "utm_content": "(not set)",
         "sessions": 1,
         "avg_duration_sec": 21.0
+      },
+      {
+        "source_medium": "messages.google.com / referral",
+        "utm_content": "",
+        "sessions": 1,
+        "avg_duration_sec": 76.1
       }
     ],
     "conversions": [
@@ -222,10 +228,10 @@
       "information": [
         {
           "sessionsCount": 7,
-          "sessionsWithMetricPercentage": 57.14,
-          "sessionsWithoutMetricPercentage": 42.86,
-          "pagesViews": 4,
-          "subTotal": 6,
+          "sessionsWithMetricPercentage": 14.29,
+          "sessionsWithoutMetricPercentage": 85.71000000000001,
+          "pagesViews": 1,
+          "subTotal": 1,
           "Url": "https://parvogel.kr/"
         },
         {
@@ -277,60 +283,12 @@
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
-          "sessionsCount": 3,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=threads&utm_medium=social&utm_campaign=mkt009_threads&utm_content=...%60"
-        },
-        {
           "sessionsCount": 1,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/"
         },
         {
           "sessionsCount": 1,
@@ -379,6 +337,206 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3"
         },
         {
           "sessionsCount": 1,
@@ -493,12 +651,100 @@
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
-          "sessionsCount": 2,
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/blog/bird-diarrhea-emergency-care/"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
           "sessionsCount": 1,
@@ -578,60 +824,12 @@
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
-          "sessionsCount": 3,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=threads&utm_medium=social&utm_campaign=mkt009_threads&utm_content=...%60"
-        },
-        {
           "sessionsCount": 1,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/"
         },
         {
           "sessionsCount": 1,
@@ -680,6 +878,206 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3"
         },
         {
           "sessionsCount": 1,
@@ -794,12 +1192,100 @@
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
-          "sessionsCount": 2,
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/blog/bird-diarrhea-emergency-care/"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
           "sessionsCount": 1,
@@ -879,60 +1365,12 @@
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
-          "sessionsCount": 3,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=threads&utm_medium=social&utm_campaign=mkt009_threads&utm_content=...%60"
-        },
-        {
           "sessionsCount": 1,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/"
         },
         {
           "sessionsCount": 1,
@@ -981,6 +1419,206 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3"
         },
         {
           "sessionsCount": 1,
@@ -1103,12 +1741,100 @@
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
-          "sessionsCount": 2,
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/blog/bird-diarrhea-emergency-care/"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
           "sessionsCount": 1,
@@ -1180,12 +1906,44 @@
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
-          "sessionsCount": 3,
+          "sessionsCount": 1,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=threads&utm_medium=social&utm_campaign=mkt009_threads&utm_content=...%60"
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
           "sessionsCount": 1,
@@ -1233,7 +1991,39 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/"
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
           "sessionsCount": 1,
@@ -1274,6 +2064,102 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3"
         },
         {
           "sessionsCount": 1,
@@ -1396,12 +2282,92 @@
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
-          "sessionsCount": 2,
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/blog/bird-diarrhea-emergency-care/"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
           "sessionsCount": 1,
@@ -1458,6 +2424,38 @@
         },
         {
           "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 100,
+          "sessionsWithoutMetricPercentage": 0,
+          "pagesViews": 1,
+          "subTotal": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 100,
+          "sessionsWithoutMetricPercentage": 0,
+          "pagesViews": 1,
+          "subTotal": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
           "sessionsWithMetricPercentage": 100,
           "sessionsWithoutMetricPercentage": 0,
           "pagesViews": 1,
@@ -1481,14 +2479,6 @@
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
-          "sessionsCount": 3,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=threads&utm_medium=social&utm_campaign=mkt009_threads&utm_content=...%60"
-        },
-        {
           "sessionsCount": 1,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
@@ -1503,38 +2493,6 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 100,
-          "sessionsWithoutMetricPercentage": 0,
-          "pagesViews": 1,
-          "subTotal": 1,
-          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
-        },
-        {
-          "sessionsCount": 1,
-          "sessionsWithMetricPercentage": 0,
-          "sessionsWithoutMetricPercentage": 100,
-          "pagesViews": 0,
-          "subTotal": 0,
-          "Url": "https://parvogel.kr/"
         },
         {
           "sessionsCount": 1,
@@ -1583,6 +2541,166 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 100,
+          "sessionsWithoutMetricPercentage": 0,
+          "pagesViews": 1,
+          "subTotal": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 100,
+          "sessionsWithoutMetricPercentage": 0,
+          "pagesViews": 1,
+          "subTotal": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 100,
+          "sessionsWithoutMetricPercentage": 0,
+          "pagesViews": 1,
+          "subTotal": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 100,
+          "sessionsWithoutMetricPercentage": 0,
+          "pagesViews": 1,
+          "subTotal": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 100,
+          "sessionsWithoutMetricPercentage": 0,
+          "pagesViews": 1,
+          "subTotal": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 100,
+          "sessionsWithoutMetricPercentage": 0,
+          "pagesViews": 1,
+          "subTotal": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3"
         },
         {
           "sessionsCount": 1,
@@ -1602,6 +2720,38 @@
         },
         {
           "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 100,
+          "sessionsWithoutMetricPercentage": 0,
+          "pagesViews": 1,
+          "subTotal": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
           "sessionsWithMetricPercentage": 100,
           "sessionsWithoutMetricPercentage": 0,
           "pagesViews": 1,
@@ -1666,6 +2816,22 @@
         },
         {
           "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
           "sessionsWithMetricPercentage": 100,
           "sessionsWithoutMetricPercentage": 0,
           "pagesViews": 1,
@@ -1697,7 +2863,7 @@
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
-          "sessionsCount": 2,
+          "sessionsCount": 1,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
@@ -1714,10 +2880,50 @@
         },
         {
           "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 100,
+          "sessionsWithoutMetricPercentage": 0,
+          "pagesViews": 1,
+          "subTotal": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 100,
+          "sessionsWithoutMetricPercentage": 0,
+          "pagesViews": 1,
+          "subTotal": 1,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         }
       ]
@@ -1782,12 +2988,44 @@
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
-          "sessionsCount": 3,
+          "sessionsCount": 1,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/?utm_source=threads&utm_medium=social&utm_campaign=mkt009_threads&utm_content=...%60"
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
           "sessionsCount": 1,
@@ -1835,7 +3073,39 @@
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
-          "Url": "https://parvogel.kr/"
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
           "sessionsCount": 1,
@@ -1876,6 +3146,102 @@
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3"
         },
         {
           "sessionsCount": 1,
@@ -1998,12 +3364,92 @@
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
-          "sessionsCount": 2,
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
           "sessionsWithMetricPercentage": 0,
           "sessionsWithoutMetricPercentage": 100,
           "pagesViews": 0,
           "subTotal": 0,
           "Url": "https://parvogel.kr/blog/bird-diarrhea-emergency-care/"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "sessionsCount": 1,
+          "sessionsWithMetricPercentage": 0,
+          "sessionsWithoutMetricPercentage": 100,
+          "pagesViews": 0,
+          "subTotal": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
           "sessionsCount": 1,
@@ -2027,7 +3473,7 @@
       "metricName": "ScrollDepth",
       "information": [
         {
-          "averageScrollDepth": 55.55,
+          "averageScrollDepth": 33.62,
           "Url": "https://parvogel.kr/"
         },
         {
@@ -2037,6 +3483,22 @@
         {
           "averageScrollDepth": 55,
           "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio"
+        },
+        {
+          "averageScrollDepth": 2,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "averageScrollDepth": 3,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "averageScrollDepth": 2,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "averageScrollDepth": 3,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
           "averageScrollDepth": 1,
@@ -2055,8 +3517,8 @@
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
-          "averageScrollDepth": 4,
-          "Url": "https://parvogel.kr/?utm_source=threads&utm_medium=social&utm_campaign=mkt009_threads&utm_content=...%60"
+          "averageScrollDepth": 9,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
           "averageScrollDepth": 4,
@@ -2079,11 +3541,19 @@
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
-          "averageScrollDepth": 73,
-          "Url": "https://parvogel.kr/"
+          "averageScrollDepth": 2,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "averageScrollDepth": 2,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
           "averageScrollDepth": 4.5,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "averageScrollDepth": 2,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
@@ -2095,7 +3565,43 @@
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
+          "averageScrollDepth": 2,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "averageScrollDepth": 45,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "averageScrollDepth": 3,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "averageScrollDepth": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "averageScrollDepth": 2,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "averageScrollDepth": 9,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
           "averageScrollDepth": 15,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "averageScrollDepth": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "averageScrollDepth": 2,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "averageScrollDepth": 1,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
@@ -2108,6 +3614,22 @@
         },
         {
           "averageScrollDepth": 3,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "averageScrollDepth": 2,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "averageScrollDepth": 2,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "averageScrollDepth": 8,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3"
+        },
+        {
+          "averageScrollDepth": 5,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
@@ -2123,11 +3645,31 @@
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
+          "averageScrollDepth": 2,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "averageScrollDepth": 8,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "averageScrollDepth": 2,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
           "averageScrollDepth": 5,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
           "averageScrollDepth": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "averageScrollDepth": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "averageScrollDepth": 7,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
@@ -2155,15 +3697,35 @@
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
+          "averageScrollDepth": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
           "averageScrollDepth": 2,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
-          "averageScrollDepth": 93,
+          "averageScrollDepth": 100,
           "Url": "https://parvogel.kr/blog/bird-diarrhea-emergency-care/"
         },
         {
+          "averageScrollDepth": 9,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
           "averageScrollDepth": 3,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "averageScrollDepth": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "averageScrollDepth": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "averageScrollDepth": 1,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         }
       ]
@@ -2173,9 +3735,9 @@
       "information": [
         {
           "totalSessionCount": 7,
-          "totalBotSessionCount": 9,
+          "totalBotSessionCount": 4,
           "distinctUserCount": 6,
-          "pagesPerSessionPercentage": 1.5714285714285714,
+          "pagesPerSessionPercentage": 1.1428571428571428,
           "Url": "https://parvogel.kr/"
         },
         {
@@ -2191,6 +3753,34 @@
           "distinctUserCount": 1,
           "pagesPerSessionPercentage": 1,
           "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
           "totalSessionCount": 1,
@@ -2221,11 +3811,11 @@
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
-          "totalSessionCount": 0,
-          "totalBotSessionCount": 2,
-          "distinctUserCount": 0,
-          "pagesPerSessionPercentage": null,
-          "Url": "https://parvogel.kr/blog/"
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
           "totalSessionCount": 1,
@@ -2235,10 +3825,10 @@
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
-          "totalSessionCount": 3,
-          "totalBotSessionCount": 3,
-          "distinctUserCount": 3,
-          "pagesPerSessionPercentage": 1,
+          "totalSessionCount": 0,
+          "totalBotSessionCount": 1,
+          "distinctUserCount": 0,
+          "pagesPerSessionPercentage": null,
           "Url": "https://parvogel.kr/?utm_source=threads&utm_medium=social&utm_campaign=mkt009_threads&utm_content=...%60"
         },
         {
@@ -2280,14 +3870,49 @@
           "totalSessionCount": 1,
           "totalBotSessionCount": 0,
           "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 2,
-          "Url": "https://parvogel.kr/"
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
           "totalSessionCount": 1,
           "totalBotSessionCount": 0,
           "distinctUserCount": 1,
           "pagesPerSessionPercentage": 2,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
@@ -2319,11 +3944,25 @@
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
-          "totalSessionCount": 0,
-          "totalBotSessionCount": 2,
-          "distinctUserCount": 0,
-          "pagesPerSessionPercentage": null,
-          "Url": "https://parvogel.kr/blog/puppy-parvo-recovery-case/"
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
           "totalSessionCount": 1,
@@ -2345,6 +3984,48 @@
           "distinctUserCount": 1,
           "pagesPerSessionPercentage": 1,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3"
         },
         {
           "totalSessionCount": 0,
@@ -2352,6 +4033,20 @@
           "distinctUserCount": 0,
           "pagesPerSessionPercentage": null,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 2,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
           "totalSessionCount": 1,
@@ -2406,52 +4101,38 @@
           "totalSessionCount": 1,
           "totalBotSessionCount": 0,
           "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
           "pagesPerSessionPercentage": 2,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
-          "totalSessionCount": 0,
-          "totalBotSessionCount": 1,
-          "distinctUserCount": 0,
-          "pagesPerSessionPercentage": null,
-          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
-        },
-        {
-          "totalSessionCount": 1,
-          "totalBotSessionCount": 0,
-          "distinctUserCount": 1,
-          "pagesPerSessionPercentage": 1,
-          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
-        },
-        {
           "totalSessionCount": 1,
           "totalBotSessionCount": 0,
           "distinctUserCount": 1,
@@ -2466,11 +4147,95 @@
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3"
         },
         {
-          "totalSessionCount": 2,
+          "totalSessionCount": 1,
           "totalBotSessionCount": 0,
-          "distinctUserCount": 2,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 0,
+          "totalBotSessionCount": 1,
+          "distinctUserCount": 0,
+          "pagesPerSessionPercentage": null,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
           "pagesPerSessionPercentage": 1,
           "Url": "https://parvogel.kr/blog/bird-diarrhea-emergency-care/"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalSessionCount": 1,
+          "totalBotSessionCount": 0,
+          "distinctUserCount": 1,
+          "pagesPerSessionPercentage": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
           "totalSessionCount": 1,
@@ -2485,8 +4250,8 @@
       "metricName": "EngagementTime",
       "information": [
         {
-          "totalTime": 437,
-          "activeTime": 157,
+          "totalTime": 207,
+          "activeTime": 42,
           "Url": "https://parvogel.kr/"
         },
         {
@@ -2498,6 +4263,26 @@
           "totalTime": 117,
           "activeTime": 106,
           "Url": "https://parvogel.kr/?utm_source=ig&utm_medium=social&utm_content=link_in_bio"
+        },
+        {
+          "totalTime": 27,
+          "activeTime": 7,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalTime": 4,
+          "activeTime": 2,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalTime": 43,
+          "activeTime": 13,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalTime": 0,
+          "activeTime": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
           "totalTime": 32,
@@ -2520,9 +4305,9 @@
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
-          "totalTime": 14,
-          "activeTime": 13,
-          "Url": "https://parvogel.kr/?utm_source=threads&utm_medium=social&utm_campaign=mkt009_threads&utm_content=...%60"
+          "totalTime": 13,
+          "activeTime": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
           "totalTime": 28,
@@ -2545,14 +4330,19 @@
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
+          "totalTime": 31,
+          "activeTime": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
           "totalTime": 32,
           "activeTime": 1,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
-          "totalTime": 472,
-          "activeTime": 471,
-          "Url": "https://parvogel.kr/"
+          "totalTime": 1,
+          "activeTime": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
           "totalTime": 29,
@@ -2561,6 +4351,41 @@
         },
         {
           "totalTime": 0,
+          "activeTime": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalTime": 42,
+          "activeTime": 12,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalTime": 19,
+          "activeTime": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalTime": 28,
+          "activeTime": 15,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalTime": 25,
+          "activeTime": 22,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalTime": 2,
+          "activeTime": 2,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalTime": 49,
+          "activeTime": 19,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalTime": 3,
           "activeTime": 0,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
@@ -2575,8 +4400,23 @@
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
+          "totalTime": 48,
+          "activeTime": 18,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
           "totalTime": 30,
           "activeTime": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalTime": 31,
+          "activeTime": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalTime": 1,
+          "activeTime": 1,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
@@ -2587,6 +4427,31 @@
         {
           "totalTime": 22,
           "activeTime": 2,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalTime": 38,
+          "activeTime": 8,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalTime": 34,
+          "activeTime": 4,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalTime": 29,
+          "activeTime": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3"
+        },
+        {
+          "totalTime": 29,
+          "activeTime": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalTime": 37,
+          "activeTime": 7,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
@@ -2605,6 +4470,21 @@
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
+          "totalTime": 29,
+          "activeTime": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalTime": 6,
+          "activeTime": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalTime": 28,
+          "activeTime": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
           "totalTime": 5,
           "activeTime": 1,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
@@ -2616,6 +4496,16 @@
         },
         {
           "totalTime": 46,
+          "activeTime": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalTime": 1,
+          "activeTime": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalTime": 29,
           "activeTime": 0,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
@@ -2655,18 +4545,43 @@
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
+          "totalTime": 51,
+          "activeTime": 21,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
           "totalTime": 40,
           "activeTime": 10,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
-          "totalTime": 29,
-          "activeTime": 29,
+          "totalTime": 16,
+          "activeTime": 16,
           "Url": "https://parvogel.kr/blog/bird-diarrhea-emergency-care/"
+        },
+        {
+          "totalTime": 9,
+          "activeTime": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         },
         {
           "totalTime": 49,
           "activeTime": 0,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalTime": 39,
+          "activeTime": 9,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalTime": 1,
+          "activeTime": 1,
+          "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
+        },
+        {
+          "totalTime": 11,
+          "activeTime": 5,
           "Url": "https://parvogel.kr/?utm_source=instagram&utm_medium=paid_social&utm_campaign=parvogel_traffic_kr_20261230&utm_content=christmas_reel_v3&utm_id=120251995357250245&utm_term=120251995357240245"
         }
       ]
