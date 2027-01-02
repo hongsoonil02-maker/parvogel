@@ -962,30 +962,36 @@ const Landing = () => {
                                 <span>{t('heroV2.trustLabel', '수의학 자문 · 임상 관찰 · 우리 집 펫 구급함 1순위 응급 상비겔')}</span>
                             </p>
 
-                            {/* 모바일 첫 화면(Above-the-Fold): 실물 제품 썸네일 + 핵심 문구 + 가격 한눈에 */}
-                            <div className="sm:hidden flex items-center gap-3 text-start mb-3 p-2.5 rounded-2xl bg-white/95 border border-slate-200/80 shadow-xs pointer-events-none select-none">
+                            {/* 모바일 첫 화면(Above-the-Fold): 실물 제품 썸네일 + 정식등록 보조사료 신뢰 + 펌프형 급여 간편함 + 가격 한눈에 */}
+                            <div className="sm:hidden flex items-center gap-3 text-start mb-2.5 p-2.5 rounded-2xl bg-white/95 border border-primary-200/80 shadow-xs pointer-events-none select-none">
                                 <img
                                     src={`${import.meta.env.BASE_URL}images/bottle_front.webp`}
                                     alt={t('heroV2.cardImgAlt', '파보겔 100ml (ParvoGel) 반려동물 1초 펌프 응급 장 케어 보조사료')}
-                                    width="72"
-                                    height="92"
+                                    width="76"
+                                    height="98"
                                     fetchPriority="high"
                                     decoding="async"
-                                    className="w-[72px] h-[92px] shrink-0 object-contain drop-shadow-md"
+                                    className="w-[76px] h-[98px] shrink-0 object-contain drop-shadow-md"
                                 />
-                                <div className="min-w-0 flex-1">
-                                    <span className="block text-rose-800 text-xs font-extrabold mb-0.5">
-                                        {t('heroV3.eyebrow', '한밤중 응급 상비겔')}
+                                <div className="min-w-0 flex-1 space-y-1">
+                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-[11px] font-extrabold leading-tight">
+                                        <span aria-hidden="true">✓</span>
+                                        <span>{t('heroV3.eyebrow', '동물용 정식등록 보조사료')}</span>
                                     </span>
-                                    <p role="heading" aria-level="1" className="text-[1.18rem] font-black tracking-tight leading-[1.24] text-slate-900 break-keep">
-                                        {t('heroV3.mobileH1', '한밤중 강아지·고양이 설사·구토,')}<br />
-                                        {t('heroV3.mobileH1b', '주사기 없이 1초 펌프')} <span className="text-primary-700">{t('heroV3.mobileBrand', '파보겔')}</span>
+                                    <p role="heading" aria-level="1" className="text-[1.08rem] font-black tracking-tight leading-[1.24] text-slate-900 break-keep">
+                                        {t('heroV3.mobileH1', '우리 아이 장 건강 상비 케어,')}<br />
+                                        {t('heroV3.mobileH1b', '주사기 없이 간편한 1초 펌프')} <span className="text-primary-700">{t('heroV3.mobileBrand', '파보겔')}</span>
                                     </p>
-                                    <p className="mt-1 text-[13px] font-black text-primary-800 break-keep">
-                                        {t('heroV3.mobilePrice', '100ml 18,000원 무료배송')}
-                                    </p>
-                                    <p className="text-[13px] font-bold text-slate-800 break-keep">
-                                        {t('heroV3.mobileTrust', '체내 흡수 0% · 상온 18개월')}
+                                    <div className="flex flex-wrap items-baseline gap-x-1.5">
+                                        <span className="text-[15px] font-black text-primary-900 leading-tight">
+                                            {t('heroV3.mobilePrice', '100ml 18,000원')}
+                                        </span>
+                                        <span className="text-[11px] font-semibold text-slate-600 leading-tight">
+                                            {t('heroV3.mobileShipping', '배송비 판매처별 상이')}
+                                        </span>
+                                    </div>
+                                    <p className="text-[12px] font-bold text-slate-700 break-keep leading-tight">
+                                        {t('heroV3.mobileTrust', '펌프형 간편 급여 · 상온 18개월 보관')}
                                     </p>
                                 </div>
                             </div>
