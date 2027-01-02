@@ -112,7 +112,7 @@ def active_store_channels(
 ) -> List[Tuple[str, str, str]]:
     """지금 살아 있는 판매 채널만 (key, 표시 이름, URL)로 반환한다."""
     links = get_store_links(path)
-    paused = is_naver_store_paused(now)
+    paused = is_naver_store_paused(now, path)
     channels: List[Tuple[str, str, str]] = []
     for key, label, _config_key in STORE_CHANNELS:
         url = links.get(key, "")
